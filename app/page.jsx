@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, CheckSquare, Settings, User } from "lucide-react";
+import {
+  Calendar as CalendarIcon,
+  CheckSquare,
+  Settings,
+  User,
+} from "lucide-react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
@@ -13,11 +18,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Toggle } from "@/components/ui/toggle";
 
 export default function Home() {
-  const [viewMode, setViewMode] =
-    (useState < "calendar") | ("tasks" > "calendar");
+  const [viewMode, setViewMode] = useState("calendar");
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
@@ -29,60 +32,55 @@ export default function Home() {
           </h1>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center rounded-full overflow-hidden bg-white/20 backdrop-blur-sm shadow-lg">
-              <Toggle
-                pressed={viewMode === "calendar"}
-                onPressedChange={() => setViewMode("calendar")}
-                aria-label="Calendar view"
-                className="rounded-l-full border-0 data-[state=on]:bg-white/30 data-[state=on]:text-white text-white/80 hover:text-white hover:bg-white/20"
+            <div className="flex items-center">
+              <Button
+                variant="ghost"
+                className={`rounded-l-md ${
+                  viewMode === "calendar"
+                    ? "bg-white/30 text-white"
+                    : "text-white/80"
+                }`}
+                onClick={() => setViewMode("calendar")}
               >
-                <Calendar className="h-4 w-4" />
-                <span className="ml-2 hidden sm:inline">Calendar</span>
-              </Toggle>
-              <Toggle
-                pressed={viewMode === "tasks"}
-                onPressedChange={() => setViewMode("tasks")}
-                aria-label="Tasks view"
-                className="rounded-r-full border-0 data-[state=on]:bg-white/30 data-[state=on]:text-white text-white/80 hover:text-white hover:bg-white/20"
+                <CalendarIcon className="h-4 w-4 mr-2" />
+                Calendar
+              </Button>
+              <Button
+                variant="ghost"
+                className={`rounded-r-md ${
+                  viewMode === "tasks"
+                    ? "bg-white/30 text-white"
+                    : "text-white/80"
+                }`}
+                onClick={() => setViewMode("tasks")}
               >
-                <CheckSquare className="h-4 w-4" />
-                <span className="ml-2 hidden sm:inline">Tasks</span>
-              </Toggle>
+                <CheckSquare className="h-4 w-4 mr-2" />
+                Tasks
+              </Button>
             </div>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm shadow-lg"
+                  className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
                 >
-                  <Image
-                    src="/placeholder.svg?height=40&width=40"
-                    alt="Profile"
-                    width={40}
-                    height={40}
-                    className="rounded-full"
-                  />
+                  <User className="h-5 w-5 text-white" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="bg-white/90 backdrop-blur-md border-none shadow-xl"
-              >
+              <DropdownMenuContent align="end">
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-purple-200" />
-                <DropdownMenuItem className="hover:bg-indigo-50">
-                  <User className="mr-2 h-4 w-4 text-indigo-500" />
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <User className="mr-2 h-4 w-4" />
                   <span>Profile</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="hover:bg-indigo-50">
-                  <Settings className="mr-2 h-4 w-4 text-indigo-500" />
+                <DropdownMenuItem>
+                  <Settings className="mr-2 h-4 w-4" />
                   <span>Settings</span>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-purple-200" />
-                <DropdownMenuItem className="hover:bg-indigo-50">
-                  Log out
-                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>Log out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
