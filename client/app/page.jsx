@@ -92,9 +92,7 @@ export default function Home() {
             <h2 className="text-2xl font-light mb-4">
               {viewMode === "calendar" ? "Calendar View" : "Tasks View"}
             </h2>
-            <p className="text-white/80">
-              This {viewMode} is yet to be implemented
-            </p>
+            <p className="text-white/80">Plz implement {viewMode} :D</p>
           </div>
         </div>
       </div>
