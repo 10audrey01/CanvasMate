@@ -4,30 +4,29 @@ import Link from "next/link";
 import { useRef } from "react";
 import "../auth.css";
 import { useRegister } from "@/hooks/useRegister";
-import { useAuthContext } from "@/hooks/useAuthContext";
-import { useRouter } from "next/navigation"; //
 
 export default function SignInPage() {
   const username = useRef("");
   const password = useRef("");
   const { register, isLoading, error } = useRegister();
-  const { dispatch } = useAuthContext();
-  const router = useRouter();
   
 
   async function handleSubmit(e) {
     e.preventDefault();
 
-    await register(username.current, password.current, dispatch);
-    // if user successfully registered, redirect to the login page
-    // if (!error) {
-    //   router.push("/auth/login");
-    // }
+    const success = await register(username.current, password.current);
+
+    // if user successfully registered, redirect to the home page
+    if (success) {
+      // Redirect to the home page after successful registration
+      window.location.href = "/auth/login";
+    }
+    
   }
 
   return (
     <main className="auth">
-      <h1>Register In</h1>
+      <h1>Register</h1>
       <form onSubmit={handleSubmit} className="auth__form">
         <div>
           <label htmlFor="username">Username</label>
@@ -50,10 +49,10 @@ export default function SignInPage() {
           />
         </div>
         <button disabled={isLoading} type="submit">
-          Sign In
+          Register!
         </button>
         <span className="auth__register">
-          Already have an account? <Link href="/auth/signin">Sign in here</Link>
+          Already have an account? <Link href="/auth/login">Sign in here</Link>
         </span>
         {error && <div className="error">{error}</div>}
       </form>

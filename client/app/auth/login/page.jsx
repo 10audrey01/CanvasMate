@@ -1,24 +1,33 @@
 "use client";
-
-// import Title from "@/components/title";
-// import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRef } from "react";
 import "../auth.css";
+import { useLogin } from "@/hooks/useLogin";
+import { useAuthContext } from "@/hooks/useAuthContext";
 
 export default function SignInPage() {
   const username = useRef("");
   const password = useRef("");
   const canvasToken = useRef("");
+  const { login, isLoading, error } = useLogin();
+  const { dispatch } = useAuthContext();
 
   async function handleSubmit(e) {
     e.preventDefault();
-    // await signIn("credentials", {
-    //   username: username.current,
-    //   password: password.current,
-    //   redirect: true,
-    //   callbackUrl: "http://localhost:3000",
-    // });
+    
+  
+    const success = await login(
+      username.current,
+      password.current,
+      canvasToken.current,
+      dispatch
+    );
+
+    // if user successfully logged in, redirect to the home page
+    if (success) {
+      // Redirect to the home page after successful login
+      window.location.href = "/";
+    }
   }
 
   return (
@@ -55,11 +64,12 @@ export default function SignInPage() {
             onChange={(e) => (canvasToken.current = e.target.value)}
           />
         </div>
-        <button type="submit">Sign In</button>
+        <button disabled={isLoading} type="submit">Sign In</button>
         <span className="auth__register">
           Don&apos;t have an account? Register{" "}
           <Link href="/auth/register">here</Link>
         </span>
+        {error && <div className="error">{error}</div>}
       </form>
     </main>
   );

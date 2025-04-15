@@ -14,11 +14,9 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <AuthContextProvider>
-        <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
-         <NavBarWrapper>
-         {children}
-         </NavBarWrapper>
-        </main>
+          <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
+            <NavBarWrapper>{children}</NavBarWrapper>
+          </main>
         </AuthContextProvider>
       </body>
     </html>

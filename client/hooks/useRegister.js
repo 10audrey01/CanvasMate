@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
-import { useAuthContext } from "./useAuthContext";
 
+// Custom hook to handle user registration
 export const useRegister = () => {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const register = async (username, password, dispatch) => {
+    // Function to register a new user
+  const register = async (username, password) => {
     setIsLoading(true);
     setError(null);
 
@@ -26,10 +27,11 @@ export const useRegister = () => {
     if (!response.ok) {
       setError(data.message);
       setIsLoading(false);
-    } else {
-      localStorage.setItem("user", JSON.stringify(data));
-      dispatch({ type: "LOGIN", payload: data });
-    }
+      return false;
+    } 
+
+    setIsLoading(false);
+    return true;
   };
     return { register, isLoading, error };
 };

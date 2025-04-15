@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import {
   Calendar as CalendarIcon,
@@ -15,9 +16,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+import { useLogout } from "@/hooks/useLogout";
+import { useAuthContext } from "@/hooks/useAuthContext";
+
 import ActiveLink from "@/components/ui/ActiveLink";
 
 export default function NavBar() {
+  const { logout } = useLogout();
+  const { dispatch } = useAuthContext();
+
+  const handleLogout = () => {
+    logout(dispatch);
+
+    // Redirect to the login page after logout
+    window.location.href = "/auth/login";
+    
+  }
+
   return (
     <div className="h-auto flex flex-col">
       <div className="h-auto p-6 flex flex-col">
@@ -58,7 +73,7 @@ export default function NavBar() {
                   <span>Settings</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>Log out</DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

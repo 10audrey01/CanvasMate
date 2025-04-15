@@ -32,7 +32,6 @@ const registerUser = asyncHandler(async (req, res) => {
     return res.status(201).json({
       _id: newUser._id,
       username: newUser.username,
-      token: generateAccessToken(newUser._id),
     });
   }
   return res.status(400).json({ message: "User not created" });
