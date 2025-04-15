@@ -1,24 +1,33 @@
 import axios from "axios";
-
-// import dotenv from "dotenv";
-// dotenv.config();
+import { useState } from "react";
 
 // This hook manages the state of todos and provides functions to fetch, add, delete, and update todos.
 const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export default function useCourses() {
-  // Fetch todos from the API when the component mounts
-  // and set the state with the fetched data.
+  const [courses, setCourses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   async function fetchCourses() {
+    setIsLoading(true);
+    setError(null);
+
     try {
       const response = await axios.get(`${API_BASE_URL}/api/courses`);
-      console.log("Fetched courses:", response.data);
-    } catch (error) {
-      console.error("Error fetching courses:", error);
+      setCourses(response.data);
+      setIsLoading(false);
+    } catch (err) {
+      setError(err);
+      setIsLoading(false);
+      console.error("Error fetching courses:", err);
     }
   }
 
   return {
+    courses,
+    isLoading,
+    error,
     fetchCourses,
   };
 }
