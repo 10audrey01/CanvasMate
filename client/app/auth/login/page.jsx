@@ -66,8 +66,8 @@ export default function SignInPage() {
         </div>
         <button disabled={isLoading} type="submit">Sign In</button>
         <span className="auth__register">
-          Don&apos;t have an account? Register{" "}
-          <Link href="/auth/register">here</Link>
+          Don&apos;t have an account? {" "}
+          <Link href="/auth/register">Register here</Link>
         </span>
         {error && <div className="error">{error}</div>}
       </form>

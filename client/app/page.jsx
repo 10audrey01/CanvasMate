@@ -10,6 +10,7 @@ export default function Home() {
   
   const { user } = useAuthContext();
   const [userInfo, setUserInfo] = useState(null);
+  const [error, setError] = useState("");
 
   // Getting user data and displaying it
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function Home() {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${user.token}`, // Send the JWT token (from the user object) 
+            Authorization: `Bearer ${user.token}`, // use the jwt token from the user object
           },
         }
       );
@@ -49,6 +50,7 @@ export default function Home() {
             <h2 className="text-2xl font-light mb-4">Calendar View</h2>
             <p className="text-white/80 mb-4">Plz implement calendar :D</p>
 
+            {error && <p className="text-red-400">{error}</p>}
 
             {userInfo ? (
               <div className="mt-4 text-left">
