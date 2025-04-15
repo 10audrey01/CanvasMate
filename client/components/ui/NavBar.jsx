@@ -1,0 +1,69 @@
+import { Button } from "@/components/ui/button";
+import {
+  Calendar as CalendarIcon,
+  CheckSquare,
+  Settings,
+  User,
+} from "lucide-react";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+import ActiveLink from "@/components/ui/ActiveLink";
+
+export default function NavBar() {
+  return (
+    <div className="h-auto flex flex-col">
+      <div className="h-auto p-6 flex flex-col">
+        {/* Top navigation area */}
+        <div className="flex justify-between items-center mb-12">
+          <h1 className="text-2xl font-bold text-white">My Dashboard</h1>
+
+          <div className="flex items-center gap-4">
+            <div className="flex items-center">
+              <ActiveLink href="/">
+                <CalendarIcon />
+                Calendar
+              </ActiveLink>
+              <ActiveLink href="/task">
+                <CheckSquare />
+                Tasks
+              </ActiveLink>
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
+                >
+                  <User className="h-5 w-5 text-white" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <User className="mr-2 h-4 w-4" />
+                  <span>Profile</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Settings className="mr-2 h-4 w-4" />
+                  <span>Settings</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
