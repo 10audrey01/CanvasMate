@@ -1,26 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import {
-  Calendar as CalendarIcon,
-  CheckSquare,
-  Settings,
-  User,
-} from "lucide-react";
-import Image from "next/image";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import ActiveLink from "@/components/ui/ActiveLink";
-import TasksPage from "./task/page";
-
 export default function Home() {
   return (
     <div>
