@@ -64,6 +64,7 @@ const loginUser = asyncHandler(async (req, res) => {
 // @route GET /api/users/me
 // @access Private
 const getMe = asyncHandler(async (req, res) => {
+    // Since we are using the protect middleware, we already have access to req.user
     const { id, username } = await User.findById(req.user.id);
     res.status(200).json({
       id,
