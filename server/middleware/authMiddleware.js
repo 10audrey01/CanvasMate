@@ -22,7 +22,6 @@ const protect = expressAsyncHandler(async (req, res, next) => {
 
             next();
         } catch (error) {
-            console.error(error);
             res.status(401);
             throw new Error("Not authorized, token failed");
         }
