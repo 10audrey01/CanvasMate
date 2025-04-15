@@ -1,7 +1,10 @@
 import axios from "axios";
 
+// import dotenv from "dotenv";
+// dotenv.config();
+
 // This hook manages the state of todos and provides functions to fetch, add, delete, and update todos.
-const API_BASE_URL = "http://localhost:3000"; // Replace with your actual API base URL
+const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export default function useCourses() {
   // Fetch todos from the API when the component mounts
