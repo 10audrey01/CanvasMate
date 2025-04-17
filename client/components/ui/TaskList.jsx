@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import useCourses from "@/lib/useCourses.js"; // Adjust the import path as needed
+import useCourses from "@/hooks/useCourses.js"; // Adjust the import path as needed
 
 import Task from "./Task";
 

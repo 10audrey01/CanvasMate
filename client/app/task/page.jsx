@@ -1,7 +1,7 @@
 "use client";
 
 import TaskList from "@/components/ui/TaskList";
-import useCourses from "@/lib/useCourses";
+import useCourses from "@/hooks/useCourses";
 import { useEffect } from "react";
 
 export default function TasksPage() {
