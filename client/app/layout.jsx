@@ -1,5 +1,7 @@
 import "./globals.css";
 import NavBar from "@/components/ui/NavBar";
+import NavBarWrapper from "@/components/ui/NavBarWrapper";
+import { AuthContextProvider } from "@/contexts/AuthContext";
 
 export const metadata = {
   title: "Create Next App",
@@ -10,10 +12,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
-          <NavBar />
-          {children}
-        </main>
+        <AuthContextProvider>
+          <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
+            <NavBarWrapper>{children}</NavBarWrapper>
+          </main>
+        </AuthContextProvider>
       </body>
     </html>
   );
