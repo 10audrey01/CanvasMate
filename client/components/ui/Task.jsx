@@ -1,15 +1,17 @@
 "use client";
 
 export default function Task({ task }) {
+  console.log("Task:", task);
+
   return (
     <div className="flex justify-start">
       <input
         type="checkbox"
         className="mr-6"
-        checked={true}
+        checked={task.has_submitted_submissions}
         onChange={() => {}}
       />
-      This is a task
+      {task.name}
     </div>
   );
 }
