@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import useCourses from "@/hooks/useCourses.js"; // Adjust the import path as needed
+import useCourses from "@/hooks/useCourses.js";
+import { ClipLoader } from "react-spinners";
 
 import Task from "./Task";
 
@@ -16,8 +17,9 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
     <div className="bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh]">
       <h2 className="text-2xl font-light mt-2 mb-4">{name}</h2>
       {isLoadingTasks ? (
-        /* TODO: Add loading animation */
-        <p>Loading tasks...</p>
+        <div className="flex h-[75%] items-center justify-center">
+          <ClipLoader className="flex" color="#ffffff" size={30} />
+        </div>
       ) : tasks.length === 0 ? (
         <p>No tasks</p>
       ) : (

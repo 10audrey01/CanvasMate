@@ -4,6 +4,7 @@ import TaskList from "@/components/ui/TaskList";
 import useCourses from "@/hooks/useCourses";
 import useAssignments from "@/hooks/useAssignments";
 import { useEffect } from "react";
+import { ClipLoader } from "react-spinners";
 
 export default function TasksPage() {
   const {
@@ -34,8 +35,7 @@ export default function TasksPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
-        {/* TODO: Add loading animation */}
-        <h1>Loading task lists...</h1>
+        <ClipLoader color="#ffffff" size={50} />
       </div>
     );
   }
