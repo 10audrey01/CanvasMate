@@ -5,14 +5,7 @@ import useCourses from "@/hooks/useCourses";
 import { useEffect } from "react";
 
 export default function TasksPage() {
-  const { courses, isLoading, error, fetchCourses } = useCourses();
-
-  useEffect(() => {
-    async function fetchData() {
-      await fetchCourses();
-    }
-    fetchData();
-  }, []);
+  const { courses, isLoading, error } = useCourses();
 
   return isLoading || error ? (
     <div className="flex flex-col items-center justify-center h-screen text-white">
