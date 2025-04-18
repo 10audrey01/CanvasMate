@@ -25,7 +25,7 @@ const getCourses = asyncHandler(async (req, res) => {
     },
   });
 
-  return res.json(response.data);
+  return res.status(200).json(response.data);
 });
 
 export { getCourses };

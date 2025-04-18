@@ -23,7 +23,7 @@ const config = {
   testEnvironment: "jsdom",
 
   moduleNameMapper: {
-    "^@/(.*)$": "<rootDir>/$1", // assumes "@/lib/formatDate" is actually in client/lib/formatDate.js
+    "^@/(.*)$": "<rootDir>/$1",
   },
 };
 

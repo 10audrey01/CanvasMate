@@ -1,5 +1,5 @@
 import express from "express";
-import { getAssignments } from "../../controllers/assignmentsController.js";
+import { getAssignments } from "../../controllers/assignmentController.js";
 
 const router = express.Router();
 

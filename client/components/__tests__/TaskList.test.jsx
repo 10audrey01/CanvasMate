@@ -1,7 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import TaskList from "../ui/TaskList";
-import TaskModal from "../ui/TaskModal";
-import { ClipLoader } from "react-spinners";
 import { AuthContext } from "@/contexts/AuthContext";
 import { getByText, getByTestId } from "@testing-library/jest-dom";
 
