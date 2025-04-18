@@ -6,13 +6,14 @@ import CanvasLogo from "./CanvasLogo";
 
 export default function Task({ task }) {
   return (
-    <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4">
+    <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <input
             type="checkbox"
             className="mr-6"
-            checked={task.is_submitted}
+            checked={task.has_submitted_submissions}
+            disabled
             onChange={() => {}}
           />
           <span>{task.name}</span>
