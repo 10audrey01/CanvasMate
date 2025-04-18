@@ -30,8 +30,6 @@ export default function TasksPage() {
   const isLoading = coursesLoading || assignmentsLoading;
   const error = coursesError || assignmentsError;
 
-  console.log("Assignments loading:", assignmentsLoading);
-
   if (isLoading) {
     return (
       <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">

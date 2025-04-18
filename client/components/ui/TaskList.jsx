@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import useCourses from "@/hooks/useCourses.js";
 import { ClipLoader } from "react-spinners";
 
-import Task from "./Task";
+import Task from "./CanvasTask";
 
 export default function TaskList({ name, tasks, isLoadingTasks }) {
   const { fetchCourses } = useCourses(); // Custom hook to fetch courses
