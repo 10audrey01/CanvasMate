@@ -4,7 +4,7 @@ import formatDate from "@/lib/formatDate";
 import { CalendarClock } from "lucide-react";
 import CanvasLogo from "./CanvasLogo";
 
-export default function Task({ task }) {
+export default function CanvasTask({ task }) {
   return (
     <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
       <div className="flex items-center justify-between">

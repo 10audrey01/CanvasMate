@@ -1,0 +1,52 @@
+import { render, screen } from "@testing-library/react";
+import { getByRole, getByText } from "@testing-library/jest-dom";
+import CanvasTask from "../ui/CanvasTask";
+import formatDate from "@/lib/formatDate";
+
+jest.mock("@/lib/formatDate", () => jest.fn());
+
+describe("CanvasTask Component", () => {
+  const mockTask = {
+    name: "Test Task",
+    has_submitted_submissions: true,
+    due_at: "2023-10-10T12:00:00Z",
+    points_possible: 10,
+  };
+
+  beforeEach(() => {
+    formatDate.mockReturnValue("Fri, Apr 18, 23:59");
+  });
+
+  it("renders the task name", () => {
+    render(<CanvasTask task={mockTask} />);
+    expect(screen.getByText("Test Task")).toBeInTheDocument();
+  });
+
+  it("renders the due date formatted correctly", () => {
+    render(<CanvasTask task={mockTask} />);
+    expect(screen.getByText("Fri, Apr 18, 23:59")).toBeInTheDocument();
+  });
+
+  it("renders the points possible", () => {
+    render(<CanvasTask task={mockTask} />);
+    expect(screen.getByText("10 pts")).toBeInTheDocument();
+  });
+
+  it("renders the checkbox as checked when has_submitted_submissions is true", () => {
+    render(<CanvasTask task={mockTask} />);
+    const checkbox = screen.getByRole("checkbox");
+    expect(checkbox).toBeChecked();
+  });
+
+  it("renders the checkbox as disabled", () => {
+    render(<CanvasTask task={mockTask} />);
+    const checkbox = screen.getByRole("checkbox");
+    expect(checkbox).toBeDisabled();
+  });
+
+  it("renders the CanvasLogo component", () => {
+    render(<CanvasTask task={mockTask} />);
+    const logo = screen.getByTestId("canvas-logo");
+    expect(logo).toBeInTheDocument();
+  });
+});

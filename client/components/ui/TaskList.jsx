@@ -15,11 +15,6 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
   const openModal = () => setIsTaskModalOpen(true);
   const closeModal = () => setIsTaskModalOpen(false);
 
-  // Fetch courses when the component mounts
-  useEffect(() => {
-    fetchCourses();
-  }, []);
-
   return (
     <div>
       <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh]">
