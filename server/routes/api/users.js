@@ -5,6 +5,8 @@ import {
   registerUser,
   loginUser,
   getMe,
+  getTodoLists,
+  addTodoList,
 } from "../../controllers/userController.js";
 
 // @desc Register a user
@@ -21,5 +23,16 @@ router.post("/login", loginUser);
 // @route GET /api/users/me
 // @access Private
 router.get("/me", protect, getMe);
+
+// @desc Get user todo lists (NOT CANVAS)
+// @route GET /api/users/todoLists
+// @access Private
+router.get("/todoLists", protect, getTodoLists);
+
+
+// @desc Add a todo lists (NOT CANVAS)
+// @route POST /api/users/todoLists
+// @access Private
+router.post("/todoLists", protect, addTodoList);
 
 export default router;

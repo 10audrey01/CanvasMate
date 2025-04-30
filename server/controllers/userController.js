@@ -71,6 +71,45 @@ const getMe = asyncHandler(async (req, res) => {
     });
   })
 
+// @desc Get user custom (NOT CANVAS) todo lists
+// @route GET /api/users/todoLists
+// @access Private
+const getTodoLists = asyncHandler(async (req, res) => {
+  // Since we are using the protect middleware, we already have access to req.user
+  const user = await User.findById(req.user.id).select("username todoLists");
+
+  res.status(200).json({
+    id: user._id,
+    username: user.username,
+    todoLists: user.todoLists,
+  });
+})
+
+// @desc Add a new custom todo list (NOT CANVAS) 
+// @route POST /api/users/todoLists
+// @access Private
+const addTodoList = asyncHandler(async (req, res) => {
+  const { listName } = req.body;
+  const user = await User.findById(req.user.id);
+
+  if (!listName) {
+    res.status(400);
+    throw new Error("List name is required");
+  }
+
+  user.todoLists.push({
+    listName,
+    tasks: [],
+  });
+
+  await user.save();
+
+  res.status(201).json({
+    message: "Todo list added",
+    todoLists: user.todoLists,
+  });
+});
+
 
 // Generate JWT token
 const generateAccessToken = (id) => {
@@ -81,4 +120,4 @@ const generateAccessToken = (id) => {
 
 
 // export registerUser function and generateAccessToken function
-export { registerUser, loginUser, getMe, generateAccessToken };
+export { registerUser, loginUser, getMe, generateAccessToken, getTodoLists, addTodoList };

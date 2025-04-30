@@ -3,6 +3,7 @@
 import TaskList from "@/components/ui/TaskList";
 import useCourses from "@/hooks/useCourses";
 import useAssignments from "@/hooks/useAssignments";
+import useTodoLists from "@/hooks/useTodoLists";
 import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
@@ -21,6 +22,9 @@ export default function TasksPage() {
     fetchAssignments,
   } = useAssignments();
 
+  const {todoLists, isLoading: todoListsLoading,  
+    error: todoListsError, addTodoList} = useTodoLists();
+
   useEffect(() => {
     if (courses.length === 0) return;
 
@@ -29,8 +33,8 @@ export default function TasksPage() {
     });
   }, [courses]);
 
-  const isLoading = coursesLoading || assignmentsLoading;
-  const error = coursesError || assignmentsError;
+  const isLoading = coursesLoading || assignmentsLoading || todoListsLoading;
+  const error = coursesError || assignmentsError || todoListsError;
   
   return (
     <ProtectedUserRoute>
@@ -45,6 +49,19 @@ export default function TasksPage() {
       ) : (
       <div className="flex gap-4 p-6 overflow-x-auto">
         <TaskSidebar />
+        {todoLists.map((todoList) => {
+          const tasks = todoList.tasks
+          const isLoadingTasks = tasks === undefined;
+
+          return (
+            <TaskList
+              key={todoList._id}
+              name={todoList.listName}
+              tasks={tasks || []}
+              isLoadingTasks={isLoadingTasks}
+            />
+          );
+        })}
         {courses.map((course) => {
           const tasks = assignmentsByCourse[course.id];
           const isLoadingTasks = tasks === undefined;
