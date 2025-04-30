@@ -30,12 +30,11 @@ export default function NavBar() {
 
     // Redirect to the login page after logout
     window.location.href = "/auth/login";
-    
-  }
+  };
 
   return (
-    <div className="h-auto flex flex-col">
-      <div className="h-auto p-6 flex flex-col">
+    <div className="flex flex-col">
+      <div className="p-6 flex flex-col">
         {/* Top navigation area */}
         <div className="flex justify-between items-center mb-12">
           <h1 className="text-2xl font-bold text-white">My Dashboard</h1>
@@ -73,7 +72,9 @@ export default function NavBar() {
                   <span>Settings</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout}>
+                  Log out
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

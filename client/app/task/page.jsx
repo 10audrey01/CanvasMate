@@ -1,14 +1,65 @@
+"use client";
+
+import TaskList from "@/components/ui/TaskList";
+import useCourses from "@/hooks/useCourses";
+import useAssignments from "@/hooks/useAssignments";
+import { useEffect } from "react";
+import { ClipLoader } from "react-spinners";
+
 export default function TasksPage() {
-  return (
-    <div>
-      <div className="flex-1 p-6 flex flex-col">
-        <div className="flex-1 flex items-center justify-center">
-          <div className="bg-white/20 backdrop-blur-md p-12 rounded-2xl shadow-xl text-center text-white max-w-md w-full">
-            <h2 className="text-2xl font-light mb-4">Task View</h2>
-            <p className="text-white/80">Plz implement tasks :D</p>
-          </div>
-        </div>
+  const {
+    courses,
+    isLoading: coursesLoading,
+    error: coursesError,
+  } = useCourses();
+  const {
+    assignmentsByCourse,
+    isLoading: assignmentsLoading,
+    error: assignmentsError,
+    fetchAssignments,
+  } = useAssignments();
+
+  useEffect(() => {
+    if (courses.length === 0) return;
+
+    courses.forEach((course) => {
+      fetchAssignments(course.id);
+    });
+  }, [courses]);
+
+  const isLoading = coursesLoading || assignmentsLoading;
+  const error = coursesError || assignmentsError;
+
+  if (isLoading) {
+    return (
+      <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
+        <ClipLoader color="#ffffff" size={50} />
       </div>
+    );
+  }
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen text-white">
+        <h1>Error: {error.message}</h1>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex gap-4 p-6 overflow-x-auto">
+      {courses.map((course) => {
+        const tasks = assignmentsByCourse[course.id];
+        const isLoadingTasks = tasks === undefined;
+
+        return (
+          <TaskList
+            key={course.id}
+            name={course.course_code}
+            tasks={tasks || []}
+            isLoadingTasks={isLoadingTasks}
+          />
+        );
+      })}
     </div>
   );
 }

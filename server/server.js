@@ -29,13 +29,15 @@ app.use("/", routes);
 app.use(errorHandler);
 
 // Connect to the database. Only start the server if the connection is successful
-mongoose.connect(process.env.MONGO_DB_URI).then(() => {
-  app.listen(PORT, () => {
-    console.log(`Connect to database and server is running on http://localhost:${PORT}`);
+mongoose
+  .connect(process.env.MONGO_DB_URI)
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(
+        `Connect to database and server is running on http://localhost:${PORT}`
+      );
+    });
+  })
+  .catch((err) => {
+    console.error("Error connecting to MongoDB:", err);
   });
-}
-).catch((err) => {
-  console.error("Error connecting to MongoDB:", err);
-})
-
-
