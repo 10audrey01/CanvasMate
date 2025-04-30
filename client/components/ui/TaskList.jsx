@@ -63,9 +63,9 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
         ) : (
           <div className="overflow-y-auto h-full pb-12 custom-scrollbar" >
             {type === "course"
-              ? tasks.map((task, index) => <CanvasTask key={task.id || index} task={task} />)
-              : tasks.map((task, index) => <UserTask key={task._id || index} task={task} onToggle={handleToggleTask} />)
-          }
+              ? tasks.map((task) => <CanvasTask key={task.id} task={task} />)
+              : tasks.map((task) => <UserTask key={task._id} task={task} onToggle={handleToggleTask} />)
+            }
           </div>
         )}
         <div className="absolute bottom-0 right-0 flex justify-center m-5">
