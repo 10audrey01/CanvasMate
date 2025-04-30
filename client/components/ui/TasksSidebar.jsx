@@ -1,0 +1,77 @@
+"use client"
+
+import * as React from "react"
+import { ChevronUp, Plus } from "lucide-react"
+
+const defaultTasks = [
+  { id: "my-tasks", label: "My Tasks", isViewing: false },
+  { id: "700", label: "700", isViewing: true, count: 3 },
+  { id: "732", label: "732", isViewing: true, count: 2 },
+  { id: "754", label: "754", isViewing: true, count: 1},
+  { id: "770", label: "770", isViewing: true },
+]
+
+export function TaskSidebar() {
+  const [collapsed, setCollapsed] = React.useState(false)
+  const [lists, setLists] = React.useState(defaultTasks)
+
+  const toggleCollapsed = () => {
+    setCollapsed(!collapsed)
+  }
+
+  const toggleListViewing = (id) => {
+    setLists(lists.map((list) => (list.id === id ? { ...list, isViewing: !list.isViewing } : list)))
+  }
+
+  const addNewList = () => {
+    console.log("Create new list clicked")
+  }
+
+  return (
+    <div className="w-64 min-w-64 h-full">
+      <div className="p-4">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-medium text-white">Lists</h2>
+          <button onClick={toggleCollapsed} className="text-white hover:text-gray-700">
+            <ChevronUp className={`h-5 w-5 ${collapsed ? "rotate-180" : ""}`} />
+          </button>
+        </div>
+
+        {!collapsed && (
+          <div className="space-y-2">
+            {lists.map((list) => (
+              <div key={list.id} className="flex items-center justify-between group">
+                <div className="flex items-center gap-2">
+                  <input
+                      type="checkbox"
+                      id={list.id}
+                      checked={list.isViewing}
+                      onChange={() => toggleListViewing(list.id)}
+                      className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
+                    />
+                  <label
+                    htmlFor={list.id}
+                    className="text-sm cursor-pointer text-white"
+                  >
+                    {list.label}
+                  </label>
+                </div>
+
+                {/* Count of how many tasks their are */}
+                {/* {list.count !== undefined && <span className="text-xs text-white">{list.count}</span>} */}
+              </div>
+            ))}
+
+            <button
+              onClick={addNewList}
+              className="flex items-center gap-2 text-sm text-white hover:text-gray-900 mt-2 w-full cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              Create new list
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

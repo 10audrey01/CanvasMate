@@ -6,6 +6,7 @@ import useAssignments from "@/hooks/useAssignments";
 import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
+import { TaskSidebar } from "@/components/ui/TasksSidebar";
 
 export default function TasksPage() {
   const {
@@ -30,20 +31,10 @@ export default function TasksPage() {
 
   const isLoading = coursesLoading || assignmentsLoading;
   const error = coursesError || assignmentsError;
-
   
-  if (error) {
-    return (
-      <div className="flex flex-col items-center justify-center h-screen text-white">
-        <h1>Error: {error.message}</h1>
-      </div>
-    );
-  }
-
   return (
     <ProtectedUserRoute>
       { isLoading ? (
-     
       <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
         <ClipLoader color="#ffffff" size={50} />
       </div>
@@ -53,6 +44,7 @@ export default function TasksPage() {
       </div>
       ) : (
       <div className="flex gap-4 p-6 overflow-x-auto">
+        <TaskSidebar />
         {courses.map((course) => {
           const tasks = assignmentsByCourse[course.id];
           const isLoadingTasks = tasks === undefined;
