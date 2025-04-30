@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
 // Custom hook to handle user login
 export const useLogin = () => {
   const [error, setError] = useState(null);
@@ -12,7 +14,7 @@ export const useLogin = () => {
     setError(null);
 
     // Send a POST request to the server with the username and password
-    const response = await fetch("http://localhost:8080/api/users/login", {
+    const response = await fetch(`${API_BASE_URL}/api/users/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
