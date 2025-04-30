@@ -11,9 +11,9 @@ const defaultTasks = [
   { id: "770", label: "770", isViewing: true },
 ]
 
-export function TaskSidebar() {
+export function TaskSidebar({ lists: initialLists, handleToggleViewing }) {
   const [collapsed, setCollapsed] = React.useState(false)
-  const [lists, setLists] = React.useState(defaultTasks)
+  const [lists, setLists] = React.useState(initialLists)
 
   const toggleCollapsed = () => {
     setCollapsed(!collapsed)
@@ -21,6 +21,7 @@ export function TaskSidebar() {
 
   const toggleListViewing = (id) => {
     setLists(lists.map((list) => (list.id === id ? { ...list, isViewing: !list.isViewing } : list)))
+    handleToggleViewing(id)
   }
 
   const addNewList = () => {
