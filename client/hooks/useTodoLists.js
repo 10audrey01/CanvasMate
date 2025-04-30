@@ -1,3 +1,4 @@
+"use client";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useAuthContext } from "@/hooks/useAuthContext";
@@ -5,7 +6,7 @@ import { useAuthContext } from "@/hooks/useAuthContext";
 // This hook manages the state of custom todo lists and provides functions to fetch, add, delete, and update todos.
 const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-export default function useCourses() {
+export default function useTodoLists() {
   const [todoLists, setTodoLists] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -41,14 +42,82 @@ export default function useCourses() {
           },
         }
       );
-      // Add the new list to state
-      setTodoLists(prev => [...prev, { listName, tasks: [] }]);
+      const newList = response.data.addedTodoList;
+      console.log("newList from backend:", newList);
+
+      setTodoLists((prev) => [
+        ...prev,
+        {
+          _id: newList._id,
+          listName: newList.listName,
+          tasks: newList.tasks || [],
+        },
+      ]);
+
     } catch (err) {
       console.error("Error adding todo list:", err);
       setError(err);
     }
   }
 
+  async function addTaskToTodoList(listName, task) {
+    try {
+      const response = await axios.put(
+        `${API_BASE_URL}/api/users/todoLists`,
+        { listName, task },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+      console.log("MEOW");
+
+      // Update the todo list with the new task
+      const updatedList = response.data.updatedList;
+      console.log("updatedList from backend:", updatedList);
+
+      console.log("updatedList._id:", updatedList._id);
+      console.log("typeof updatedList._id:", typeof updatedList._id);
+      console.log("prevLists[0]._id:", todoLists[0]._id);
+      console.log("typeof prevLists[0]._id:", typeof todoLists[0]._id);
+
+      console.log("Current todoLists:", todoLists);
+      setTodoLists((prevLists) =>
+        prevLists.map((list) =>
+          list._id === updatedList._id ? { ...list, tasks: updatedList.tasks } : list
+        )
+      );
+      console.log("New todoLists:", todoLists);
+    } catch (err) {
+      console.error("Error adding todo list:", err);
+      setError(err);
+    }
+  }
+
+  async function editTask(listName, taskId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/api/users/todoLists`,
+        {
+          listName,
+          taskId,
+          updatedFields,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error updating task:", err);
+      setError(err);
+    }
+  }
 
   useEffect(() => {
     if (user) {
@@ -62,5 +131,7 @@ export default function useCourses() {
     error,
     fetchTodoLists,
     addTodoList,
+    addTaskToTodoList,
+    editTask,
   };
 }

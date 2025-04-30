@@ -3,7 +3,7 @@
 import TaskList from "@/components/ui/TaskList";
 import useCourses from "@/hooks/useCourses";
 import useAssignments from "@/hooks/useAssignments";
-import useTodoLists from "@/hooks/useTodoLists";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
@@ -24,7 +24,7 @@ export default function TasksPage() {
   } = useAssignments();
 
   const {todoLists, isLoading: todoListsLoading,  
-    error: todoListsError, addTodoList} = useTodoLists();
+    error: todoListsError, addTodoList} = useTodoListsContext();
 
   const handleAddTodoList = async (listName) => {
     try {
@@ -67,6 +67,7 @@ export default function TasksPage() {
     ];
 
     setLists(formatted);
+    console.log("Formatted lists:", formatted);
   }, [courses, todoLists]);
   
 
@@ -105,6 +106,7 @@ export default function TasksPage() {
                 name={list.label}
                 tasks={tasks}
                 isLoadingTasks={!todoList}
+                type="todo"
               />
             );
           }
@@ -117,6 +119,7 @@ export default function TasksPage() {
                 name={list.label}
                 tasks={tasks}
                 isLoadingTasks={!course}
+                type="course"
               />
             );
           }

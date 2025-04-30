@@ -4,16 +4,51 @@ import { useEffect, useState } from "react";
 import useCourses from "@/hooks/useCourses.js";
 import { ClipLoader } from "react-spinners";
 import { CirclePlus } from "lucide-react";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 
-import Task from "./CanvasTask";
+import CanvasTask from "./CanvasTask";
+import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 
-export default function TaskList({ name, tasks, isLoadingTasks }) {
+export default function TaskList({ name, tasks, isLoadingTasks, type }) {
   const { fetchCourses } = useCourses();
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
+  const {editTask} = useTodoListsContext();
 
   const openModal = () => setIsTaskModalOpen(true);
   const closeModal = () => setIsTaskModalOpen(false);
+
+  // Update the task list so that when a task is toggled, it updates its completed status in the database
+  const handleToggleTask = async (task, isCompleted) => {
+    try {
+      await editTask(name, task._id, { completed: isCompleted });
+    } catch (error) {
+      console.error("Error adding todo list:", error);
+    }
+  }
+
+  const handleAddTask = async () => {
+    if (!taskName.trim()) return;
+  
+    const newTask = {
+      taskName: taskName,
+      priority: priority,
+      dueDate: dueDate ? new Date(dueDate) : null,
+      completed: false,
+    };
+  
+    try {
+      await addTaskToTodoList(listName, newTask); // listName must be available in this scope
+      await fetchTodoLists();
+      // Reset form and close modal
+      setTaskName("");
+      setPriority("medium");
+      setDueDate(null);
+      closeModal();
+    } catch (error) {
+      console.error("Failed to add task:", error);
+    }
+  };
 
   return (
     <div>
@@ -26,7 +61,9 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
         ) : tasks.length === 0 ? (
           <p>No tasks!</p>
         ) : (
-          tasks.map((task) => <Task key={task.id} task={task} />)
+          type === "course"
+            ? tasks.map((task) => <CanvasTask key={task.id} task={task} />)
+            : tasks.map((task) => <UserTask key={task._id} task={task} onToggle={handleToggleTask}/>)
         )}
         <div className="absolute bottom-0 right-0 flex justify-center m-5">
           <button
@@ -37,7 +74,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
           </button>
         </div>
       </div>
-      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} />
+      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} listName={name}/>
     </div>
   );
 }

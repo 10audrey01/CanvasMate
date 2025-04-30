@@ -7,6 +7,8 @@ import {
   getMe,
   getTodoLists,
   addTodoList,
+  addTaskToTodoList,
+  editTaskInTodoList
 } from "../../controllers/userController.js";
 
 // @desc Register a user
@@ -34,5 +36,15 @@ router.get("/todoLists", protect, getTodoLists);
 // @route POST /api/users/todoLists
 // @access Private
 router.post("/todoLists", protect, addTodoList);
+
+// @desc Add a task to a specific todo list (NOT CANVAS)
+// @route PUT /api/users/todoLists
+// @access Private
+router.put("/todoLists", protect, addTaskToTodoList);
+
+// @desc Edit a task in a custom todo list (NOT CANVAS) 
+// @route PATCH /api/users/todoLists
+// @access Private
+router.patch("/todoLists", protect, editTaskInTodoList);
 
 export default router;
