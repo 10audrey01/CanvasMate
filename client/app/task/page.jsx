@@ -97,6 +97,7 @@ export default function TasksPage() {
         {lists.map((list) => {
           if (list.isViewing === false) return null;
 
+          // For now, the canvas courses and todo lists have different structures (because we getting the canvas course directly from canvas instead of the database) so they are handled separately
           if (list.type === "todo") {
             const todoList = todoLists.find((tl) => tl._id === list.id);
             const tasks = todoList?.tasks || [];

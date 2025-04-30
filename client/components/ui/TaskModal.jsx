@@ -11,6 +11,7 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
 
   if (!isOpen) return null
 
+  // Function to handle adding a task
   const handleAddTask = async () => {
     if (!taskName.trim()) return;
   
