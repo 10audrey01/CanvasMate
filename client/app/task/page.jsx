@@ -26,6 +26,14 @@ export default function TasksPage() {
   const {todoLists, isLoading: todoListsLoading,  
     error: todoListsError, addTodoList} = useTodoLists();
 
+  const handleAddTodoList = async (listName) => {
+    try {
+      await addTodoList(listName);
+    } catch (error) {
+      console.error("Error adding todo list:", error);
+    }
+  }
+
   useEffect(() => {
     if (courses.length === 0) return;
 
@@ -83,33 +91,7 @@ export default function TasksPage() {
       </div>
       ) : (
       <div className="flex gap-4 p-6 overflow-x-auto">
-        <TaskSidebar lists={lists} handleToggleViewing={handleToggleViewing} />
-        {/* {todoLists.map((todoList) => {
-          const tasks = todoList.tasks
-          const isLoadingTasks = tasks === undefined;
-
-          return (
-            <TaskList
-              key={todoList._id}
-              name={todoList.listName}
-              tasks={tasks || []}
-              isLoadingTasks={isLoadingTasks}
-            />
-          );
-        })}
-        {courses.map((course) => {
-          const tasks = assignmentsByCourse[course.id];
-          const isLoadingTasks = tasks === undefined;
-
-          return (
-            <TaskList
-              key={course.id}
-              name={course.course_code}
-              tasks={tasks || []}
-              isLoadingTasks={isLoadingTasks}
-            />
-          );
-        })} */}
+        <TaskSidebar lists={lists} handleToggleViewing={handleToggleViewing} handleAddTodoList={handleAddTodoList}/>
 
         {lists.map((list) => {
           if (list.isViewing === false) return null;

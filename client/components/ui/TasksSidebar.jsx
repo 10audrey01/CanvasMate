@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronUp, Plus } from "lucide-react"
+import { ChevronUp, Plus, X, Check } from "lucide-react"
 
 const defaultTasks = [
   { id: "my-tasks", label: "My Tasks", isViewing: false },
@@ -11,10 +11,12 @@ const defaultTasks = [
   { id: "770", label: "770", isViewing: true },
 ]
 
-export function TaskSidebar({ lists: initialLists, handleToggleViewing }) {
+export function TaskSidebar({ lists: initialLists, handleToggleViewing, handleAddTodoList }) {
   const [collapsed, setCollapsed] = React.useState(false)
   const [lists, setLists] = React.useState(initialLists)
 
+  const [isAddingList, setIsAddingList] = React.useState(false)
+  const [newListName, setNewListName] = React.useState("")
   const toggleCollapsed = () => {
     setCollapsed(!collapsed)
   }
@@ -25,7 +27,20 @@ export function TaskSidebar({ lists: initialLists, handleToggleViewing }) {
   }
 
   const addNewList = () => {
-    console.log("Create new list clicked")
+    setIsAddingList(true);
+  }
+
+  const confirmAddList = () => {
+    if (!newListName.trim()) return
+
+    handleAddTodoList(newListName);
+    setNewListName("")
+    setIsAddingList(false)
+  }
+
+  const cancelAddList = () => {
+    setNewListName("")
+    setIsAddingList(false)
   }
 
   return (
@@ -63,13 +78,31 @@ export function TaskSidebar({ lists: initialLists, handleToggleViewing }) {
               </div>
             ))}
 
-            <button
-              onClick={addNewList}
-              className="flex items-center gap-2 text-sm text-white hover:text-gray-900 mt-2 w-full cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              Create new list
-            </button>
+            {isAddingList ? (
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={newListName}
+                  onChange={(e) => setNewListName(e.target.value)}
+                  placeholder="List name"
+                  className="w-full p-1 rounded text-sm text-white"
+                />
+                <button onClick={confirmAddList} className="text-green-400 hover:text-green-600 cursor-pointer">
+                  <Check className="w-4 h-4" />
+                </button>
+                <button onClick={cancelAddList} className="text-red-400 hover:text-red-600 cursor-pointer">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={addNewList}
+                className="flex items-center gap-2 text-sm text-white hover:text-gray-900 mt-2 w-full cursor-pointer"
+              >
+                <Plus className="h-4 w-4" />
+                Create new list
+              </button>
+            )}
           </div>
         )}
       </div>
