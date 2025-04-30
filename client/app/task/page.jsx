@@ -91,7 +91,7 @@ export default function TasksPage() {
         <h1>Error: {error.message}</h1>
       </div>
       ) : (
-      <div className="flex gap-4 p-6 overflow-x-auto">
+      <div className="flex gap-4 p-6 overflow-x-auto custom-scrollbar">
         <TaskSidebar lists={lists} handleToggleViewing={handleToggleViewing} handleAddTodoList={handleAddTodoList}/>
 
         {lists.map((list) => {

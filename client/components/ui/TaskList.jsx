@@ -52,7 +52,7 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
 
   return (
     <div>
-      <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh]  overflow-hidden">
+      <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
         <h2 className="text-2xl font-bold mt-2 mb-6">{name}</h2>
         {isLoadingTasks ? (
           <div className="flex h-[75%] items-center justify-center">
@@ -61,7 +61,7 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
         ) : tasks.length === 0 ? (
           <p>No tasks!</p>
         ) : (
-          <div className="overflow-y-auto h-full pb-12" >
+          <div className="overflow-y-auto h-full pb-12 custom-scrollbar" >
             {type === "course"
               ? tasks.map((task) => <CanvasTask key={task.id} task={task} />)
               : tasks.map((task) => <UserTask key={task._id} task={task} onToggle={handleToggleTask} />)
