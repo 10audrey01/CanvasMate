@@ -30,7 +30,6 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
     setIsAddingList(false);
   };
 
-  console.log("The lists in sidebar:", lists);
   return (
     <div className="w-64 min-w-64 h-full">
       <div className="p-4">
@@ -47,7 +46,6 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
         {!collapsed && (
           <div className="space-y-2">
             {lists.map((list) => {
-              console.log(`ID of task sidebar list item: ${list._id}`);
               return (
                 <div
                   key={list._id}
@@ -58,7 +56,7 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
                       type="checkbox"
                       id={list._id}
                       checked={list.isViewing}
-                      onChange={() => handleToggleViewing(list._id)}
+                      onChange={() => handleToggleViewing(list)}
                       className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
                     />
                     <label

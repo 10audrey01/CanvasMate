@@ -28,33 +28,33 @@ router.post("/login", loginUser);
 // @access Private
 router.get("/me", protect, getMe);
 
-// @desc Get user todo lists (NOT CANVAS)
+// @desc Get user todo lists
 // @route GET /api/users/todoLists
 // @access Private
 router.get("/todoLists", protect, getTodoLists);
 
 
-// @desc Add a todo lists (NOT CANVAS)
+// @desc Add a todo list 
 // @route POST /api/users/todoLists
 // @access Private
 router.post("/todoLists", protect, addTodoList);
 
-// @desc Add a task to a specific todo list (NOT CANVAS)
+// @desc Add a task to a todo list 
 // @route PUT /api/users/todoLists
 // @access Private
 router.put("/todoLists", protect, addTaskToTodoList);
 
-// @desc Edit a task in a custom todo list (NOT CANVAS) 
+// @desc Edit a task in a todo list 
 // @route PATCH /api/users/todoLists
 // @access Private
 router.patch("/todoLists/tasks", protect, editTaskInTodoList);
 
-// @desc Edit  a todo list (NOT CANVAS) 
+// @desc Edit a todo list 
 // @route PATCH /api/users/todoLists
 // @access Private
 router.patch("/todoLists", protect, editTodoList);
 
-// @desc Sync Canvas courses and assignments to user's todoLists
+// @desc Sync Canvas courses and assignments to user's todoLists and return them
 // @route GET /api/users/canvas/sync
 // @access Private
 router.get("/canvas/sync", protect, getAndSyncCanvasCoursesAndAssignments);

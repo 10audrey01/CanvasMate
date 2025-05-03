@@ -71,7 +71,7 @@ const getMe = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Get user custom (NOT CANVAS) todo lists
+// @desc Get user todo lists
 // @route GET /api/users/todoLists
 // @access Private
 const getTodoLists = asyncHandler(async (req, res) => {
@@ -85,7 +85,7 @@ const getTodoLists = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Add a new custom todo list (NOT CANVAS)
+// @desc Add a new todo list
 // @route POST /api/users/todoLists
 // @access Private
 const addTodoList = asyncHandler(async (req, res) => {
@@ -113,7 +113,7 @@ const addTodoList = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Add a task to a custom todo list (NOT CANVAS)
+// @desc Add a task to a todo list 
 // @route PUT /api/users/todoLists
 // @access Private
 const addTaskToTodoList = asyncHandler(async (req, res) => {
@@ -139,7 +139,7 @@ const addTaskToTodoList = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Edit a task in a custom todo list (NOT CANVAS)
+// @desc Edit a task in a todo list
 // @route PATCH /api/users/todoLists/tasks
 // @access Private
 const editTaskInTodoList = asyncHandler(async (req, res) => {
@@ -176,7 +176,7 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Edit a task in a custom todo list (NOT CANVAS)
+// @desc Edit a todo list
 // @route PATCH /api/users/todoLists/tasks
 // @access Private
 const editTodoList = asyncHandler(async (req, res) => {

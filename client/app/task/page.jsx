@@ -28,9 +28,9 @@ export default function TasksPage() {
 
 
   // Function to handle when a list is toggled in the sidebar
-  const handleToggleViewing = async (task) => {
+  const handleToggleViewing = async (list) => {
     try {
-      await editList(task._id, { isViewing: !task.isViewing });
+      await editList(list._id, { isViewing: !list.isViewing });
     } catch (error) {
       console.error("Error adding updating todo list:", error);
     }

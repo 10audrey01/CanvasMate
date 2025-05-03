@@ -41,7 +41,6 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
           <div className="overflow-y-auto h-full pb-12 custom-scrollbar" >
             {
               tasks.map((task) => {
-                console.log("THE TASK TYPE IS: ", task.type)
                 if (task.type === "canvas") {
                   return <CanvasTask key={task._id} task={task} />
                 } else {

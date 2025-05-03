@@ -26,7 +26,6 @@ export default function useTodoLists() {
 
   
 
-      console.log("The todoList data:", response.data);
       setTodoLists(response.data);
 
       setIsLoading(false);
@@ -49,7 +48,6 @@ export default function useTodoLists() {
         }
       );
       const newList = response.data.addedTodoList;
-      console.log("newList from backend:", newList);
 
       setTodoLists((prev) => [
         ...prev,
@@ -79,24 +77,14 @@ export default function useTodoLists() {
           },
         }
       );
-      console.log("MEOW");
 
       // Update the todo list with the new task
       const updatedList = response.data.updatedList;
-      console.log("updatedList from backend:", updatedList);
-
-      console.log("updatedList._id:", updatedList._id);
-      console.log("typeof updatedList._id:", typeof updatedList._id);
-      console.log("prevLists[0]._id:", todoLists[0]._id);
-      console.log("typeof prevLists[0]._id:", typeof todoLists[0]._id);
-
-      console.log("Current todoLists:", todoLists);
       setTodoLists((prevLists) =>
         prevLists.map((list) =>
           list._id === updatedList._id ? { ...list, tasks: updatedList.tasks } : list
         )
       );
-      console.log("New todoLists:", todoLists);
     } catch (err) {
       console.error("Error adding todo list:", err);
       setError(err);

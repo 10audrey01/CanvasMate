@@ -10,7 +10,9 @@ dotenv.config();
 //"https://canvas.instructure.com";
 const BASE_URL = process.env.CANVAS_BASE_URL;
 
-// @desc Get all courses
+// @desc Queries Canvas for courses and assignments. 
+// If the Course or assignment does not exist in the database or an assignment is different from the one in the database, it adds it to the database
+// The route also returns a response containing the todoLists associated with a user
 // @route GET /api/courses
 // @access Private
 const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
@@ -108,6 +110,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
         listName: list.listName,
         type: list.type,
         tasks: list.tasks,
+        isViewing: list.isViewing
     }));
 
   return res.status(200).json(updatedTodoLists);
