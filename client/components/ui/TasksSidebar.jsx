@@ -85,8 +85,6 @@ export function TaskSidebar({
                   </label>
                 </div>
 
-                {/* Count of how many tasks their are */}
-                {/* {list.count !== undefined && <span className="text-xs text-white">{list.count}</span>} */}
               </div>
             ))}
 
