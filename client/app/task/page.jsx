@@ -13,7 +13,7 @@ import { useState } from "react";
 export default function TasksPage() {
 
   const {todoLists, isLoading: todoListsLoading,  
-    error: todoListsError, addTodoList, editList} = useTodoListsContext();
+    error, addTodoList, editList} = useTodoListsContext();
 
   const handleAddTodoList = async (listName) => {
     try {
@@ -24,8 +24,6 @@ export default function TasksPage() {
   }
 
   const isLoading = todoListsLoading;
-  const error =  todoListsError;
-
 
   // Function to handle when a list is toggled in the sidebar
   const handleToggleViewing = async (list) => {

@@ -11,7 +11,6 @@ import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 
 export default function TaskList({ name, tasks, isLoadingTasks }) {
-  const { fetchCourses } = useCourses();
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const {editTask} = useTodoListsContext();
 
