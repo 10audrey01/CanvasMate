@@ -10,7 +10,7 @@ import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 
-export default function TaskList({ name, tasks, isLoadingTasks, type }) {
+export default function TaskList({ name, tasks, isLoadingTasks }) {
   const { fetchCourses } = useCourses();
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const {editTask} = useTodoListsContext();
@@ -23,7 +23,7 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
     try {
       await editTask(name, task._id, { completed: isCompleted });
     } catch (error) {
-      console.error("Error adding todo list:", error);
+      console.error("Error adding updating task:", error);
     }
   }
 
@@ -39,10 +39,17 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
           <p>No tasks!</p>
         ) : (
           <div className="overflow-y-auto h-full pb-12 custom-scrollbar" >
-            {type === "canvas"
-              ? tasks.map((task) => <CanvasTask key={task._id} task={task} />)
-              : tasks.map((task) => <UserTask key={task._id} task={task} onToggle={handleToggleTask} />)
+            {
+              tasks.map((task) => {
+                console.log("THE TASK TYPE IS: ", task.type)
+                if (task.type === "canvas") {
+                  return <CanvasTask key={task._id} task={task} />
+                } else {
+                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} />
+                }
+              })
             }
+            
           </div>
         )}
         <div className="absolute bottom-0 right-0 flex justify-center m-5">

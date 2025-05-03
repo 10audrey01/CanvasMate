@@ -30,6 +30,10 @@ const userSchema = new Schema(
             enum: ["canvas", "custom"],
             default: "custom",
           },
+          isViewing: {
+            type: Boolean,
+            default: true,
+          },
           tasks: [
             {
               _id: {
@@ -54,7 +58,12 @@ const userSchema = new Schema(
               pointsPossible: {
                 type: String,
                 default: null,
-              }
+              },
+              type: {
+                type: String,
+                enum: ["canvas", "custom"],
+                default: "custom",
+              },
             },
           ],
         },

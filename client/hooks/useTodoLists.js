@@ -17,12 +17,17 @@ export default function useTodoLists() {
     setError(null);
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/users/todoLists`, {
+      const response = await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
         headers: {
           Authorization: `Bearer ${user.token}`,
+          "Canvas-Token": user.canvasToken
         },
       });
-      setTodoLists(response.data.todoLists.map(list => ({ ...list, isViewing: list.isViewing ?? true })));
+
+  
+
+      console.log("The todoList data:", response.data);
+      setTodoLists(response.data);
 
       setIsLoading(false);
     } catch (err) {
@@ -53,6 +58,7 @@ export default function useTodoLists() {
           listName: newList.listName,
           tasks: newList.tasks || [],
           isViewing: true,
+          type: newList.type
         },
       ]);
 
@@ -97,10 +103,35 @@ export default function useTodoLists() {
     }
   }
 
-  async function editTask(listName, taskId, updatedFields) {
+
+
+  async function editList(listId, updatedFields) {
     try {
       const response = await axios.patch(
         `${API_BASE_URL}/api/users/todoLists`,
+        {
+          listId,
+          updatedFields,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error updating list:", err);
+      setError(err);
+    }
+  }
+
+  async function editTask(listName, taskId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
           listName,
           taskId,
@@ -135,6 +166,6 @@ export default function useTodoLists() {
     addTodoList,
     addTaskToTodoList,
     editTask,
-    setTodoLists,
+    editList,
   };
 }

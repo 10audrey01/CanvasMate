@@ -5,12 +5,6 @@ import { CalendarClock } from "lucide-react";
 import { useState } from "react";
 
 export default function UserTask({ task, onToggle }) {
-  const [isCompleted, setIsCompleted] = useState(task.completed);
-
-  const handleToggle = () => {
-    setIsCompleted((prev) => !prev);
-    onToggle(task, !isCompleted);
-  };
   
   return (
     <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
@@ -20,10 +14,10 @@ export default function UserTask({ task, onToggle }) {
             id={task._id}
             type="checkbox"
             className="mr-6"
-            checked={isCompleted}
-            onChange={handleToggle}
+            checked={task.completed}
+            onChange={() => {onToggle(task, !task.completed)}}
           />
-          <span className={isCompleted ? "line-through text-gray-500" : ""} >{task.taskName}</span>
+          <span className={task.completed ? "line-through text-gray-500" : ""} >{task.taskName}</span>
         </div>
       </div>
       <div className="flex flex-col">

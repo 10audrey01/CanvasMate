@@ -3,11 +3,7 @@
 import * as React from "react";
 import { ChevronUp, Plus, X, Check } from "lucide-react";
 
-export function TaskSidebar({
-  lists,
-  handleToggleViewing,
-  handleAddTodoList,
-}) {
+export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
   const [collapsed, setCollapsed] = React.useState(false);
   const [isAddingList, setIsAddingList] = React.useState(false);
   const [newListName, setNewListName] = React.useState("");
@@ -16,14 +12,13 @@ export function TaskSidebar({
     setCollapsed(!collapsed);
   };
 
-
-  const addNewList =  () => {
+  const addNewList = () => {
     setIsAddingList(true);
   };
 
-  const confirmAddList =  () => {
+  const confirmAddList = () => {
     if (!newListName.trim()) return;
-    
+
     handleAddTodoList(newListName);
 
     setNewListName("");
@@ -35,6 +30,7 @@ export function TaskSidebar({
     setIsAddingList(false);
   };
 
+  console.log("The lists in sidebar:", lists);
   return (
     <div className="w-64 min-w-64 h-full">
       <div className="p-4">
@@ -50,29 +46,31 @@ export function TaskSidebar({
 
         {!collapsed && (
           <div className="space-y-2">
-            {lists.map((list) => (
-              <div
-                key={list._id}
-                className="flex items-center justify-between group"
-              >
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id={list._id}
-                    checked={list.isViewing}
-                    onChange={() => handleToggleViewing(list._id)}
-                    className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
-                  />
-                  <label
-                    htmlFor={list._id}
-                    className="text-sm cursor-pointer text-white"
-                  >
-                    {list.listName}
-                  </label>
+            {lists.map((list) => {
+              console.log(`ID of task sidebar list item: ${list._id}`);
+              return (
+                <div
+                  key={list._id}
+                  className="flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      id={list._id}
+                      checked={list.isViewing}
+                      onChange={() => handleToggleViewing(list._id)}
+                      className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
+                    />
+                    <label
+                      htmlFor={list._id}
+                      className="text-sm cursor-pointer text-white"
+                    >
+                      {list.listName}
+                    </label>
+                  </div>
                 </div>
-
-              </div>
-            ))}
+              );
+            })}
 
             {isAddingList ? (
               <div className="flex items-center gap-2">

@@ -8,7 +8,8 @@ import {
   getTodoLists,
   addTodoList,
   addTaskToTodoList,
-  editTaskInTodoList
+  editTaskInTodoList,
+  editTodoList
 } from "../../controllers/userController.js";
 import { getAndSyncCanvasCoursesAndAssignments } from "../../controllers/canvasController.js";
 
@@ -46,7 +47,12 @@ router.put("/todoLists", protect, addTaskToTodoList);
 // @desc Edit a task in a custom todo list (NOT CANVAS) 
 // @route PATCH /api/users/todoLists
 // @access Private
-router.patch("/todoLists", protect, editTaskInTodoList);
+router.patch("/todoLists/tasks", protect, editTaskInTodoList);
+
+// @desc Edit  a todo list (NOT CANVAS) 
+// @route PATCH /api/users/todoLists
+// @access Private
+router.patch("/todoLists", protect, editTodoList);
 
 // @desc Sync Canvas courses and assignments to user's todoLists
 // @route GET /api/users/canvas/sync

@@ -140,7 +140,7 @@ const addTaskToTodoList = asyncHandler(async (req, res) => {
 });
 
 // @desc Edit a task in a custom todo list (NOT CANVAS)
-// @route PATCH /api/users/todoLists
+// @route PATCH /api/users/todoLists/tasks
 // @access Private
 const editTaskInTodoList = asyncHandler(async (req, res) => {
   const { listName, taskId, updatedFields } = req.body;
@@ -176,6 +176,39 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc Edit a task in a custom todo list (NOT CANVAS)
+// @route PATCH /api/users/todoLists/tasks
+// @access Private
+const editTodoList = asyncHandler(async (req, res) => {
+  const { listId, updatedFields } = req.body;
+  const user = await User.findById(req.user.id);
+
+  if (!listId|| !updatedFields) {
+    return res
+      .status(400)
+      .json({ message: "List id and updated fields are required" });
+  }
+
+  const todoList = user.todoLists.find((list) => list._id === listId);
+  if (!todoList) {
+    return res.status(404).json({ message: "Todo list not found" });
+  }
+
+
+  // Update only the provided fields
+  Object.keys(updatedFields).forEach((key) => {
+    todoList[key] = updatedFields[key];
+  });
+
+  await user.save();
+  console.log("Todo List updated successfully");
+
+  res.status(200).json({
+    message: "TodoList updated",
+    todoLists: user.todoLists,
+  });
+});
+
 // Generate JWT token
 const generateAccessToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -193,4 +226,5 @@ export {
   addTodoList,
   addTaskToTodoList,
   editTaskInTodoList,
+  editTodoList,
 };

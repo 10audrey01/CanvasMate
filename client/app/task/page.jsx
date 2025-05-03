@@ -13,7 +13,7 @@ import { useState } from "react";
 export default function TasksPage() {
 
   const {todoLists, isLoading: todoListsLoading,  
-    error: todoListsError, addTodoList, setTodoLists} = useTodoListsContext();
+    error: todoListsError, addTodoList, editList} = useTodoListsContext();
 
   const handleAddTodoList = async (listName) => {
     try {
@@ -28,13 +28,14 @@ export default function TasksPage() {
 
 
   // Function to handle when a list is toggled in the sidebar
-  const handleToggleViewing = (id) => {
-    setTodoLists((prev) =>
-      prev.map((list) =>
-        list._id === id ? { ...list, isViewing: !list.isViewing } : list
-      )
-    );
+  const handleToggleViewing = async (task) => {
+    try {
+      await editList(task._id, { isViewing: !task.isViewing });
+    } catch (error) {
+      console.error("Error adding updating todo list:", error);
+    }
   };
+
   
   return (
     <ProtectedUserRoute>
@@ -53,31 +54,15 @@ export default function TasksPage() {
         {todoLists.map((list) => {
           if (list.isViewing === false) return null;
 
-          // Custom tasks and canvas tasks look different,  so they are handled separately
-          if (list.type === "custom") {
-            return (
-              <TaskList
-                key={list._id}
-                name={list.listName}
-                tasks={list.tasks}
-                isLoadingTasks={!list}
-                type="custom"
-              />
-            );
-          }
-          if (list.type === "canvas") {
-            return (
-              <TaskList
-                key={list._id}
-                name={list.listName}
-                tasks={list.tasks}
-                isLoadingTasks={!list}
-                type="canvas"
-              />
-            );
-          }
+          return (
+            <TaskList
+              key={list._id}
+              name={list.listName}
+              tasks={list.tasks}
+              isLoadingTasks={!list}
+            />
+          );
 
-          return null;
         })}
       </div>
       )
