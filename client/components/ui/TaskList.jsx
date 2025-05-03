@@ -27,29 +27,6 @@ export default function TaskList({ name, tasks, isLoadingTasks, type }) {
     }
   }
 
-  const handleAddTask = async () => {
-    if (!taskName.trim()) return;
-  
-    const newTask = {
-      taskName: taskName,
-      priority: priority,
-      dueDate: dueDate ? new Date(dueDate) : null,
-      completed: false,
-    };
-  
-    try {
-      await addTaskToTodoList(listName, newTask); // listName must be available in this scope
-      await fetchTodoLists();
-      // Reset form and close modal
-      setTaskName("");
-      setPriority("medium");
-      setDueDate(null);
-      closeModal();
-    } catch (error) {
-      console.error("Failed to add task:", error);
-    }
-  };
-
   return (
     <div>
       <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
