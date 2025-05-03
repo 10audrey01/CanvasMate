@@ -51,6 +51,10 @@ const userSchema = new Schema(
                 type: Boolean,
                 default: false,
               },
+              pointsPossible: {
+                type: String,
+                default: null,
+              }
             },
           ],
         },

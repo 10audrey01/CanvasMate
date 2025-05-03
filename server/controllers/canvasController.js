@@ -55,6 +55,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
         _id: assignment.id,
         taskName: assignment.name,
         dueDate: assignment.due_at,
+        pointsPossible: assignment.points_possible,
         completed: assignment.has_submitted_submissions,
       }));
 

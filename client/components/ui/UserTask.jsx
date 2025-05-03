@@ -17,6 +17,7 @@ export default function UserTask({ task, onToggle }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <input
+            id={task._id}
             type="checkbox"
             className="mr-6"
             checked={isCompleted}

@@ -22,7 +22,8 @@ export default function useTodoLists() {
           Authorization: `Bearer ${user.token}`,
         },
       });
-      setTodoLists(response.data.todoLists);
+      setTodoLists(response.data.todoLists.map(list => ({ ...list, isViewing: list.isViewing ?? true })));
+
       setIsLoading(false);
     } catch (err) {
       setError(err);
@@ -51,6 +52,7 @@ export default function useTodoLists() {
           _id: newList._id,
           listName: newList.listName,
           tasks: newList.tasks || [],
+          isViewing: true,
         },
       ]);
 
@@ -133,5 +135,6 @@ export default function useTodoLists() {
     addTodoList,
     addTaskToTodoList,
     editTask,
+    setTodoLists,
   };
 }
