@@ -10,6 +10,7 @@ import {
   addTaskToTodoList,
   editTaskInTodoList
 } from "../../controllers/userController.js";
+import { getAndSyncCanvasCoursesAndAssignments } from "../../controllers/canvasController.js";
 
 // @desc Register a user
 // @route POST /api/users/register
@@ -46,5 +47,10 @@ router.put("/todoLists", protect, addTaskToTodoList);
 // @route PATCH /api/users/todoLists
 // @access Private
 router.patch("/todoLists", protect, editTaskInTodoList);
+
+// @desc Sync Canvas courses and assignments to user's todoLists
+// @route GET /api/users/canvas/sync
+// @access Private
+router.get("/canvas/sync", protect, getAndSyncCanvasCoursesAndAssignments);
 
 export default router;
