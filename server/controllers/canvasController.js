@@ -2,7 +2,6 @@ import express from "express";
 import asyncHandler from "express-async-handler";
 import axios from "axios";
 import User from "../models/userModel.js";
-import formatDate from "../../client/lib/formatDate.js"
 
 import dotenv from "dotenv";
 dotenv.config();
@@ -57,7 +56,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
       const formattedAssignments = assignments.map((assignment) => ({
         _id: assignment.id.toString(),
         taskName: assignment.name,
-        dueDate: formatDate(assignment.due_at),
+        dueDate: assignment.due_at,
         pointsPossible: assignment.points_possible,
         completed: assignment.has_submitted_submissions,
         type: "canvas",
