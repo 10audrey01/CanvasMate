@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+
 // Custom hook to handle user registration
 export const useRegister = () => {
   const [error, setError] = useState(null);
@@ -11,7 +13,7 @@ export const useRegister = () => {
     setIsLoading(true);
     setError(null);
 
-    const response = await fetch("http://localhost:8080/api/users/register", {
+    const response = await fetch(`${API_BASE_URL}/api/users/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

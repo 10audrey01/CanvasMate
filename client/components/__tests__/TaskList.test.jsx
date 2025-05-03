@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import TaskList from "../ui/TaskList";
-import { AuthContext } from "@/contexts/AuthContext";
+import { AuthContextProvider } from "@/contexts/AuthContext";
 import { getByText, getByTestId } from "@testing-library/jest-dom";
 
 jest.mock("react-spinners", () => ({
@@ -10,6 +10,33 @@ jest.mock("react-spinners", () => ({
 jest.mock("../ui/TaskModal", () =>
   jest.fn(() => <div data-testid="task-modal" />)
 );
+
+jest.mock("@/contexts/TodoListContext", () => {
+  return {
+    useTodoListsContext: jest.fn().mockReturnValue({
+      todoLists: [],
+      isLoading: false,
+      error: null,
+      addTodoList: jest.fn(),
+      editTask: jest.fn(), 
+    }),
+    TodoListsProvider: ({ children }) => <>{children}</>,
+  };
+});
+
+jest.mock("next/navigation", () => ({
+  useRouter: jest.fn().mockReturnValue({
+    push: jest.fn(),
+  }),
+}));
+
+beforeEach(() => {
+  localStorage.setItem("user", JSON.stringify({ token: "test-token" }));
+});
+
+afterEach(() => {
+  localStorage.clear();
+});
 
 describe("TaskList Component", () => {
   const mockFetchCourses = jest.fn();
@@ -34,23 +61,18 @@ describe("TaskList Component", () => {
     },
   ];
 
-  const mockAuthContextValue = {
-    user: { id: 1, name: "Test User" },
-    dispatch: jest.fn(),
-    loading: false,
-  };
 
   const renderWithAuthContext = (ui) => {
     return render(
-      <AuthContext.Provider value={mockAuthContextValue}>
+      <AuthContextProvider>
         {ui}
-      </AuthContext.Provider>
+      </AuthContextProvider>
     );
   };
 
   it("renders the component with tasks", () => {
     renderWithAuthContext(
-      <TaskList name="Test Task List" tasks={tasks} isLoadingTasks={false} />
+      <TaskList name="Test Task List" tasks={tasks} isLoadingTasks={false} type="course"/>
     );
 
     expect(screen.getByText("Test Task List")).toBeInTheDocument();
@@ -60,7 +82,7 @@ describe("TaskList Component", () => {
 
   it("renders a loading spinner when tasks are loading", () => {
     renderWithAuthContext(
-      <TaskList name="Test Task List" tasks={[]} isLoadingTasks={true} />
+      <TaskList name="Test Task List" tasks={[]} isLoadingTasks={true} type ="course"/>
     );
 
     expect(screen.getByTestId("clip-loader")).toBeInTheDocument();
@@ -68,7 +90,7 @@ describe("TaskList Component", () => {
 
   it("renders a message when there are no tasks", () => {
     renderWithAuthContext(
-      <TaskList name="Test Task List" tasks={[]} isLoadingTasks={false} />
+      <TaskList name="Test Task List" tasks={[]} isLoadingTasks={false} type = "course"/>
     );
 
     expect(screen.getByText("No tasks!")).toBeInTheDocument();
@@ -76,7 +98,7 @@ describe("TaskList Component", () => {
 
   it("opens the TaskModal when the add button is clicked", () => {
     renderWithAuthContext(
-      <TaskList name="Test Task List" tasks={tasks} isLoadingTasks={false} />
+      <TaskList name="Test Task List" tasks={tasks} isLoadingTasks={false} type="course"/>
     );
 
     const addButton = screen.getByRole("button");
@@ -91,6 +113,7 @@ describe("TaskList Component", () => {
         name="Authenticated Task List"
         tasks={tasks}
         isLoadingTasks={false}
+        type="course"
       />
     );
 
@@ -101,7 +124,7 @@ describe("TaskList Component", () => {
 
   it("does not render tasks when loading is true in TaskList", () => {
     renderWithAuthContext(
-      <TaskList name="Loading Task List" tasks={tasks} isLoadingTasks={true} />
+      <TaskList name="Loading Task List" tasks={tasks} isLoadingTasks={true} type="course"/>
     );
 
     expect(screen.queryByText("Task 1")).not.toBeInTheDocument();

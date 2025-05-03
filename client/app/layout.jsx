@@ -2,6 +2,7 @@ import "./globals.css";
 import NavBar from "@/components/ui/NavBar";
 import NavBarWrapper from "@/components/ui/NavBarWrapper";
 import { AuthContextProvider } from "@/contexts/AuthContext";
+import { TodoListsProvider } from "@/contexts/TodoListContext";
 
 export const metadata = {
   title: "Create Next App",
@@ -13,9 +14,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <AuthContextProvider>
+          <TodoListsProvider>
           <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
             <NavBarWrapper>{children}</NavBarWrapper>
           </main>
+          </TodoListsProvider>
         </AuthContextProvider>
       </body>
     </html>
