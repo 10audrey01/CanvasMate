@@ -10,13 +10,14 @@ export default function CanvasTask({ task }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <input
+            id={task._id}
             type="checkbox"
             className="mr-6"
-            checked={task.has_submitted_submissions}
+            checked={task.isCompleted}
             disabled
             onChange={() => {}}
           />
-          <span>{task.name}</span>
+          <span>{task.taskName}</span>
         </div>
         <CanvasLogo className="w-4 h-4" />
       </div>
@@ -24,10 +25,10 @@ export default function CanvasTask({ task }) {
         <div className="flex">
           <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5 mt-1 mr-1 w-fit">
             <CalendarClock className="inline my-0.5 mr-2" size={18} />
-            {formatDate(task.due_at)}
+            {formatDate(task.dueDate)}
           </div>
           <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5 mt-1 w-fit">
-            {task.points_possible} pts
+            {task.pointsPossible} pts
           </div>
         </div>
       </div>
