@@ -18,9 +18,30 @@ const userSchema = new Schema(
     },
     todoLists: [
         {
+          _id: {
+            type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
+            default: function () {
+              return this.type === "canvas" ? this._id : new mongoose.Types.ObjectId();
+            },
+          },
           listName: { type: String, required: true },
+          type: {
+            type: String,
+            enum: ["canvas", "custom"],
+            default: "custom",
+          },
+          isViewing: {
+            type: Boolean,
+            default: true,
+          },
           tasks: [
             {
+              _id: {
+                type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
+                default: function () {
+                  return this.type === "canvas" ? this._id : new mongoose.Types.ObjectId();
+                },
+              },
               taskName: { type: String, default: "" },
               priority: {
                 type: String,
@@ -40,6 +61,15 @@ const userSchema = new Schema(
                   completed: { type: Boolean, default: false },
                 },
               ],
+              pointsPossible: {
+                type: String,
+                default: null,
+              },
+              type: {
+                type: String,
+                enum: ["canvas", "custom"],
+                default: "custom",
+              },
             },
           ],
         },

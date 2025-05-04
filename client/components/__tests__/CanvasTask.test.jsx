@@ -7,10 +7,10 @@ jest.mock("@/lib/formatDate", () => jest.fn());
 
 describe("CanvasTask Component", () => {
   const mockTask = {
-    name: "Test Task",
-    has_submitted_submissions: true,
+    taskName: "Test Task",
+    isCompleted: true,
     due_at: "2023-10-10T12:00:00Z",
-    points_possible: 10,
+    pointsPossible: 10,
   };
 
   beforeEach(() => {

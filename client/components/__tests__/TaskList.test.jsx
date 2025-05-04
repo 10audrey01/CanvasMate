@@ -47,17 +47,17 @@ describe("TaskList Component", () => {
   const tasks = [
     {
       id: 1,
-      name: "Task 1",
-      has_submitted_submissions: true,
+      taskName: "Task 1",
+      isCompleted: true,
       due_at: "2023-10-10T12:00:00Z",
-      points_possible: 10,
+      pointsPossible: 10,
     },
     {
       id: 2,
-      name: "Task 2",
-      has_submitted_submissions: false,
+      taskName: "Task 2",
+      isCompleted: false,
       due_at: "2023-10-11T12:00:00Z",
-      points_possible: 20,
+      pointsPossible: 20,
     },
   ];
 

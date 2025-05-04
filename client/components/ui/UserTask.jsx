@@ -34,20 +34,18 @@ export default function UserTask({ task, onToggle }) {
     const updated = subtasks.filter((_, i) => i !== index);
     setSubtasks(updated);
   };
-
   return (
     <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <input
+            id={task._id}
             type="checkbox"
-            className="mr-4"
-            checked={isCompleted}
-            onChange={handleToggle}
+            className="mr-6"
+            checked={task.completed}
+            onChange={() => {onToggle(task, !task.completed)}}
           />
-          <span className={isCompleted ? "line-through text-gray-500" : ""}>
-            {task.taskName}
-          </span>
+          <span className={task.completed ? "line-through text-gray-500" : ""} >{task.taskName}</span>
         </div>
         <button onClick={() => setIsExpanded((prev) => !prev)} className="text-sm text-blue-400 hover:text-blue-600 flex items-center">
           {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />} 

@@ -17,12 +17,17 @@ export default function useTodoLists() {
     setError(null);
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/users/todoLists`, {
+      const response = await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
         headers: {
           Authorization: `Bearer ${user.token}`,
+          "Canvas-Token": user.canvasToken
         },
       });
-      setTodoLists(response.data.todoLists);
+
+  
+
+      setTodoLists(response.data);
+
       setIsLoading(false);
     } catch (err) {
       setError(err);
@@ -43,7 +48,6 @@ export default function useTodoLists() {
         }
       );
       const newList = response.data.addedTodoList;
-      console.log("newList from backend:", newList);
 
       setTodoLists((prev) => [
         ...prev,
@@ -51,6 +55,8 @@ export default function useTodoLists() {
           _id: newList._id,
           listName: newList.listName,
           tasks: newList.tasks || [],
+          isViewing: true,
+          type: newList.type
         },
       ]);
 
@@ -71,26 +77,41 @@ export default function useTodoLists() {
           },
         }
       );
-      console.log("MEOW");
 
       // Update the todo list with the new task
       const updatedList = response.data.updatedList;
-      console.log("updatedList from backend:", updatedList);
-
-      console.log("updatedList._id:", updatedList._id);
-      console.log("typeof updatedList._id:", typeof updatedList._id);
-      console.log("prevLists[0]._id:", todoLists[0]._id);
-      console.log("typeof prevLists[0]._id:", typeof todoLists[0]._id);
-
-      console.log("Current todoLists:", todoLists);
       setTodoLists((prevLists) =>
         prevLists.map((list) =>
           list._id === updatedList._id ? { ...list, tasks: updatedList.tasks } : list
         )
       );
-      console.log("New todoLists:", todoLists);
     } catch (err) {
       console.error("Error adding todo list:", err);
+      setError(err);
+    }
+  }
+
+
+
+  async function editList(listId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/api/users/todoLists`,
+        {
+          listId,
+          updatedFields,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error updating list:", err);
       setError(err);
     }
   }
@@ -98,7 +119,7 @@ export default function useTodoLists() {
   async function editTask(listName, taskId, updatedFields) {
     try {
       const response = await axios.patch(
-        `${API_BASE_URL}/api/users/todoLists`,
+        `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
           listName,
           taskId,
@@ -133,5 +154,6 @@ export default function useTodoLists() {
     addTodoList,
     addTaskToTodoList,
     editTask,
+    editList,
   };
 }
