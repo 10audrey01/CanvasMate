@@ -5,10 +5,24 @@ import formatDate from "@/lib/formatDate";
 
 jest.mock("@/lib/formatDate", () => jest.fn());
 
+jest.mock("@/contexts/TodoListContext", () => {
+  return {
+    useTodoListsContext: jest.fn().mockReturnValue({
+      todoLists: [],
+      isLoading: false,
+      error: null,
+      addSubtaskToTask: jest.fn(), 
+      deleteSubtask: jest.fn(), 
+      editSubtask: jest.fn()
+    }),
+    TodoListsProvider: ({ children }) => <>{children}</>,
+  };
+});
+
 describe("CanvasTask Component", () => {
   const mockTask = {
     taskName: "Test Task",
-    isCompleted: true,
+    completed: true,
     due_at: "2023-10-10T12:00:00Z",
     pointsPossible: 10,
   };

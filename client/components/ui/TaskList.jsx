@@ -54,6 +54,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
           <button
             className="hover:bg-white/20 text-white font-bold rounded-full flex items-center cursor-pointer"
             onClick={openModal}
+            data-testid="add-task-button"
           >
             <CirclePlus size={32} />
           </button>
