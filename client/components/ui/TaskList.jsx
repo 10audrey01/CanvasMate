@@ -41,9 +41,9 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
             {
               tasks.map((task) => {
                 if (task.type === "canvas") {
-                  return <CanvasTask key={task._id} task={task} />
+                  return <CanvasTask key={task._id} task={task} listName={name} />
                 } else {
-                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} />
+                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} listName={name} />
                 }
               })
             }
