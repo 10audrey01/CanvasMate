@@ -55,6 +55,12 @@ const userSchema = new Schema(
                 type: Boolean,
                 default: false,
               },
+              subtasks: [
+                {
+                  name: { type: String, required: true },
+                  completed: { type: Boolean, default: false },
+                },
+              ],
               pointsPossible: {
                 type: String,
                 default: null,
