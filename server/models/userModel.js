@@ -67,7 +67,7 @@ const userSchema = new Schema(
                   priority: {
                     type: String,
                     enum: ["low", "medium", "high"],
-                    default: "medium", // Default priority for subtasks
+                    default: "medium", 
                   },
                   completed: { type: Boolean, default: false },
                   startTime: {
@@ -76,6 +76,9 @@ const userSchema = new Schema(
                   endTime: {
                     type: Date,
                   },
+                  dueDate: {
+                    type: Date,
+                  }
                 },
               ],
               pointsPossible: {
