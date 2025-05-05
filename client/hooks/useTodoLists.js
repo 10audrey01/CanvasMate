@@ -17,14 +17,17 @@ export default function useTodoLists() {
     setError(null);
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
-        headers: {
-          Authorization: `Bearer ${user.token}`,
-          "Canvas-Token": user.canvasToken
-        },
-      });
+      const response = await axios.get(
+        `${API_BASE_URL}/api/users/canvas/sync`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+            "Canvas-Token": user.canvasToken,
+          },
+        }
+      );
 
-  
+      console.log("Response from Canvas API:", response.data);
 
       setTodoLists(response.data);
 
@@ -56,10 +59,9 @@ export default function useTodoLists() {
           listName: newList.listName,
           tasks: newList.tasks || [],
           isViewing: true,
-          type: newList.type
+          type: newList.type,
         },
       ]);
-
     } catch (err) {
       console.error("Error adding todo list:", err);
       setError(err);
@@ -82,7 +84,9 @@ export default function useTodoLists() {
       const updatedList = response.data.updatedList;
       setTodoLists((prevLists) =>
         prevLists.map((list) =>
-          list._id === updatedList._id ? { ...list, tasks: updatedList.tasks } : list
+          list._id === updatedList._id
+            ? { ...list, tasks: updatedList.tasks }
+            : list
         )
       );
     } catch (err) {
@@ -90,8 +94,6 @@ export default function useTodoLists() {
       setError(err);
     }
   }
-
-
 
   async function editList(listId, updatedFields) {
     try {
@@ -168,7 +170,7 @@ export default function useTodoLists() {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
-          data: { listName, taskId, subtaskId }
+          data: { listName, taskId, subtaskId },
         }
       );
 
