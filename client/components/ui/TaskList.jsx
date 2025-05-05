@@ -41,9 +41,9 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
             {
               tasks.map((task) => {
                 if (task.type === "canvas") {
-                  return <CanvasTask key={task._id} task={task} />
+                  return <CanvasTask key={task._id} task={task} listName={name} />
                 } else {
-                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} />
+                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} listName={name} />
                 }
               })
             }
@@ -54,6 +54,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
           <button
             className="hover:bg-white/20 text-white font-bold rounded-full flex items-center cursor-pointer"
             onClick={openModal}
+            data-testid="add-task-button"
           >
             <CirclePlus size={32} />
           </button>

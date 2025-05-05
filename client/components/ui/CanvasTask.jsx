@@ -1,33 +1,44 @@
 "use client";
 
 import formatDate from "@/lib/formatDate";
+import { useTodoListsContext } from "@/contexts/TodoListContext"
 import { CalendarClock, Plus, Trash2, ChevronDown, ChevronRight } from "lucide-react";
 import CanvasLogo from "./CanvasLogo";
 import { useState } from "react";
 
-export default function CanvasTask({ task }) {
+export default function CanvasTask({ task, listName }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [subtasks, setSubtasks] = useState(task.subtasks || []);
-  const [newSubtask, setNewSubtask] = useState("");
+  const [newSubtaskName, setNewSubtaskName] = useState("");
+  const { addSubtaskToTask, deleteSubtask, editSubtask } = useTodoListsContext()
 
-  const handleSubtaskToggle = (index) => {
-    const updated = [...subtasks];
-    updated[index].completed = !updated[index].completed;
-    setSubtasks(updated);
+  const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
+    try {
+      await editSubtask(listName, task._id, subtaskId, { completed: !wasCompleted });
+    } catch (error) {
+      console.error("Error updating subtask:", error);
+    }
   };
 
-  const handleAddSubtask = () => {
-    if (newSubtask.trim() === "") return;
-    setSubtasks([
-      ...subtasks,
-      { name: newSubtask.trim(), completed: false }
-    ]);
-    setNewSubtask("");
+  const handleAddSubtask = async () => {
+    if (newSubtaskName.trim() === "") return;
+    const newSubtask = {
+      name: newSubtaskName.trim(),
+      completed: false,
+    }
+    try{
+      await addSubtaskToTask(listName, task._id, newSubtask);
+    } catch (error) {
+      console.error("Failed to add subtask:", error);
+    }
+    setNewSubtaskName("");
   };
 
-  const handleDeleteSubtask = (index) => {
-    const updated = subtasks.filter((_, i) => i !== index);
-    setSubtasks(updated);
+  const handleDeleteSubtask = async (subtaskId) => {
+    try{
+      await deleteSubtask(listName, task._id, subtaskId);
+    } catch (error) {
+      console.error("Failed to remove subtask:", error);
+    }
   };
 
   return (
@@ -71,31 +82,30 @@ export default function CanvasTask({ task }) {
 
       {isExpanded && (
         <div className="mt-2 ml-6 text-sm border-l border-white/20 pl-4">
-          {subtasks.map((sub, index) => (
-            <div key={index} className="flex items-center justify-between mb-1">
+          {task.subtasks.map((sub) => (
+            <div key={sub._id} className="flex items-center justify-between mb-1">
               <div className="flex items-center">
                 <input
                   type="checkbox"
                   className="mr-2"
                   checked={sub.completed}
-                  onChange={() => handleSubtaskToggle(index)}
+                  onChange={() => handleSubtaskToggle(sub._id, sub.completed)}
                 />
                 <span className={sub.completed ? "line-through text-gray-400" : ""}>
                   {sub.name}
                 </span>
               </div>
-              <button onClick={() => handleDeleteSubtask(index)} className="text-red-400 hover:text-red-600">
+              <button onClick={() => handleDeleteSubtask(sub._id)} className="text-red-400 hover:text-red-600">
                 <Trash2 size={16} />
               </button>
             </div>
           ))}
-
           <div className="flex items-center mt-2">
             <input
               type="text"
               className="bg-white/10 border border-white/20 rounded px-2 py-1 mr-2 text-sm w-full"
-              value={newSubtask}
-              onChange={(e) => setNewSubtask(e.target.value)}
+              value={newSubtaskName}
+              onChange={(e) => setNewSubtaskName(e.target.value)}
               placeholder="Add a subtask..."
             />
             <button onClick={handleAddSubtask} className="text-green-500 hover:text-green-700">

@@ -57,6 +57,12 @@ const userSchema = new Schema(
               },
               subtasks: [
                 {
+                  _id: {
+                    type: Schema.Types.ObjectId,
+                    default: function () {
+                      return new mongoose.Types.ObjectId();
+                    },
+                  },
                   name: { type: String, required: true },
                   completed: { type: Boolean, default: false },
                 },

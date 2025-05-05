@@ -140,6 +140,71 @@ export default function useTodoLists() {
     }
   }
 
+  async function addSubtaskToTask(listName, taskId, subtask) {
+    try {
+      const response = await axios.put(
+        `${API_BASE_URL}/api/users/todoLists/tasks`,
+        { listName, taskId, subtask },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error adding todo list:", err);
+      setError(err);
+    }
+  }
+
+  async function deleteSubtask(listName, taskId, subtaskId) {
+    try {
+      const response = await axios.delete(
+        `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+          data: { listName, taskId, subtaskId }
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error adding todo list:", err);
+      setError(err);
+    }
+  }
+
+  async function editSubtask(listName, taskId, subtaskId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
+        {
+          listName,
+          taskId,
+          subtaskId,
+          updatedFields,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error updating task:", err);
+      setError(err);
+    }
+  }
+
   useEffect(() => {
     if (user) {
       fetchTodoLists();
@@ -153,7 +218,10 @@ export default function useTodoLists() {
     fetchTodoLists,
     addTodoList,
     addTaskToTodoList,
+    addSubtaskToTask,
     editTask,
     editList,
+    editSubtask,
+    deleteSubtask,
   };
 }

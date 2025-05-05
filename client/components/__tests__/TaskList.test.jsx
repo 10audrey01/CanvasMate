@@ -101,7 +101,7 @@ describe("TaskList Component", () => {
       <TaskList name="Test Task List" tasks={tasks} isLoadingTasks={false} type="course"/>
     );
 
-    const addButton = screen.getByRole("button");
+    const addButton = screen.getByTestId("add-task-button");
     fireEvent.click(addButton);
 
     expect(screen.getByTestId("task-modal")).toBeInTheDocument();
