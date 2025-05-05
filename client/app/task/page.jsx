@@ -33,17 +33,17 @@ function SortableItem({ list, id }) {
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
+    cursor: "grab",
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="flex flex-col">
-      <div
-        className="h-6 bg-gray-700 rounded-t-md flex items-center justify-center cursor-grab"
-        {...attributes}
-        {...listeners}
-      >
-        <div className="w-10 h-1 bg-gray-500 rounded-full"></div>
-      </div>
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="flex flex-col"
+      {...attributes}
+      {...listeners}
+    >
       <TaskList
         key={list._id}
         name={list.listName}
