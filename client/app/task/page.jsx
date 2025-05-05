@@ -31,19 +31,22 @@ function SortableItem({ list, id }) {
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    cursor: "grab",
   };
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      className="flex flex-col"
-      {...attributes}
-      {...listeners}
-    >
+    <div style={style} className="flex flex-col w-80 relative">
+      {/* Long straight line drag handle across the top */}
+      <div
+        ref={setNodeRef}
+        className="absolute top-[10px] left-15 w-[72%] h-1 bg-zinc-400 hover:bg-zinc-500 rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center z-10"
+        {...attributes}
+        {...listeners}
+      >
+        {/* Empty span - the div itself is the line */}
+      </div>
+
+      {/* The task list remains non-draggable */}
       <TaskList
-        key={list._id}
         name={list.listName}
         tasks={list.tasks}
         isLoadingTasks={!list}
