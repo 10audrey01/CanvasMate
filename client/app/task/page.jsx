@@ -89,53 +89,13 @@ export default function TasksPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-4 p-6">
-          {/* View mode selector */}
-          <div className="flex justify-center mb-4">
-            <div
-              className="inline-flex rounded-md shadow-sm bg-gray-700"
-              role="group"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode("all")}
-                className={`px-4 py-2 text-sm font-medium rounded-l-lg ${
-                  viewMode === "all"
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-700 text-gray-300 hover:bg-gray-600"
-                }`}
-              >
-                All Tasks
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("daily")}
-                className={`px-4 py-2 text-sm font-medium ${
-                  viewMode === "daily"
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-700 text-gray-300 hover:bg-gray-600"
-                }`}
-              >
-                Due Today
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("weekly")}
-                className={`px-4 py-2 text-sm font-medium rounded-r-lg ${
-                  viewMode === "weekly"
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-700 text-gray-300 hover:bg-gray-600"
-                }`}
-              >
-                Due This Week
-              </button>
-            </div>
-          </div>
-
           <div className="flex gap-4 overflow-x-auto custom-scrollbar">
             <TaskSidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
               handleAddTodoList={handleAddTodoList}
+              viewMode={viewMode}
+              setViewMode={setViewMode}
             />
 
             {processedLists.map((list) => {
