@@ -24,7 +24,7 @@ export default function useTodoLists() {
         },
       });
 
-  
+
 
       setTodoLists(response.data);
 
@@ -144,7 +144,11 @@ export default function useTodoLists() {
     try {
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
-        { listName, taskId, subtask },
+        {
+          listName, taskId, subtask: {
+            ...subtask,
+          }
+        },
         {
           headers: {
             Authorization: `Bearer ${user.token}`,
@@ -188,7 +192,9 @@ export default function useTodoLists() {
           listName,
           taskId,
           subtaskId,
-          updatedFields,
+          updatedFields: {
+            ...updatedFields, 
+          },
         },
         {
           headers: {

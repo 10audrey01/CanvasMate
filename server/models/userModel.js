@@ -65,6 +65,12 @@ const userSchema = new Schema(
                   },
                   name: { type: String, required: true },
                   completed: { type: Boolean, default: false },
+                  startTime: {
+                    type: Date, 
+                  },
+                  endTime: {
+                    type: Date,
+                  },
                 },
               ],
               pointsPossible: {
