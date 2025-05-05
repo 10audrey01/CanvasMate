@@ -181,7 +181,6 @@ export default function SubtaskModal({ task, listName }) {
                                         className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
                                         placeholderText="Select Start"
                                     />
-
                                     <div className="text-sm font-semibold mb-1">End (Optional)</div>
                                     <DatePicker
                                         selected={endDateTime}
@@ -204,11 +203,10 @@ export default function SubtaskModal({ task, listName }) {
                                 <button
                                     onClick={handleAddSubtask}
                                     disabled={!newSubtaskName.trim()}
-                                    className={`px-4 py-2 rounded-md text-white transition-colors ${
-                                        newSubtaskName.trim()
-                                            ? "bg-green-600 hover:bg-green-700"
-                                            : "bg-green-400 cursor-not-allowed"
-                                    }`}
+                                    className={`px-4 py-2 rounded-md text-white transition-colors ${newSubtaskName.trim()
+                                        ? "bg-green-600 hover:bg-green-700"
+                                        : "bg-green-400 cursor-not-allowed"
+                                        }`}
                                 >
                                     Save Subtask
                                 </button>
