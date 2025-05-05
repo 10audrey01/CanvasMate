@@ -10,11 +10,6 @@ export default function UserTask({ task, onToggle }) {
   const [newSubtask, setNewSubtask] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const handleToggle = () => {
-    setIsCompleted((prev) => !prev);
-    onToggle(task, !isCompleted);
-  };
-
   const handleSubtaskToggle = (index) => {
     const updated = [...subtasks];
     updated[index].completed = !updated[index].completed;

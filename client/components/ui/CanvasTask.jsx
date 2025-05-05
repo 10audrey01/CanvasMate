@@ -38,10 +38,10 @@ export default function CanvasTask({ task }) {
             id={task._id}
             type="checkbox"
             className="mr-6"
-            checked={task.isCompleted}
+            checked={task.completed}
             disabled
           />
-          <span className={task.isCompleted ? "line-through text-gray-500" : ""}>
+          <span className={task.completed ? "line-through text-gray-500" : ""}>
             {task.taskName}
           </span>
         </div>

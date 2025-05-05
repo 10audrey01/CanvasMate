@@ -189,7 +189,7 @@ const editTodoList = asyncHandler(async (req, res) => {
       .json({ message: "List id and updated fields are required" });
   }
 
-  const todoList = user.todoLists.find((list) => list._id === listId);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(404).json({ message: "Todo list not found" });
   }
