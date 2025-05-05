@@ -64,6 +64,11 @@ const userSchema = new Schema(
                     },
                   },
                   name: { type: String, required: true },
+                  priority: {
+                    type: String,
+                    enum: ["low", "medium", "high"],
+                    default: "medium", // Default priority for subtasks
+                  },
                   completed: { type: Boolean, default: false },
                   startTime: {
                     type: Date, 

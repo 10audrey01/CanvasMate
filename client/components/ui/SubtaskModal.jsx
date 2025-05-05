@@ -1,5 +1,3 @@
-"use client";
-
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { CalendarClock, Plus, Trash2 } from "lucide-react";
 import DatePicker from "react-datepicker";
@@ -8,157 +6,217 @@ import { useState } from "react";
 import formatDate from "@/lib/formatDate";
 
 export default function SubtaskModal({ task, listName }) {
-  const { addSubtaskToTask, deleteSubtask, editSubtask } = useTodoListsContext();
-  const [newSubtaskName, setNewSubtaskName] = useState("");
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [startDateTime, setStartDateTime] = useState(null);
-  const [endDateTime, setEndDateTime] = useState(null);
+    const { addSubtaskToTask, deleteSubtask, editSubtask } = useTodoListsContext();
+    const [newSubtaskName, setNewSubtaskName] = useState("");
+    const [priority, setPriority] = useState("medium");
+    const [isExpanded, setIsExpanded] = useState(false);
+    const [showModal, setShowModal] = useState(false);
+    const [startDateTime, setStartDateTime] = useState(null);
+    const [endDateTime, setEndDateTime] = useState(null);
+    const [dueDate, setDueDate] = useState(null);
+    const [showAdvancedTimes, setShowAdvancedTimes] = useState(false); // New state
 
-  const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
-    try {
-      await editSubtask(listName, task._id, subtaskId, { completed: !wasCompleted });
-    } catch (error) {
-      console.error("Error updating subtask:", error);
-    }
-  };
-
-  const handleAddSubtask = async () => {
-    if (!newSubtaskName.trim()) {
-      alert("Please fill in all fields before adding a subtask.");
-      return;
-    }
-
-    const newSubtask = {
-      name: newSubtaskName.trim(),
-      completed: false,
-      startTime: startDateTime ? startDateTime.toISOString() : null,
-      endTime: endDateTime ? endDateTime.toISOString() : null,
+    const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
+        try {
+            await editSubtask(listName, task._id, subtaskId, { completed: !wasCompleted });
+        } catch (error) {
+            console.error("Error updating subtask:", error);
+        }
     };
 
-    try {
-      await addSubtaskToTask(listName, task._id, newSubtask);
-      task.subtasks.push(newSubtask);
-      setShowModal(false);
-      setNewSubtaskName("");
-      setStartDateTime(null);
-      setEndDateTime(null);
-    } catch (error) {
-      console.error("Failed to add subtask:", error);
-      alert("Failed to add subtask. Please try again.");
-    }
-  };
+    const handleAddSubtask = async () => {
+        if (!newSubtaskName.trim() || !dueDate) {
+            alert("Please provide both a subtask name and due date.");
+            return;
+        }
 
-  const handleDeleteSubtask = async (subtaskId) => {
-    try {
-      await deleteSubtask(listName, task._id, subtaskId);
-    } catch (error) {
-      console.error("Failed to remove subtask:", error);
-    }
-  };
+        const newSubtask = {
+            name: newSubtaskName.trim(),
+            priority: priority,
+            completed: false,
+            startTime: startDateTime ? startDateTime.toISOString() : null,
+            endTime: endDateTime ? endDateTime.toISOString() : null,
+            dueDate: dueDate ? dueDate.toISOString() : null,
+        };
 
-  return (
-    <div>
-      <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
-        {task.subtasks.map((sub) => (
-          <div key={sub._id} className="flex items-center justify-between mb-1">
-            <div className="flex flex-col">
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  className="mr-2"
-                  checked={sub.completed}
-                  onChange={() => handleSubtaskToggle(sub._id, sub.completed)}
-                />
-                <span className={sub.completed ? "line-through text-gray-400" : ""}>
-                  {sub.name}
-                </span>
-              </div>
-              {(sub.startTime || sub.endTime) && (
-                <div className="text-xs text-gray-500 mt-1">
-                  {sub.startTime && (
-                    <div>
-                      <span className="font-medium">Start:</span> {new Date(sub.startTime).toLocaleString()}
+        try {
+            await addSubtaskToTask(listName, task._id, newSubtask);
+            task.subtasks.push(newSubtask);
+            setShowModal(false);
+            setNewSubtaskName("");
+            setPriority("medium");
+            setStartDateTime(null);
+            setEndDateTime(null);
+            setDueDate(null);
+            setShowAdvancedTimes(false);
+        } catch (error) {
+            console.error("Failed to add subtask:", error);
+            alert("Failed to add subtask. Please try again.");
+        }
+    };
+
+    const handleDeleteSubtask = async (subtaskId) => {
+        try {
+            await deleteSubtask(listName, task._id, subtaskId);
+        } catch (error) {
+            console.error("Failed to remove subtask:", error);
+        }
+    };
+
+    return (
+        <div>
+            <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
+                {task.subtasks.map((sub) => (
+                    <div key={sub._id} className="flex items-center justify-between mb-1">
+                        <div className="flex flex-col">
+                            <div className="flex items-center">
+                                <input
+                                    type="checkbox"
+                                    className="mr-2"
+                                    checked={sub.completed}
+                                    onChange={() => handleSubtaskToggle(sub._id, sub.completed)}
+                                />
+                                <span className={sub.completed ? "line-through text-gray-400" : ""}>
+                                    {sub.name}
+                                </span>
+                            </div>
+                            {(sub.startTime || sub.endTime || sub.dueDate) && (
+                                <div className="text-xs text-gray-500 mt-1">
+                                    {sub.startTime && (
+                                        <div>
+                                            <span className="font-medium">Start:</span>{" "}
+                                            {new Date(sub.startTime).toLocaleString()}
+                                        </div>
+                                    )}
+                                    {sub.endTime && (
+                                        <div>
+                                            <span className="font-medium">End:</span>{" "}
+                                            {new Date(sub.endTime).toLocaleString()}
+                                        </div>
+                                    )}
+                                    {sub.dueDate && (
+                                        <div>
+                                            <span className="font-medium">Due:</span>{" "}
+                                            {new Date(sub.dueDate).toLocaleString()}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                        <button
+                            onClick={() => handleDeleteSubtask(sub._id)}
+                            className="text-red-400 hover:text-red-600"
+                        >
+                            <Trash2 size={16} />
+                        </button>
                     </div>
-                  )}
-                  {sub.endTime && (
-                    <div>
-                      <span className="font-medium">End:</span> {new Date(sub.endTime).toLocaleString()}
-                    </div>
-                  )}
+                ))}
+
+                <div className="flex items-center mt-2">
+                    <button
+                        onClick={() => setShowModal(true)}
+                        className="text-green-500 hover:text-green-700 flex items-center"
+                    >
+                        <Plus size={20} className="mr-1" />
+                        Add Subtask
+                    </button>
                 </div>
-              )}
-            </div>
-            <button
-              onClick={() => handleDeleteSubtask(sub._id)}
-              className="text-red-400 hover:text-red-600"
-            >
-              <Trash2 size={16} />
-            </button>
-          </div>
-        ))}
 
-        <div className="flex items-center mt-2">
-          <button
-            onClick={() => setShowModal(true)}
-            className="text-green-500 hover:text-green-700 flex items-center"
-          >
-            <Plus size={20} className="mr-1" />
-            Add Subtask
-          </button>
+                {showModal && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
+                        <div className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300">
+                            <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
+
+                            <input
+                                type="text"
+                                placeholder="Subtask name"
+                                className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
+                                value={newSubtaskName}
+                                onChange={(e) => setNewSubtaskName(e.target.value)}
+                            />
+
+                            <div className="text-sm font-semibold mb-1">Priority</div>
+                            <select
+                                value={priority}
+                                onChange={(e) => setPriority(e.target.value)}
+                                className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
+                            >
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+
+                            <div className="text-sm mb-3">
+                                Selected Priority:{" "}
+                                <span className={`font-semibold text-${priority === "low" ? "green" : priority === "high" ? "red" : "yellow"}-600`}>
+                                    {priority.charAt(0).toUpperCase() + priority.slice(1)}
+                                </span>
+                            </div>
+
+                            <div className="text-sm font-semibold mb-1">Due (Required)</div>
+                            <DatePicker
+                                selected={dueDate}
+                                onChange={(date) => setDueDate(date)}
+                                showTimeSelect
+                                dateFormat="Pp"
+                                className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
+                                placeholderText="Select Due Date"
+                            />
+
+                            <button
+                                onClick={() => setShowAdvancedTimes(!showAdvancedTimes)}
+                                className="text-sm text-blue-600 hover:underline mb-3"
+                            >
+                                {showAdvancedTimes ? "Hide Optional Start/End Time" : "Add Optional Start/End Time"}
+                            </button>
+
+                            {showAdvancedTimes && (
+                                <>
+                                    <div className="text-sm font-semibold mb-1">Start (Optional)</div>
+                                    <DatePicker
+                                        selected={startDateTime}
+                                        onChange={(date) => setStartDateTime(date)}
+                                        showTimeSelect
+                                        dateFormat="Pp"
+                                        className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
+                                        placeholderText="Select Start"
+                                    />
+
+                                    <div className="text-sm font-semibold mb-1">End (Optional)</div>
+                                    <DatePicker
+                                        selected={endDateTime}
+                                        onChange={(date) => setEndDateTime(date)}
+                                        showTimeSelect
+                                        dateFormat="Pp"
+                                        className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
+                                        placeholderText="Select End"
+                                    />
+                                </>
+                            )}
+
+                            <div className="p-6 border-t flex justify-end gap-2">
+                                <button
+                                    onClick={() => setShowModal(false)}
+                                    className="px-4 py-2 border rounded-md text-red-600 hover:bg-red-100 transition-colors"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    onClick={handleAddSubtask}
+                                    disabled={!newSubtaskName.trim()}
+                                    className={`px-4 py-2 rounded-md text-white transition-colors ${
+                                        newSubtaskName.trim()
+                                            ? "bg-green-600 hover:bg-green-700"
+                                            : "bg-green-400 cursor-not-allowed"
+                                    }`}
+                                >
+                                    Save Subtask
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>
-
-        {showModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-            <div className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300">
-              <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
-
-              <input
-                type="text"
-                placeholder="Subtask name"
-                className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
-                value={newSubtaskName}
-                onChange={(e) => setNewSubtaskName(e.target.value)}
-              />
-
-              <div className="text-sm font-semibold mb-1">Start (Optional) </div>
-              <DatePicker
-                selected={startDateTime}
-                onChange={(date) => setStartDateTime(date)}
-                showTimeSelect
-                dateFormat="Pp"
-                className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
-                placeholderText="Select Start"
-              />
-
-              <div className="text-sm font-semibold mb-1">End (Optional) </div>
-              <DatePicker
-                selected={endDateTime}
-                onChange={(date) => setEndDateTime(date)}
-                showTimeSelect
-                dateFormat="Pp"
-                className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
-                placeholderText="Select End"
-              />
-
-              <div className="flex justify-end gap-2">
-                <button
-                  className="bg-gray-200 text-black px-4 py-1 rounded hover:bg-gray-300"
-                  onClick={() => setShowModal(false)}
-                >
-                  Cancel
-                </button>
-                <button
-                  className="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700"
-                  onClick={handleAddSubtask}
-                >
-                  Save
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+    );
 }
