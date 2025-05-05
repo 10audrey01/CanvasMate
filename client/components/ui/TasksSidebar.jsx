@@ -38,7 +38,7 @@ export function TaskSidebar({
 
   return (
     <div className="w-64 min-w-64 h-full">
-      {/* View mode selector (radio style) - Now outside and above dropdown */}
+      {/* View mode selector */}
       <div className="p-4 pb-0">
         <div className="rounded-md">
           <div className="flex items-center mb-2">
