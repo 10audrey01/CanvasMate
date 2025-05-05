@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { useAuthContext } from "@/hooks/useAuthContext";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation"; 
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 
 export default function Home() {
   const { user } = useAuthContext();
   const [userInfo, setUserInfo] = useState(null);
   const [error, setError] = useState("");
+  const router = useRouter();
 
   // Getting user data and displaying it
   useEffect(() => {
@@ -34,6 +36,12 @@ export default function Home() {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (user) {
+      router.push("/calendar");
+    }
+  }, [user]);
+
   return (
     <ProtectedUserRoute>
       <div>
@@ -41,8 +49,8 @@ export default function Home() {
           {/* Main content area */}
           <div className="flex-1 flex items-center justify-center">
             <div className="bg-white/20 backdrop-blur-md p-12 rounded-2xl shadow-xl text-center text-white max-w-md w-full">
-              <h2 className="text-2xl font-light mb-4">Calendar View</h2>
-              <p className="text-white/80 mb-4">Plz implement calendar :D</p>
+              <h2 className="text-2xl font-light mb-4">Welcome!</h2>
+              <p className="text-white/80 mb-4"> Redirecting to your calendar</p>
 
               {error && <p className="text-red-400">{error}</p>}
 

@@ -38,6 +38,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
           _id: assignment.id.toString(),
           taskName: assignment.name,
           dueDate: assignment.due_at,
+          pointsPossible: assignment.points_possible,
           completed: assignment.has_submitted_submissions,
           type: "canvas",
         }));
@@ -51,6 +52,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
           position: user.todoLists.length,
         });
       } else {
+
         console.log("Course found in user's todo lists");
         // If the course is already in the user's todo lists,
         const assignments = await getAssignments(req, courseId);
@@ -110,12 +112,14 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
         }
       }
     }
+    
     user.todoLists.forEach((list, index) => {
       if (list.position === undefined) {
         list.position = index;
       }
     });
     await user.save();
+    const updatedUser = await User.findById(req.user.id);  
 
     // Return the updated todo lists
     const updatedTodoLists = user.todoLists.map((list) => ({
