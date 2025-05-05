@@ -26,7 +26,7 @@ export default function UserTask({ task, onToggle, listName }) {
   };
 
   const handleAddSubtask = async () => {
-    if (!newSubtaskName.trim() || !startDateTime || !endDateTime) {
+    if (!newSubtaskName.trim()) {
       alert("Please fill in all fields before adding a subtask.");
       return;
     }
@@ -34,17 +34,13 @@ export default function UserTask({ task, onToggle, listName }) {
     const newSubtask = {
       name: newSubtaskName.trim(),
       completed: false,
-      startTime: startDateTime.toISOString(),
-      endTime: endDateTime.toISOString(),
+      startTime: startDateTime ? startDateTime.toISOString() : null,
+      endTime: endDateTime ? endDateTime.toISOString() : null,
     };
 
     try {
-      // Add the subtask to the backend
       await addSubtaskToTask(listName, task._id, newSubtask);
-      // Update the local state (if not automatically updated by context)
       task.subtasks.push(newSubtask);
-
-      // Reset modal state
       setShowModal(false);
       setNewSubtaskName("");
       setStartDateTime(null);
@@ -111,7 +107,6 @@ export default function UserTask({ task, onToggle, listName }) {
                       {sub.name}
                     </span>
                   </div>
-                  {/* Display start and end times */}
                   {(sub.startTime || sub.endTime) && (
                     <div className="text-xs text-gray-500 mt-1">
                       {sub.startTime && (
@@ -162,24 +157,24 @@ export default function UserTask({ task, onToggle, listName }) {
               onChange={(e) => setNewSubtaskName(e.target.value)}
             />
 
-            <div className="text-sm font-semibold mb-1">Start</div>
+            <div className="text-sm font-semibold mb-1">Start (Optional) </div>
             <DatePicker
               selected={startDateTime}
               onChange={(date) => setStartDateTime(date)}
               showTimeSelect
               dateFormat="Pp"
               className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
-              placeholderText="Select start date and time"
+              placeholderText="Select Start"
             />
 
-            <div className="text-sm font-semibold mb-1">End</div>
+            <div className="text-sm font-semibold mb-1">End (Optional) </div>
             <DatePicker
               selected={endDateTime}
               onChange={(date) => setEndDateTime(date)}
               showTimeSelect
               dateFormat="Pp"
               className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
-              placeholderText="Select end date and time"
+              placeholderText="Select End"
             />
 
             <div className="flex justify-end gap-2">
