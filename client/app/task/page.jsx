@@ -1,8 +1,6 @@
 "use client";
 
 import TaskList from "@/components/ui/TaskList";
-import useCourses from "@/hooks/useCourses";
-import useAssignments from "@/hooks/useAssignments";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
@@ -63,6 +61,7 @@ export default function TasksPage() {
     editList,
   } = useTodoListsContext();
   const [orderedLists, setOrderedLists] = useState([]);
+  const [isDragging, setIsDragging] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -71,16 +70,50 @@ export default function TasksPage() {
     })
   );
 
-  // Update orderedLists when todoLists changes
+  // Update orderedLists when todoLists changes, sort by position
   useEffect(() => {
     if (todoLists) {
-      setOrderedLists(todoLists.filter((list) => list.isViewing));
+      const visibleLists = todoLists.filter((list) => list.isViewing);
+      // Sort lists by position value
+      const sortedLists = [...visibleLists].sort((a, b) => {
+        // If position doesn't exist, default to a high value
+        const posA =
+          a.position !== undefined ? a.position : Number.MAX_SAFE_INTEGER;
+        const posB =
+          b.position !== undefined ? b.position : Number.MAX_SAFE_INTEGER;
+        return posA - posB;
+      });
+
+      // Only update if not in the middle of a drag operation
+      // or if lengths differ (lists added/removed)
+      if (!isDragging || sortedLists.length !== orderedLists.length) {
+        setOrderedLists(sortedLists);
+      }
     }
   }, [todoLists]);
 
+  // Function to update positions in the backend after drag
+  const updatePositions = async (reorderedLists) => {
+    try {
+      // Update each list's position in the backend
+      const updatePromises = reorderedLists.map((list, index) => {
+        return editList(list._id, { position: index });
+      });
+
+      await Promise.all(updatePromises);
+      // Once all updates are complete, set isDragging to false
+      setIsDragging(false);
+    } catch (error) {
+      console.error("Error updating list positions:", error);
+      setIsDragging(false);
+    }
+  };
+
   const handleAddTodoList = async (listName) => {
     try {
-      await addTodoList(listName);
+      // Add new list with position at the end
+      const position = orderedLists.length;
+      await addTodoList(listName, position);
     } catch (error) {
       console.error("Error adding todo list:", error);
     }
@@ -101,13 +134,24 @@ export default function TasksPage() {
     const { active, over } = event;
 
     if (active.id !== over.id) {
+      setIsDragging(true); // Set drag state to true
       setOrderedLists((items) => {
         const oldIndex = items.findIndex((item) => item._id === active.id);
         const newIndex = items.findIndex((item) => item._id === over.id);
 
-        return arrayMove(items, oldIndex, newIndex);
+        const newOrderedLists = arrayMove(items, oldIndex, newIndex);
+
+        // Update positions in the backend
+        updatePositions(newOrderedLists);
+
+        return newOrderedLists;
       });
     }
+  }
+
+  // Add drag start handler to set the dragging state
+  function handleDragStart() {
+    setIsDragging(true);
   }
 
   return (
@@ -132,6 +176,7 @@ export default function TasksPage() {
             sensors={sensors}
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
+            onDragStart={handleDragStart}
           >
             <div className="flex gap-4">
               <SortableContext
