@@ -37,17 +37,25 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
         _id: assignment.id.toString(),
         taskName: assignment.name,
         dueDate: assignment.due_at,
+        pointsPossible: assignment.points_possible,
         completed: assignment.has_submitted_submissions,
         type: "canvas",
       }));
 
       // Create a new todo list for the course
-      user.todoLists.push({
-        _id: courseId.toString(),
-        listName: courseName,
-        type: "canvas",
-        tasks: formattedAssignments,
-      });
+      await User.updateOne(
+        { _id: user.id },
+        {
+          $addToSet: {
+            todoLists: {
+              _id: courseId.toString(),
+              listName: courseName,
+              type: "canvas",
+              tasks: formattedAssignments,
+            }
+          }
+        }
+      );
     } else {
         console.log("Course found in user's todo lists");
       // If the course is already in the user's todo lists, 
@@ -102,9 +110,10 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
 }
   // Save the updated user document
   await user.save();
+  const updatedUser = await User.findById(req.user.id);  
 
   // Return the updated todo lists
-    const updatedTodoLists = user.todoLists.map((list) => ({
+    const updatedTodoLists = updatedUser.todoLists.map((list) => ({
         _id: list._id,
         listName: list.listName,
         type: list.type,
