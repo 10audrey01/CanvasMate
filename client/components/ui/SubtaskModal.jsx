@@ -25,7 +25,7 @@ export default function SubtaskModal({ task, listName }) {
     };
 
     const handleAddSubtask = async () => {
-        if (!newSubtaskName.trim() || !dueDate) {
+        if (!newSubtaskName.trim()) {
             alert("Please provide both a subtask name and due date.");
             return;
         }
