@@ -61,7 +61,7 @@ export default function TasksPage() {
     isLoading: todoListsLoading,
     error,
     addTodoList,
-    editList,
+    editTodoList,
   } = useTodoListsContext();
   // State for view mode: 'all', 'daily', 'weekly'
   const [viewMode, setViewMode] = useState("all");
@@ -128,7 +128,7 @@ export default function TasksPage() {
   const updatePositions = async (reorderedLists) => {
     try {
       const updatePromises = reorderedLists.map((list, index) =>
-        editList(list._id, { position: index })
+        editTodoList(list._id, { position: index })
       );
       await Promise.all(updatePromises);
       setIsDragging(false);
@@ -159,7 +159,7 @@ export default function TasksPage() {
   // Function to handle when a list is toggled in the sidebar
   const handleToggleViewing = async (list) => {
     try {
-      await editList(list._id, { isViewing: !list.isViewing });
+      await editTodoList(list._id, { isViewing: !list.isViewing });
     } catch (error) {
       console.error("Error adding updating todo list:", error);
     }

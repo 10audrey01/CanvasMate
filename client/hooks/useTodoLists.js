@@ -66,7 +66,7 @@ export default function useTodoLists() {
     }
   }
 
-  async function editList(listId, updatedFields) {
+  async function editTodoList(listId, updatedFields) {
     try {
       const response = await axios.patch(
         `${API_BASE_URL}/api/users/todoLists`,
@@ -109,7 +109,7 @@ export default function useTodoLists() {
     }
   }
 
-  async function addTaskToTodoList(listId, task) {
+  async function addTask(listId, task) {
     try {
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists`,
@@ -274,9 +274,9 @@ export default function useTodoLists() {
     error,
     fetchTodoLists,
     addTodoList,
-    editList,
+    editTodoList,
     deleteTodoList,
-    addTaskToTodoList,
+    addTask,
     editTask,
     deleteTask,
     addSubtaskToTask,

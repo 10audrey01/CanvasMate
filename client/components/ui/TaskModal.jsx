@@ -22,7 +22,7 @@ export default function TaskModal({
       ? new Date(taskToEdit.dueDate).toISOString().split("T")[0]
       : null
   );
-  const { addTaskToTodoList, editTask } = useTodoListsContext();
+  const { addTask, editTask } = useTodoListsContext();
 
   if (!isOpen) return null;
 
@@ -39,7 +39,7 @@ export default function TaskModal({
 
     try {
       if (!taskToEdit) {
-        await addTaskToTodoList(list._id, newTask);
+        await addTask(list._id, newTask);
       } else {
         await editTask(list._id, taskToEdit._id, newTask);
       }
