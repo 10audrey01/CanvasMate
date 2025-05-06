@@ -15,11 +15,18 @@ export default function CalendarPage() {
   useEffect(() => {
     if (!isLoading && !error) {
       const formattedEvents = todoLists.flatMap((list) =>
-        list.tasks.map((task) => ({
-          title: task.taskName,
-          start: task.dueDate,
-          end: task.dueDate, 
-        }))
+        list.tasks.flatMap((task) => [
+          {
+            title: task.taskName,
+            start: task.dueDate,
+            end: task.dueDate,
+          },
+          ...task.subtasks.map((subtask) => ({
+            title: subtask.name,
+            start: subtask.dueDate,
+            end: subtask.dueDate,
+          })),
+        ])
       );
       setEvents(formattedEvents);
     }
