@@ -1,9 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ChevronUp, Plus, X, Check } from "lucide-react";
+import { ChevronUp, Plus, X, Check, Calendar } from "lucide-react";
 
-export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
+export function TaskSidebar({
+  lists,
+  handleToggleViewing,
+  handleAddTodoList,
+  viewMode,
+  setViewMode,
+}) {
   const [collapsed, setCollapsed] = React.useState(false);
   const [isAddingList, setIsAddingList] = React.useState(false);
   const [newListName, setNewListName] = React.useState("");
@@ -32,8 +38,74 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
 
   return (
     <div className="w-64 min-w-64 h-full">
-      <div className="p-4">
-        <div className="flex items-center justify-between mb-4">
+      {/* View mode selector */}
+      <div className="p-4 pb-0">
+        <div className="rounded-md">
+          <div className="flex items-center mb-2">
+            <Calendar className="h-4 w-4 text-gray-300 mr-2" />
+            <h3 className="text-sm text-gray-300 font-medium">
+              Filter by date
+            </h3>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center">
+              <input
+                type="radio"
+                id="all-tasks"
+                name="view-mode"
+                value="all"
+                checked={viewMode === "all"}
+                onChange={() => setViewMode("all")}
+                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+              />
+              <label
+                htmlFor="all-tasks"
+                className="ml-2 text-sm text-white cursor-pointer"
+              >
+                All tasks
+              </label>
+            </div>
+            <div className="flex items-center">
+              <input
+                type="radio"
+                id="due-today"
+                name="view-mode"
+                value="daily"
+                checked={viewMode === "daily"}
+                onChange={() => setViewMode("daily")}
+                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+              />
+              <label
+                htmlFor="due-today"
+                className="ml-2 text-sm text-white cursor-pointer"
+              >
+                Due today
+              </label>
+            </div>
+            <div className="flex items-center">
+              <input
+                type="radio"
+                id="due-this-week"
+                name="view-mode"
+                value="weekly"
+                checked={viewMode === "weekly"}
+                onChange={() => setViewMode("weekly")}
+                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+              />
+              <label
+                htmlFor="due-this-week"
+                className="ml-2 text-sm text-white cursor-pointer"
+              >
+                Due this week
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Lists dropdown section */}
+      <div className="p-4 pt-2">
+        <div className="flex items-center justify-between mb-4 mt-2 pt-2 border-t border-gray-700">
           <h2 className="text-lg font-medium text-white">Lists</h2>
           <button
             onClick={toggleCollapsed}
@@ -71,7 +143,7 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
             })}
 
             {isAddingList ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 mt-2">
                 <input
                   type="text"
                   value={newListName}
@@ -95,7 +167,7 @@ export function TaskSidebar({ lists, handleToggleViewing, handleAddTodoList }) {
             ) : (
               <button
                 onClick={addNewList}
-                className="flex items-center gap-2 text-sm text-white hover:text-gray-900 mt-2 w-full cursor-pointer"
+                className="flex items-center gap-2 text-sm text-white hover:text-gray-300 mt-2 w-full cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 Create new list

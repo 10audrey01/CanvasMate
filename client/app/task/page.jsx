@@ -63,53 +63,89 @@ export default function TasksPage() {
     addTodoList,
     editList,
   } = useTodoListsContext();
-  const [orderedLists, setOrderedLists] = useState([]);
-  const [isDragging, setIsDragging] = useState(false);
+// State for view mode: 'all', 'daily', 'weekly'
+const [viewMode, setViewMode] = useState("all");
 
-  const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  );
+// State for ordered lists and dragging
+const [orderedLists, setOrderedLists] = useState([]);
+const [isDragging, setIsDragging] = useState(false);
 
-  // Update orderedLists when todoLists changes, sort by position
-  useEffect(() => {
-    if (todoLists) {
-      const visibleLists = todoLists.filter((list) => list.isViewing);
-      // Sort lists by position value
-      const sortedLists = [...visibleLists].sort((a, b) => {
-        // If position doesn't exist, default to a high value
-        const posA =
-          a.position !== undefined ? a.position : Number.MAX_SAFE_INTEGER;
-        const posB =
-          b.position !== undefined ? b.position : Number.MAX_SAFE_INTEGER;
-        return posA - posB;
-      });
+const sensors = useSensors(
+  useSensor(PointerSensor),
+  useSensor(KeyboardSensor, {
+    coordinateGetter: sortableKeyboardCoordinates,
+  })
+);
 
+// Function to filter tasks based on the view mode
+const filterTasksByDueDate = (tasks, mode) => {
+  if (!tasks || mode === "all") return tasks;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+
+  const endOfWeek = new Date(today);
+  endOfWeek.setDate(today.getDate() + (7 - today.getDay()));
+
+  return tasks.filter((task) => {
+    if (!task.dueDate) return false;
+
+    const taskDueDate = new Date(task.dueDate);
+    taskDueDate.setHours(0, 0, 0, 0);
+
+    if (mode === "daily") {
+      return taskDueDate.getTime() === today.getTime();
       // Only update if not in the middle of a drag operation
       if (!isDragging) {
         setOrderedLists(sortedLists);
       }
     }
-  }, [todoLists]);
 
-  // Function to update positions in the backend after drag
-  const updatePositions = async (reorderedLists) => {
-    try {
-      // Update each list's position in the backend
-      const updatePromises = reorderedLists.map((list, index) => {
-        return editList(list._id, { position: index });
-      });
-
-      await Promise.all(updatePromises);
-      // Once all updates are complete, set isDragging to false
-      setIsDragging(false);
-    } catch (error) {
-      console.error("Error updating list positions:", error);
-      setIsDragging(false);
+    if (mode === "weekly") {
+      return taskDueDate >= today && taskDueDate <= endOfWeek;
     }
-  };
+
+    return true;
+  });
+};
+
+// Update orderedLists when todoLists changes, sort by position
+useEffect(() => {
+  if (todoLists) {
+    const visibleLists = todoLists.filter((list) => list.isViewing);
+    const sortedLists = [...visibleLists].sort((a, b) => {
+      const posA = a.position !== undefined ? a.position : Number.MAX_SAFE_INTEGER;
+      const posB = b.position !== undefined ? b.position : Number.MAX_SAFE_INTEGER;
+      return posA - posB;
+    });
+
+    if (sortedLists.length !== orderedLists.length) {
+      setOrderedLists(sortedLists);
+    }
+  }
+}, [todoLists]);
+
+// Function to update positions in the backend after drag
+const updatePositions = async (reorderedLists) => {
+  try {
+    const updatePromises = reorderedLists.map((list, index) =>
+      editList(list._id, { position: index })
+    );
+    await Promise.all(updatePromises);
+    setIsDragging(false);
+  } catch (error) {
+    console.error("Error updating list positions:", error);
+    setIsDragging(false);
+  }
+};
+
+// Process lists to filter tasks based on view mode
+const processedLists = orderedLists.map((list) => ({
+  ...list,
+  tasks: filterTasksByDueDate(list.tasks, viewMode),
+}));
+
 
   const handleAddTodoList = async (listName) => {
     try {
@@ -167,30 +203,45 @@ export default function TasksPage() {
           <h1>Error: {error.message}</h1>
         </div>
       ) : (
-        <div className="flex gap-4 p-6 overflow-x-auto custom-scrollbar">
-          <TaskSidebar
-            lists={todoLists}
-            handleToggleViewing={handleToggleViewing}
-            handleAddTodoList={handleAddTodoList}
-          />
+<div className="flex flex-col gap-4 p-6">
+  <div className="flex gap-4 overflow-x-auto custom-scrollbar">
+    <TaskSidebar
+      lists={todoLists}
+      handleToggleViewing={handleToggleViewing}
+      handleAddTodoList={handleAddTodoList}
+      viewMode={viewMode}
+      setViewMode={setViewMode}
+    />
 
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
-            onDragStart={handleDragStart}
-          >
-            <div className="flex gap-4">
-              <SortableContext
-                items={orderedLists.map((list) => list._id)}
-                strategy={horizontalListSortingStrategy}
-              >
-                {orderedLists.map((list) => (
-                  <SortableItem key={list._id} id={list._id} list={list} />
-                ))}
-              </SortableContext>
-            </div>
-          </DndContext>
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      onDragEnd={handleDragEnd}
+      onDragStart={handleDragStart}
+    >
+      <SortableContext
+        items={processedLists.map((list) => list._id)}
+        strategy={horizontalListSortingStrategy}
+      >
+        <div className="flex gap-4">
+          {processedLists.map((list) => {
+            if (!list.isViewing) return null;
+
+            // Skip empty lists in non-"all" modes
+            if (viewMode !== "all" && (!list.tasks || list.tasks.length === 0)) {
+              return null;
+            }
+
+            return (
+              <SortableItem key={list._id} id={list._id} list={list} />
+            );
+          })}
+        </div>
+      </SortableContext>
+    </DndContext>
+  </div>
+</div>
+
         </div>
       )}
     </ProtectedUserRoute>
