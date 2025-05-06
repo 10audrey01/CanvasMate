@@ -29,6 +29,11 @@ export default function SubtaskModal({ task, listName }) {
             return;
         }
 
+        if ((startDateTime && !endDateTime) || (!startDateTime && endDateTime)) {
+            alert("Please provide both start and stop times, or leave both empty.");
+            return;
+          }
+
         const newSubtask = {
             name: newSubtaskName.trim(),
             priority,
@@ -97,31 +102,42 @@ export default function SubtaskModal({ task, listName }) {
                                     {sub.name}
                                 </span>
                             </div>
-                            <div className="text-xs text-gray-500 mt-1">
-                                <span className="font-medium">Priority:</span> {sub.priority}
-                            </div>
-                            {(sub.startTime || sub.endTime || sub.dueDate) && (
-                                <div className="text-xs text-gray-500 mt-1">
-                                    {sub.startTime && (
-                                        <div>
-                                            <span className="font-medium">Start:</span>{" "}
-                                            {new Date(sub.startTime).toLocaleString()}
-                                        </div>
-                                    )}
-                                    {sub.endTime && (
-                                        <div>
-                                            <span className="font-medium">End:</span>{" "}
-                                            {new Date(sub.endTime).toLocaleString()}
-                                        </div>
-                                    )}
-                                    {sub.dueDate && (
-                                        <div>
-                                            <span className="font-medium">Due:</span>{" "}
-                                            {new Date(sub.dueDate).toLocaleString()}
-                                        </div>
-                                    )}
+                            <div className="flex gap-2 flex-wrap mt-1">
+                                {/* Priority badge */}
+                                <div
+                                    className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
+                                        sub.priority.toLowerCase()
+                                    )}`}
+                                >
+                                    <span
+                                        className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
+                                            sub.priority.toLowerCase()
+                                        )}`}
+                                    ></span>
+                                    <span className="capitalize">{sub.priority} Priority</span>
                                 </div>
-                            )}
+
+                                {/* Due Date */}
+                                {sub.dueDate && (
+                                    <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5">
+                                        <CalendarClock className="inline my-0.5 mr-2" size={16} />
+                                        {new Date(sub.dueDate).toLocaleString()}
+                                    </div>
+                                )}
+
+                                {/* Optional Start/End Time */}
+                                {sub.startTime && (
+                                    <div className="flex items-center text-xs bg-gray-300/30 rounded-full px-2 py-0.5 text-gray-700">
+                                        Start: {new Date(sub.startTime).toLocaleString()}
+                                    </div>
+                                )}
+                                {sub.endTime && (
+                                    <div className="flex items-center text-xs bg-gray-300/30 rounded-full px-2 py-0.5 text-gray-700">
+                                        End: {new Date(sub.endTime).toLocaleString()}
+                                    </div>
+                                )}
+                            </div>
+
                         </div>
                         <button
                             onClick={() => handleDeleteSubtask(sub._id)}
@@ -176,6 +192,7 @@ export default function SubtaskModal({ task, listName }) {
                                 selected={dueDate}
                                 onChange={(date) => setDueDate(date)}
                                 showTimeSelect
+                                timeIntervals={15}
                                 dateFormat="Pp"
                                 className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
                                 placeholderText="Select Due Date"
@@ -195,6 +212,7 @@ export default function SubtaskModal({ task, listName }) {
                                         selected={startDateTime}
                                         onChange={(date) => setStartDateTime(date)}
                                         showTimeSelect
+                                        timeIntervals={15}
                                         dateFormat="Pp"
                                         className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
                                         placeholderText="Select Start"
@@ -204,6 +222,7 @@ export default function SubtaskModal({ task, listName }) {
                                         selected={endDateTime}
                                         onChange={(date) => setEndDateTime(date)}
                                         showTimeSelect
+                                        timeIntervals={15}
                                         dateFormat="Pp"
                                         className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
                                         placeholderText="Select End"
@@ -226,7 +245,7 @@ export default function SubtaskModal({ task, listName }) {
                                         : "bg-green-400 cursor-not-allowed"
                                         }`}
                                 >
-                                    Save Subtask
+                                    Save
                                 </button>
                             </div>
                         </div>
