@@ -5,13 +5,25 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import useTodoLists from "@/hooks/useTodoLists";
 
 export default function CalendarPage() {
-  const [events, setEvents] = useState([
-    { title: "Event 1", date: "2025-05-10" },
-    { title: "Event 2", date: "2025-05-15" },
-  ]);
+  const { todoLists, isLoading, error } = useTodoLists();
+  const [events, setEvents] = useState([]);
+
+  useEffect(() => {
+    if (!isLoading && !error) {
+      const formattedEvents = todoLists.flatMap((list) =>
+        list.tasks.map((task) => ({
+          title: task.taskName,
+          start: task.dueDate,
+          end: task.dueDate, 
+        }))
+      );
+      setEvents(formattedEvents);
+    }
+  }, [todoLists, isLoading, error]);
 
   const handleDateClick = (info) => {
     alert(`Clicked on date: ${info.dateStr}`);
