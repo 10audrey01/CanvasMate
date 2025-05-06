@@ -28,7 +28,13 @@ export default function UserTask({ task, onToggle, listName }) {
               checked={isCompleted}
               onChange={handleToggle}
             />
-            <span className={isCompleted ? "line-through text-gray-500" : ""}>
+            <span
+              className={
+                isCompleted
+                  ? "line-through text-gray-500 text-left"
+                  : "text-left"
+              }
+            >
               {task.taskName}
             </span>
           </div>

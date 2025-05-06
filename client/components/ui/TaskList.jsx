@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useCourses from "@/hooks/useCourses.js";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { ClipLoader } from "react-spinners";
 import { CirclePlus } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
@@ -9,10 +10,13 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
+import CompleteTaskSection from "./CompleteTaskSection";
 
 export default function TaskList({ name, tasks, isLoadingTasks }) {
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
-  const {editTask} = useTodoListsContext();
+  const { editTask } = useTodoListsContext();
+  const [isCompleteSectionOpen, setIsCompleteSectionOpen] = useState(false);
+  const completeSectionRef = useRef(null);
 
   const openModal = () => setIsTaskModalOpen(true);
   const closeModal = () => setIsTaskModalOpen(false);
@@ -24,7 +28,21 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
     } catch (error) {
       console.error("Error adding updating task:", error);
     }
-  }
+  };
+
+  const toggleCompleteSection = () => {
+    setIsCompleteSectionOpen((prev) => !prev);
+  };
+
+  // When the section opens, scroll it into view automatically
+  useEffect(() => {
+    if (isCompleteSectionOpen && completeSectionRef.current) {
+      completeSectionRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [isCompleteSectionOpen]);
 
   return (
     <div>
@@ -37,17 +55,49 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
         ) : tasks.length === 0 ? (
           <p>No tasks!</p>
         ) : (
-          <div className="overflow-y-auto h-full pb-12 custom-scrollbar" >
-            {
-              tasks.map((task) => {
+          <div className="overflow-y-auto h-[80%] custom-scrollbar">
+            <div className="min-h-0">
+              {tasks.map((task) => {
                 if (task.type === "canvas") {
-                  return <CanvasTask key={task._id} task={task} listName={name} />
+                  return (
+                    <CanvasTask key={task._id} task={task} listName={name} />
+                  );
                 } else {
-                  return <UserTask key={task._id} task={task} onToggle={handleToggleTask} listName={name} />
+                  return (
+                    <UserTask
+                      key={task._id}
+                      task={task}
+                      onToggle={handleToggleTask}
+                      listName={name}
+                    />
+                  );
                 }
-              })
-            }
-            
+              })}
+
+              <div className="relative bottom-0 left-0 flex flex-col my-5 ml-2">
+                <button
+                  onClick={toggleCompleteSection}
+                  className="text-sm text-white hover:text-blue-600 flex items-center"
+                >
+                  {isCompleteSectionOpen ? (
+                    <ChevronDown size={18} />
+                  ) : (
+                    <ChevronRight size={18} />
+                  )}
+                  <span className="ml-1">Completed</span>
+                </button>
+
+                {isCompleteSectionOpen && (
+                  <div ref={completeSectionRef}>
+                    <CompleteTaskSection
+                      isOpen={isCompleteSectionOpen}
+                      closeModal={toggleCompleteSection}
+                      listName={name}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         )}
         <div className="absolute bottom-0 right-0 flex justify-center m-5">
@@ -60,7 +110,11 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
           </button>
         </div>
       </div>
-      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} listName={name}/>
+      <TaskModal
+        isOpen={isTaskModalOpen}
+        closeModal={closeModal}
+        listName={name}
+      />
     </div>
   );
 }

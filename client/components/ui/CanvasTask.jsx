@@ -24,7 +24,13 @@ export default function CanvasTask({ task, listName }) {
             checked={task.completed}
             disabled
           />
-          <span className={task.completed ? "line-through text-gray-500" : ""}>
+          <span
+            className={
+              task.completed
+                ? "line-through text-gray-500 text-left"
+                : "text-left"
+            }
+          >
             {task.taskName}
           </span>
         </div>
@@ -33,7 +39,11 @@ export default function CanvasTask({ task, listName }) {
             onClick={toggleSubtaskModal}
             className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
           >
-            {isSubtaskModalOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+            {isSubtaskModalOpen ? (
+              <ChevronDown size={18} />
+            ) : (
+              <ChevronRight size={18} />
+            )}
             <span className="ml-1">Subtasks</span>
           </button>
           <CanvasLogo className="w-4 h-4" />
