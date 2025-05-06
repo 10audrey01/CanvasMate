@@ -13,6 +13,9 @@ import TaskModal from "./TaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
 export default function TaskList({ name, tasks, isLoadingTasks }) {
+  // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
+  const [taskList, setTaskList] = useState(tasks);
+
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const { editTask } = useTodoListsContext();
   const [isCompleteSectionOpen, setIsCompleteSectionOpen] = useState(false);
@@ -25,6 +28,13 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
   const handleToggleTask = async (task, isCompleted) => {
     try {
       await editTask(name, task._id, { completed: isCompleted });
+
+      // Update local state
+      setTaskList((prev) =>
+        prev.map((t) =>
+          t._id === task._id ? { ...t, completed: isCompleted } : t
+        )
+      );
     } catch (error) {
       console.error("Error adding updating task:", error);
     }
@@ -44,6 +54,10 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
     }
   }, [isCompleteSectionOpen]);
 
+  useEffect(() => {
+    setTaskList(tasks);
+  }, [tasks]);
+
   return (
     <div>
       <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
@@ -57,20 +71,22 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
         ) : (
           <div className="overflow-y-auto h-[80%] custom-scrollbar">
             <div className="min-h-0">
-              {tasks.map((task) => {
-                if (task.type === "canvas") {
-                  return (
-                    <CanvasTask key={task._id} task={task} listName={name} />
-                  );
-                } else {
-                  return (
-                    <UserTask
-                      key={task._id}
-                      task={task}
-                      onToggle={handleToggleTask}
-                      listName={name}
-                    />
-                  );
+              {taskList.map((task) => {
+                if (!task.completed) {
+                  if (task.type === "canvas") {
+                    return (
+                      <CanvasTask key={task._id} task={task} listName={name} />
+                    );
+                  } else {
+                    return (
+                      <UserTask
+                        key={task._id}
+                        task={task}
+                        onToggle={handleToggleTask}
+                        listName={name}
+                      />
+                    );
+                  }
                 }
               })}
 
@@ -90,8 +106,8 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
                 {isCompleteSectionOpen && (
                   <div ref={completeSectionRef}>
                     <CompleteTaskSection
-                      isOpen={isCompleteSectionOpen}
-                      closeModal={toggleCompleteSection}
+                      tasks={taskList.filter((task) => task.completed)}
+                      onToggle={handleToggleTask}
                       listName={name}
                     />
                   </div>
