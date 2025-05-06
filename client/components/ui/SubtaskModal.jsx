@@ -32,7 +32,15 @@ export default function SubtaskModal({ task, listName }) {
         if ((startDateTime && !endDateTime) || (!startDateTime && endDateTime)) {
             alert("Please provide both start and stop times, or leave both empty.");
             return;
-          }
+        }
+
+        if (startDateTime && endDateTime) {
+            const timeDifference = (endDateTime - startDateTime) / (1000 * 60 * 60); 
+            if (timeDifference > 24) {
+                alert("The scheduled time for a task cannot exceed 24 hours. Please adjust the start and stop times.");
+                return;
+            }
+        }
 
         const newSubtask = {
             name: newSubtaskName.trim(),
@@ -103,7 +111,6 @@ export default function SubtaskModal({ task, listName }) {
                                 </span>
                             </div>
                             <div className="flex gap-2 flex-wrap mt-1">
-                                {/* Priority badge */}
                                 <div
                                     className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
                                         sub.priority.toLowerCase()
@@ -116,16 +123,12 @@ export default function SubtaskModal({ task, listName }) {
                                     ></span>
                                     <span className="capitalize">{sub.priority} Priority</span>
                                 </div>
-
-                                {/* Due Date */}
                                 {sub.dueDate && (
                                     <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5">
                                         <CalendarClock className="inline my-0.5 mr-2" size={16} />
                                         {new Date(sub.dueDate).toLocaleString()}
                                     </div>
                                 )}
-
-                                {/* Optional Start/End Time */}
                                 {sub.startTime && (
                                     <div className="flex items-center text-xs bg-gray-300/30 rounded-full px-2 py-0.5 text-gray-700">
                                         Start: {new Date(sub.startTime).toLocaleString()}
@@ -202,7 +205,7 @@ export default function SubtaskModal({ task, listName }) {
                                 onClick={() => setShowAdvancedTimes(!showAdvancedTimes)}
                                 className="text-sm text-blue-600 hover:underline mb-3"
                             >
-                                {showAdvancedTimes ? "Hide Optional Start/End Time" : "Add Optional Start/End Time"}
+                                {showAdvancedTimes ? "Hide Task Scheduling" : "Add Start/End Time Scheduling"}
                             </button>
 
                             {showAdvancedTimes && (
