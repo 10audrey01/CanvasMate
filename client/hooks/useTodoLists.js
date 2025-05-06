@@ -27,8 +27,6 @@ export default function useTodoLists() {
         }
       );
 
-      console.log("Response from Canvas API:", response.data);
-
       setTodoLists(response.data);
 
       setIsLoading(false);
@@ -144,9 +142,20 @@ export default function useTodoLists() {
 
   async function addSubtaskToTask(listName, taskId, subtask) {
     try {
+      console.log("Payload for addSubtaskToTask:", {
+        listName,
+        taskId,
+        subtask: {
+          ...subtask,
+        },
+      });
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
-        { listName, taskId, subtask },
+        {
+          listName, taskId, subtask: {
+            ...subtask,
+          }
+        },
         {
           headers: {
             Authorization: `Bearer ${user.token}`,
@@ -190,7 +199,9 @@ export default function useTodoLists() {
           listName,
           taskId,
           subtaskId,
-          updatedFields,
+          updatedFields: {
+            ...updatedFields, 
+          },
         },
         {
           headers: {
