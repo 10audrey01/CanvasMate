@@ -3,6 +3,7 @@ import { CalendarClock, Plus, Trash2 } from "lucide-react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
+import formatDate from "@/lib/formatDate";
 
 export default function SubtaskModal({ task, listName }) {
     const { addSubtaskToTask, deleteSubtask, editSubtask } =
@@ -57,7 +58,6 @@ export default function SubtaskModal({ task, listName }) {
 
         try {
             await addSubtaskToTask(listName, task._id, newSubtask);
-            task.subtasks.push(newSubtask);
             setShowModal(false);
             setNewSubtaskName("");
             setPriority("Medium");
@@ -133,7 +133,7 @@ export default function SubtaskModal({ task, listName }) {
                                 {sub.dueDate && (
                                     <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5">
                                         <CalendarClock className="inline my-0.5 mr-2" size={16} />
-                                        {new Date(sub.dueDate).toLocaleString()}
+                                        {formatDate(sub.dueDate)}
                                     </div>
                                 )}
                                 {sub.startTime && (
