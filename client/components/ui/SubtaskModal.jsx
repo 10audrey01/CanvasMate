@@ -3,18 +3,17 @@ import { CalendarClock, Plus, Trash2 } from "lucide-react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
-import formatDate from "@/lib/formatDate";
 
 export default function SubtaskModal({ task, listName }) {
     const { addSubtaskToTask, deleteSubtask, editSubtask } = useTodoListsContext();
     const [newSubtaskName, setNewSubtaskName] = useState("");
-    const [priority, setPriority] = useState("medium");
+    const [priority, setPriority] = useState("Medium");
     const [isExpanded, setIsExpanded] = useState(false);
     const [showModal, setShowModal] = useState(false);
     const [startDateTime, setStartDateTime] = useState(null);
     const [endDateTime, setEndDateTime] = useState(null);
     const [dueDate, setDueDate] = useState(null);
-    const [showAdvancedTimes, setShowAdvancedTimes] = useState(false); // New state
+    const [showAdvancedTimes, setShowAdvancedTimes] = useState(false);
 
     const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
         try {
@@ -26,13 +25,13 @@ export default function SubtaskModal({ task, listName }) {
 
     const handleAddSubtask = async () => {
         if (!newSubtaskName.trim()) {
-            alert("Please provide both a subtask name and due date.");
+            alert("Please provide a subtask name");
             return;
         }
 
         const newSubtask = {
             name: newSubtaskName.trim(),
-            priority: priority,
+            priority,
             completed: false,
             startTime: startDateTime ? startDateTime.toISOString() : null,
             endTime: endDateTime ? endDateTime.toISOString() : null,
@@ -44,7 +43,7 @@ export default function SubtaskModal({ task, listName }) {
             task.subtasks.push(newSubtask);
             setShowModal(false);
             setNewSubtaskName("");
-            setPriority("medium");
+            setPriority("Medium");
             setStartDateTime(null);
             setEndDateTime(null);
             setDueDate(null);
@@ -63,6 +62,24 @@ export default function SubtaskModal({ task, listName }) {
         }
     };
 
+    const getPriorityColor = (selectedPriority) => {
+        const colors = {
+            low: "bg-green-100 text-green-800 border-green-300",
+            medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
+            high: "bg-red-100 text-red-800 border-red-300",
+        };
+        return colors[selectedPriority] || colors.medium;
+    };
+
+    const getPriorityDot = (selectedPriority) => {
+        const colors = {
+            low: "bg-green-500",
+            medium: "bg-yellow-500",
+            high: "bg-red-500",
+        };
+        return colors[selectedPriority] || colors.medium;
+    };
+
     return (
         <div>
             <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
@@ -79,6 +96,9 @@ export default function SubtaskModal({ task, listName }) {
                                 <span className={sub.completed ? "line-through text-gray-400" : ""}>
                                     {sub.name}
                                 </span>
+                            </div>
+                            <div className="text-xs text-gray-500 mt-1">
+                                <span className="font-medium">Priority:</span> {sub.priority}
                             </div>
                             {(sub.startTime || sub.endTime || sub.dueDate) && (
                                 <div className="text-xs text-gray-500 mt-1">
@@ -115,7 +135,7 @@ export default function SubtaskModal({ task, listName }) {
                 <div className="flex items-center mt-2">
                     <button
                         onClick={() => setShowModal(true)}
-                        className="text-green-500 hover:text-green-700 flex items-center"
+                        className="flex items-center px-4 py-2 bg-white/80 text-green-500 hover:bg-white hover:text-green-700 border border-green-300 rounded-md shadow-sm transition-all"
                     >
                         <Plus size={20} className="mr-1" />
                         Add Subtask
@@ -134,26 +154,24 @@ export default function SubtaskModal({ task, listName }) {
                                 value={newSubtaskName}
                                 onChange={(e) => setNewSubtaskName(e.target.value)}
                             />
-
                             <div className="text-sm font-semibold mb-1">Priority</div>
                             <select
                                 value={priority}
                                 onChange={(e) => setPriority(e.target.value)}
                                 className="w-full border px-3 py-2 mb-3 rounded focus:outline-none focus:ring focus:border-blue-400"
                             >
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
                             </select>
-
-                            <div className="text-sm mb-3">
-                                Selected Priority:{" "}
-                                <span className={`font-semibold text-${priority === "low" ? "green" : priority === "high" ? "red" : "yellow"}-600`}>
-                                    {priority.charAt(0).toUpperCase() + priority.slice(1)}
-                                </span>
+                            <div
+                                className={`mb-3 px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(priority)}`}
+                            >
+                                <span className={`mr-2 inline-block w-2 h-2 rounded-full ${getPriorityDot(priority)}`}></span>
+                                <span className="capitalize">{priority} Priority</span>
                             </div>
 
-                            <div className="text-sm font-semibold mb-1">Due (Required)</div>
+                            <div className="text-sm font-semibold mb-1">Due Date</div>
                             <DatePicker
                                 selected={dueDate}
                                 onChange={(date) => setDueDate(date)}

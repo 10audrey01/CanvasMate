@@ -142,6 +142,13 @@ export default function useTodoLists() {
 
   async function addSubtaskToTask(listName, taskId, subtask) {
     try {
+      console.log("Payload for addSubtaskToTask:", {
+        listName,
+        taskId,
+        subtask: {
+          ...subtask,
+        },
+      });
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
