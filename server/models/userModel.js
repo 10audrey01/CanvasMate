@@ -17,70 +17,94 @@ const userSchema = new Schema(
       type: String,
     },
     todoLists: [
-        {
-          _id: {
-            type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
-            default: function () {
-              return this.type === "canvas" ? this._id : new mongoose.Types.ObjectId();
+      {
+        _id: {
+          type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
+          default: function () {
+            return this.type === "canvas"
+              ? this._id
+              : new mongoose.Types.ObjectId();
+          },
+        },
+        listName: { type: String, required: true },
+        type: {
+          type: String,
+          enum: ["canvas", "custom"],
+          default: "custom",
+        },
+        isViewing: {
+          type: Boolean,
+          default: true,
+        },
+        position: {
+          type: Number,
+          default: 0,
+        },
+        tasks: [
+          {
+            _id: {
+              type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
+              default: function () {
+                return this.type === "canvas"
+                  ? this._id
+                  : new mongoose.Types.ObjectId();
+              },
             },
-          },
-          listName: { type: String, required: true },
-          type: {
-            type: String,
-            enum: ["canvas", "custom"],
-            default: "custom",
-          },
-          isViewing: {
-            type: Boolean,
-            default: true,
-          },
-          tasks: [
-            {
-              _id: {
-                type: Schema.Types.Mixed, // Allow both Canvas ID (string) and MongoDB ObjectId (ObjectId)
-                default: function () {
-                  return this.type === "canvas" ? this._id : new mongoose.Types.ObjectId();
-                },
-              },
-              taskName: { type: String, default: "" },
-              priority: {
-                type: String,
-                enum: ["low", "medium", "high"], 
-                default: "medium",
-              },
-              dueDate: {
-                type: Date,
-              },
-              completed: {
-                type: Boolean,
-                default: false,
-              },
-              subtasks: [
-                {
-                  _id: {
-                    type: Schema.Types.ObjectId,
-                    default: function () {
-                      return new mongoose.Types.ObjectId();
-                    },
+            taskName: { type: String, default: "" },
+            priority: {
+              type: String,
+              enum: ["low", "medium", "high"],
+              default: "medium",
+            },
+            dueDate: {
+              type: Date,
+            },
+            completed: {
+              type: Boolean,
+              default: false,
+            },
+            subtasks: [
+              {
+                _id: {
+                  type: Schema.Types.ObjectId,
+                  default: function () {
+                    return new mongoose.Types.ObjectId();
                   },
                   name: { type: String, required: true },
+                  priority: {
+                    type: String,
+                    enum: ["Low", "Medium", "High"],
+                    default: "Medium", 
+                  },
                   completed: { type: Boolean, default: false },
+                  startTime: {
+                    type: Date, 
+                  },
+                  endTime: {
+                    type: Date,
+                  },
+                  dueDate: {
+                    type: Date,
+                  }
                 },
-              ],
-              pointsPossible: {
-                type: String,
-                default: null,
+                name: { type: String, required: true },
+                completed: { type: Boolean, default: false },
               },
-              type: {
-                type: String,
-                enum: ["canvas", "custom"],
-                default: "custom",
-              },
+            ],
+            pointsPossible: {
+              type: String,
+              default: null,
             },
-          ],
-        },
-      ],
-    },
+            type: {
+              type: String,
+              enum: ["canvas", "custom"],
+              default: "custom",
+            },
+          },
+        ],
+      },
+    ],
+  },
   { timestamps: true }
 );
 

@@ -17,14 +17,15 @@ export default function useTodoLists() {
     setError(null);
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
-        headers: {
-          Authorization: `Bearer ${user.token}`,
-          "Canvas-Token": user.canvasToken
-        },
-      });
-
-  
+      const response = await axios.get(
+        `${API_BASE_URL}/api/users/canvas/sync`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+            "Canvas-Token": user.canvasToken,
+          },
+        }
+      );
 
       setTodoLists(response.data);
 
@@ -56,10 +57,9 @@ export default function useTodoLists() {
           listName: newList.listName,
           tasks: newList.tasks || [],
           isViewing: true,
-          type: newList.type
+          type: newList.type,
         },
       ]);
-
     } catch (err) {
       console.error("Error adding todo list:", err);
       setError(err);
@@ -82,7 +82,9 @@ export default function useTodoLists() {
       const updatedList = response.data.updatedList;
       setTodoLists((prevLists) =>
         prevLists.map((list) =>
-          list._id === updatedList._id ? { ...list, tasks: updatedList.tasks } : list
+          list._id === updatedList._id
+            ? { ...list, tasks: updatedList.tasks }
+            : list
         )
       );
     } catch (err) {
@@ -90,8 +92,6 @@ export default function useTodoLists() {
       setError(err);
     }
   }
-
-
 
   async function editList(listId, updatedFields) {
     try {
@@ -142,9 +142,20 @@ export default function useTodoLists() {
 
   async function addSubtaskToTask(listName, taskId, subtask) {
     try {
+      console.log("Payload for addSubtaskToTask:", {
+        listName,
+        taskId,
+        subtask: {
+          ...subtask,
+        },
+      });
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
-        { listName, taskId, subtask },
+        {
+          listName, taskId, subtask: {
+            ...subtask,
+          }
+        },
         {
           headers: {
             Authorization: `Bearer ${user.token}`,
@@ -168,7 +179,7 @@ export default function useTodoLists() {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
-          data: { listName, taskId, subtaskId }
+          data: { listName, taskId, subtaskId },
         }
       );
 
@@ -188,7 +199,9 @@ export default function useTodoLists() {
           listName,
           taskId,
           subtaskId,
-          updatedFields,
+          updatedFields: {
+            ...updatedFields, 
+          },
         },
         {
           headers: {
