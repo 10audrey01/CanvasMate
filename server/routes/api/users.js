@@ -12,7 +12,8 @@ import {
   editTodoList,
   addSubtaskToTask,
   deleteSubtask,
-  editSubtask
+  editSubtask, 
+  deleteTodoList
 } from "../../controllers/userController.js";
 import { getAndSyncCanvasCoursesAndAssignments } from "../../controllers/canvasController.js";
 
@@ -31,16 +32,30 @@ router.post("/login", loginUser);
 // @access Private
 router.get("/me", protect, getMe);
 
+// @desc Sync Canvas courses and assignments to user's todoLists and return them
+// @route GET /api/users/canvas/sync
+// @access Private
+router.get("/canvas/sync", protect, getAndSyncCanvasCoursesAndAssignments);
+
 // @desc Get user todo lists
 // @route GET /api/users/todoLists
 // @access Private
 router.get("/todoLists", protect, getTodoLists);
 
-
 // @desc Add a todo list 
 // @route POST /api/users/todoLists
 // @access Private
 router.post("/todoLists", protect, addTodoList);
+
+// @desc Edit a todo list 
+// @route PATCH /api/users/todoLists
+// @access Private
+router.patch("/todoLists", protect, editTodoList);
+
+// @desc Delete a todoList
+// @route DELETE /api/users/todoLists
+// @access Private
+router.delete("/todoLists", protect, deleteTodoList);
 
 // @desc Add a task to a todo list 
 // @route PUT /api/users/todoLists
@@ -52,29 +67,19 @@ router.put("/todoLists", protect, addTaskToTodoList);
 // @access Private
 router.patch("/todoLists/tasks", protect, editTaskInTodoList);
 
-// @desc Edit a todo list 
-// @route PATCH /api/users/todoLists
-// @access Private
-router.patch("/todoLists", protect, editTodoList);
-
-// @desc Sync Canvas courses and assignments to user's todoLists and return them
-// @route GET /api/users/canvas/sync
-// @access Private
-router.get("/canvas/sync", protect, getAndSyncCanvasCoursesAndAssignments);
-
 // @desc Add a subtask to a task 
 // @route PUT /api/users/todoLists/tasks
 // @access Private
 router.put("/todoLists/tasks", protect, addSubtaskToTask);
 
-// @desc Delete a subtask
-// @route DELETE /api/users/todoLists/tasks/subtasks
-// @access Private
-router.delete("/todoLists/tasks/subtasks", protect, deleteSubtask);
-
 // @desc Edit a subtask 
 // @route PATCH /api/users/todoLists/tasks/subtasks
 // @access Private
 router.patch("/todoLists/tasks/subtasks", protect, editSubtask);
+
+// @desc Delete a subtask
+// @route DELETE /api/users/todoLists/tasks/subtasks
+// @access Private
+router.delete("/todoLists/tasks/subtasks", protect, deleteSubtask);
 
 export default router;
