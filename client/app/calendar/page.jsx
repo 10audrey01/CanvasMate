@@ -41,6 +41,11 @@ export default function CalendarPage() {
               right: "dayGridMonth,timeGridWeek,timeGridDay",
             }}
             height="100%"
+            eventTimeFormat={{
+              hour: "numeric",
+              minute: "2-digit",
+              meridiem: "short",
+            }}
           />
         </div>
       </div>
