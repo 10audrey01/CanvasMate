@@ -4,7 +4,6 @@ import SubtaskModal from "@/components/ui/SubtaskModal";
 
 export default function UserTask({ task, onToggle, listName }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
 
   const toggleSubtaskModal = () => {
