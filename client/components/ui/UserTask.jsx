@@ -9,10 +9,15 @@ import {
 import { useState } from "react";
 import SubtaskModal from "@/components/ui/SubtaskModal";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
-
+import TaskModal from "./TaskModal";
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
+
+  const [isEditModalOpen, setisEditModalOpen] = useState(false);
+  const openEditModal = () => setisEditModalOpen(true);
+  const closeEditModal = () => setisEditModalOpen(false);
+
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
   const openDeleteModal = () => setIsDeleteModelOpen(true);
   const closeDeleteModal = () => setIsDeleteModelOpen(false);  
@@ -49,6 +54,7 @@ export default function UserTask({ task, onToggle, list }) {
               {task.taskName}
             </span>
           </div>
+          <div className="flex items-center gap-3">
           <button
             onClick={toggleSubtaskModal}
             className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
@@ -60,12 +66,22 @@ export default function UserTask({ task, onToggle, list }) {
             )}
             <span>Subtasks</span>
           </button>
+          <button onClick={openEditModal}>
+            <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
+          </button>
           <button
             onClick={openDeleteModal}
             className="text-red-400 hover:text-red-600 cursor-pointer"
           >
             <Trash2 size={16} />
           </button>
+          <TaskModal
+            isOpen={isEditModalOpen}
+            closeModal={closeEditModal}
+            list={list}
+            taskToEdit={task}
+          />
+          </div>
         </div>
 
         {isSubtaskModalOpen && (
