@@ -24,11 +24,17 @@ export default function UserTask({ task, onToggle, listName }) {
             <input
               id={task._id}
               type="checkbox"
-              className="mr-6"
+              className="mr-4"
               checked={isCompleted}
               onChange={handleToggle}
             />
-            <span className={isCompleted ? "line-through text-gray-500" : ""}>
+            <span
+              className={
+                isCompleted
+                  ? "line-through text-gray-500 text-left"
+                  : "text-left"
+              }
+            >
               {task.taskName}
             </span>
           </div>
@@ -41,7 +47,7 @@ export default function UserTask({ task, onToggle, listName }) {
             ) : (
               <ChevronRight size={18} />
             )}
-            <span className="ml-1">Subtasks</span>
+            <span>Subtasks</span>
           </button>
         </div>
 

@@ -5,7 +5,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext"
 
 export default function TaskModal({ isOpen, closeModal, listName }) {
   const [taskName, setTaskName] = useState("")
-  const [priority, setPriority] = useState("medium")
+  const [priority, setPriority] = useState("Medium")
   const [dueDate, setDueDate] = useState(null)
   const { addTaskToTodoList } = useTodoListsContext()
 
@@ -27,7 +27,7 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
   
       // Reset form and close modal
       setTaskName("");
-      setPriority("medium");
+      setPriority("Medium");
       setDueDate(null);
       closeModal();
     } catch (error) {
@@ -37,20 +37,20 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
 
   const getPriorityColor = (selectedPriority) => {
     const colors = {
-      low: "bg-green-100 text-green-800 border-green-300",
-      medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
-      high: "bg-red-100 text-red-800 border-red-300",
+      Low: "bg-green-100 text-green-800 border-green-300",
+      Medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
+      High: "bg-red-100 text-red-800 border-red-300",
     }
-    return colors[selectedPriority] || colors.medium
+    return colors[selectedPriority] || colors.Medium
   }
 
   const getPriorityDot = (selectedPriority) => {
     const colors = {
-      low: "bg-green-500",
-      medium: "bg-yellow-500",
-      high: "bg-red-500",
+      Low: "bg-green-500",
+      Medium: "bg-yellow-500",
+      High: "bg-red-500",
     }
-    return colors[selectedPriority] || colors.medium
+    return colors[selectedPriority] || colors.Medium
   }
 
   return (
@@ -90,9 +90,9 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
               onChange={(e) => setPriority(e.target.value)}
               className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
             </select>
 
             <div

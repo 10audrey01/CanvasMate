@@ -84,6 +84,7 @@ const filterTasksByDueDate = (tasks, mode) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
+
   const endOfWeek = new Date(today);
   endOfWeek.setDate(today.getDate() + (7 - today.getDay()));
 
@@ -95,6 +96,10 @@ const filterTasksByDueDate = (tasks, mode) => {
 
     if (mode === "daily") {
       return taskDueDate.getTime() === today.getTime();
+      // Only update if not in the middle of a drag operation
+      if (!isDragging) {
+        setOrderedLists(sortedLists);
+      }
     }
 
     if (mode === "weekly") {
