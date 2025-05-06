@@ -25,10 +25,6 @@ export default function CalendarPage() {
     }
   }, [todoLists, isLoading, error]);
 
-  const handleDateClick = (info) => {
-    alert(`Clicked on date: ${info.dateStr}`);
-  };
-
   return (
     <ProtectedUserRoute>
       <div className="p-6">
