@@ -1,10 +1,21 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import {
+  CalendarClock,
+  Plus,
+  Trash2,
+  ChevronDown,
+  ChevronRight,
+  Pencil,
+} from "lucide-react";
 import { useState } from "react";
 import SubtaskModal from "@/components/ui/SubtaskModal";
+import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
+  const openDeleteModal = () => setIsDeleteModelOpen(true);
+  const closeDeleteModal = () => setIsDeleteModelOpen(false);  
 
   const toggleSubtaskModal = () => {
     setIsSubtaskModalOpen((prev) => !prev);
@@ -49,6 +60,12 @@ export default function UserTask({ task, onToggle, list }) {
             )}
             <span>Subtasks</span>
           </button>
+          <button
+            onClick={openDeleteModal}
+            className="text-red-400 hover:text-red-600 cursor-pointer"
+          >
+            <Trash2 size={16} />
+          </button>
         </div>
 
         {isSubtaskModalOpen && (
@@ -60,6 +77,7 @@ export default function UserTask({ task, onToggle, list }) {
           />
         )}
       </div>
+      <ConfirmDeleteModal isOpen={isDeleteModalOpen} closeModal={closeDeleteModal} list={list} task={task}/>
     </div>
   );
 }

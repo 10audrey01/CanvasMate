@@ -162,6 +162,26 @@ export default function useTodoLists() {
     }
   }
 
+  async function deleteTask(listId, taskId) {
+    try {
+      const response = await axios.delete(
+        `${API_BASE_URL}/api/users/todoLists/tasks`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+          data: { listId, taskId }
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error deleting task:", err);
+      setError(err);
+    }
+  }
+
   async function addSubtaskToTask(listId, taskId, subtask) {
     try {
       console.log("Payload for addSubtaskToTask:", {
@@ -258,6 +278,7 @@ export default function useTodoLists() {
     deleteTodoList,
     addTaskToTodoList,
     editTask,
+    deleteTask,
     addSubtaskToTask,
     editSubtask,
     deleteSubtask,

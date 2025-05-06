@@ -210,6 +210,31 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc Delete task 
+// @route DELETE /api/users/todoLists/tasks
+// @access Private
+const deleteTaskInTodoList = asyncHandler(async (req, res) => {
+  const { listId, taskId } = req.body;
+  const user = await User.findById(req.user.id);
+
+  if (!listId || !taskId) {
+    return res.status(400).json({ message: "List id or task is is required" });
+  }
+
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
+  if (!todoList) {
+    return res.status(400).json({ message: "Todo list not found" });
+  }
+
+  todoList.tasks = todoList.tasks.filter((task) => task._id.toString() !== taskId.toString());
+  await user.save();
+  console.log("Task removed successfully");
+
+  res.status(200).json({
+    message: "Task removed",
+    todoLists: user.todoLists,
+  });
+});
 
 // @desc Add a subtask to a task 
 // @route PUT /api/users/todoLists/tasks
@@ -341,6 +366,7 @@ export {
   deleteTodoList,
   addTaskToTodoList,
   editTaskInTodoList,
+  deleteTaskInTodoList,
   addSubtaskToTask,
   editSubtask,
   deleteSubtask

@@ -10,6 +10,7 @@ import {
   addTaskToTodoList,
   editTaskInTodoList,
   editTodoList,
+  deleteTaskInTodoList,
   addSubtaskToTask,
   deleteSubtask,
   editSubtask, 
@@ -66,6 +67,11 @@ router.put("/todoLists", protect, addTaskToTodoList);
 // @route PATCH /api/users/todoLists
 // @access Private
 router.patch("/todoLists/tasks", protect, editTaskInTodoList);
+
+// @desc Delete a task in a todo list
+// @route DELETE /api/users/todoLists/tasks
+// @access Private
+router.delete("/todoLists/tasks", protect, deleteTaskInTodoList);
 
 // @desc Add a subtask to a task 
 // @route PUT /api/users/todoLists/tasks
