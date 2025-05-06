@@ -44,13 +44,19 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
         }));
 
         // Create a new todo list for the course
-        user.todoLists.push({
-          _id: courseId.toString(),
-          listName: courseName,
-          type: "canvas",
-          tasks: formattedAssignments,
-          position: user.todoLists.length,
-        });
+        await User.updateOne(
+          { _id: user.id },
+          {
+            $addToSet: {
+              todoLists: {
+                _id: courseId.toString(),
+                listName: courseName,
+                type: "canvas",
+                tasks: formattedAssignments,
+              }
+            }
+          }
+        );
       } else {
 
         console.log("Course found in user's todo lists");

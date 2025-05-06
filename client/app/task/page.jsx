@@ -88,8 +88,7 @@ export default function TasksPage() {
       });
 
       // Only update if not in the middle of a drag operation
-      // or if lengths differ (lists added/removed)
-      if (sortedLists.length !== orderedLists.length) {
+      if (!isDragging) {
         setOrderedLists(sortedLists);
       }
     }

@@ -84,20 +84,20 @@ export default function SubtaskModal({ task, listName }) {
 
     const getPriorityColor = (selectedPriority) => {
         const colors = {
-            low: "bg-green-100 text-green-800 border-green-300",
-            medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
-            high: "bg-red-100 text-red-800 border-red-300",
+            Low: "bg-green-100 text-green-800 border-green-300",
+            Medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
+            High: "bg-red-100 text-red-800 border-red-300",
         };
-        return colors[selectedPriority] || colors.medium;
+        return colors[selectedPriority] || colors.Medium;
     };
 
     const getPriorityDot = (selectedPriority) => {
         const colors = {
-            low: "bg-green-500",
-            medium: "bg-yellow-500",
-            high: "bg-red-500",
+            Low: "bg-green-500",
+            Medium: "bg-yellow-500",
+            High: "bg-red-500",
         };
-        return colors[selectedPriority] || colors.medium;
+        return colors[selectedPriority] || colors.Medium;
     };
 
     return (
@@ -120,12 +120,12 @@ export default function SubtaskModal({ task, listName }) {
                             <div className="flex gap-2 flex-wrap mt-1">
                                 <div
                                     className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
-                                        (sub.priority || "medium").toLowerCase()
+                                        (sub.priority || "Medium").toLowerCase()
                                     )}`}
                                 >
                                     <span
                                         className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
-                                            (sub.priority || "medium").toLowerCase()
+                                            (sub.priority || "Medium").toLowerCase()
                                         )}`}
                                     ></span>
                                     <span className="capitalize">{sub.priority || "Medium"} Priority</span>
