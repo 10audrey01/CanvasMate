@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Portal from "./Portal";
+import DatePicker from "react-datepicker";
 import { getPriorityColor, getPriorityDot } from "@/lib/getPriority";
 
 export default function TaskModal({
@@ -34,7 +35,6 @@ export default function TaskModal({
       taskName: taskName,
       priority: priority,
       dueDate: dueDate ? new Date(dueDate) : null,
-      completed: false,
     };
 
     try {
@@ -44,15 +44,20 @@ export default function TaskModal({
         await editTask(list._id, taskToEdit._id, newTask);
       }
 
-      // Reset form and close modal
-      setTaskName("");
-      setPriority("Medium");
-      setDueDate(null);
-      closeModal();
+     resetAndCloseForm();
+
     } catch (error) {
       console.error("Failed to add or edit task:", error);
     }
   };
+
+  const resetAndCloseForm = () => {
+    // Reset form and close modal
+    setTaskName("");
+    setPriority("Medium");
+    setDueDate(null);
+    closeModal();
+ };
 
   return (
     <Portal isOpen={isOpen}>
@@ -121,12 +126,15 @@ export default function TaskModal({
             <label htmlFor="dueDate" className="block font-medium">
               Due Date
             </label>
-            <input
-              id="dueDate"
-              type="date"
-              value={dueDate || ""}
-              onChange={(e) => setDueDate(e.target.value)}
-              className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            <DatePicker
+              selected={dueDate}
+              onChange={(date) => setDueDate(date)}
+              showTimeSelect
+              timeIntervals={1}
+              dateFormat="Pp"
+              className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholderText={taskToEdit ? 'No current due date' : 'Select Due Date'}
+              withPortal
             />
           </div>
         </div>
@@ -134,7 +142,7 @@ export default function TaskModal({
         {/* Footer */}
         <div className="p-6 border-t flex justify-end gap-2">
           <button
-            onClick={closeModal}
+            onClick={resetAndCloseForm}
             className="px-4 py-2 border rounded-md hover:bg-gray-100 transition-colors"
           >
             Cancel
@@ -148,7 +156,7 @@ export default function TaskModal({
                 : "bg-blue-400 cursor-not-allowed"
             }`}
           >
-           {taskToEdit ? "Save Changes" : "Add Task"}
+            {taskToEdit ? "Save Changes" : "Add Task"}
           </button>
         </div>
       </div>
