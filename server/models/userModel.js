@@ -53,8 +53,8 @@ const userSchema = new Schema(
             taskName: { type: String, default: "" },
             priority: {
               type: String,
-              enum: ["low", "medium", "high"],
-              default: "medium",
+              enum: ["Low", "Medium", "High"],
+              default: "Medium",
             },
             dueDate: {
               type: Date,
@@ -70,7 +70,8 @@ const userSchema = new Schema(
                   default: function () {
                     return new mongoose.Types.ObjectId();
                   },
-                  name: { type: String, required: true },
+                },
+                name: { type: String, required: true },
                   priority: {
                     type: String,
                     enum: ["Low", "Medium", "High"],
@@ -86,9 +87,6 @@ const userSchema = new Schema(
                   dueDate: {
                     type: Date,
                   }
-                },
-                name: { type: String, required: true },
-                completed: { type: Boolean, default: false },
               },
             ],
             pointsPossible: {
