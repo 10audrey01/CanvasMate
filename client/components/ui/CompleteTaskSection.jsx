@@ -1,7 +1,7 @@
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
 
-export default function CompleteTaskSection({ tasks, onToggle, listName }) {
+export default function CompleteTaskSection({ tasks, onToggle, list }) {
   if (!tasks || tasks.length === 0) {
     return (
       <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
@@ -17,13 +17,13 @@ export default function CompleteTaskSection({ tasks, onToggle, listName }) {
       <div className="flex flex-col mt-2">
         {tasks.map((task) =>
           task.type === "canvas" ? (
-            <CanvasTask key={task._id} task={task} listName={listName} />
+            <CanvasTask key={task._id} task={task} list={list} />
           ) : (
             <UserTask
               key={task._id}
               task={task}
               onToggle={onToggle}
-              listName={listName}
+              list={list}
             />
           )
         )}

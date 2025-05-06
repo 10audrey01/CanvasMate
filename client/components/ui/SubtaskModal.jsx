@@ -5,7 +5,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import formatDate from "@/lib/formatDate";
 
-export default function SubtaskModal({ task, listName }) {
+export default function SubtaskModal({ task, list }) {
     const { addSubtaskToTask, deleteSubtask, editSubtask } =
         useTodoListsContext();
     const [newSubtaskName, setNewSubtaskName] = useState("");
@@ -18,7 +18,7 @@ export default function SubtaskModal({ task, listName }) {
 
     const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
         try {
-            await editSubtask(listName, task._id, subtaskId, {
+            await editSubtask(list._id, task._id, subtaskId, {
                 completed: !wasCompleted,
             });
         } catch (error) {
@@ -57,7 +57,7 @@ export default function SubtaskModal({ task, listName }) {
         };
 
         try {
-            await addSubtaskToTask(listName, task._id, newSubtask);
+            await addSubtaskToTask(list._id, task._id, newSubtask);
             setShowModal(false);
             setNewSubtaskName("");
             setPriority("Medium");
@@ -73,9 +73,9 @@ export default function SubtaskModal({ task, listName }) {
 
     const handleDeleteSubtask = async (subtaskId) => {
         console.log(subtaskId);
-        console.log("Deleting subtask with:", { listName, taskId: task._id, subtaskId });
+        console.log("Deleting subtask with:", { listName: list.listName, taskId: task._id, subtaskId });
         try {
-            await deleteSubtask(listName, task._id, subtaskId);
+            await deleteSubtask(list._id, task._id, subtaskId);
             task.subtasks = task.subtasks.filter(sub => sub._id !== subtaskId);
         } catch (error) {
             console.error("Failed to remove subtask:", error);

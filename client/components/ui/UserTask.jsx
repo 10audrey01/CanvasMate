@@ -2,7 +2,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import SubtaskModal from "@/components/ui/SubtaskModal";
 
-export default function UserTask({ task, onToggle, listName }) {
+export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
 
@@ -56,7 +56,7 @@ export default function UserTask({ task, onToggle, listName }) {
             task={task}
             isOpen={isSubtaskModalOpen}
             closeModal={toggleSubtaskModal}
-            listName={listName}
+            list={list}
           />
         )}
       </div>

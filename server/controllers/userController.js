@@ -117,14 +117,14 @@ const addTodoList = asyncHandler(async (req, res) => {
 // @route PUT /api/users/todoLists
 // @access Private
 const addTaskToTodoList = asyncHandler(async (req, res) => {
-  const { listName, task } = req.body;
+  const { listId, task } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !task) {
-    return res.status(400).json({ message: "List or task name is required" });
+  if (!listId || !task) {
+    return res.status(400).json({ message: "List id or task is required" });
   }
 
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -143,16 +143,16 @@ const addTaskToTodoList = asyncHandler(async (req, res) => {
 // @route PATCH /api/users/todoLists/tasks
 // @access Private
 const editTaskInTodoList = asyncHandler(async (req, res) => {
-  const { listName, taskId, updatedFields } = req.body;
+  const { listId, taskId, updatedFields } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !updatedFields) {
+  if (!listId || !taskId || !updatedFields) {
     return res
       .status(400)
-      .json({ message: "List name, task ID, and updated fields are required" });
+      .json({ message: "List name, task ID, or updated fields are required" });
   }
 
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(404).json({ message: "Todo list not found" });
   }
@@ -213,14 +213,14 @@ const editTodoList = asyncHandler(async (req, res) => {
 // @route PUT /api/users/todoLists/tasks
 // @access Private
 const addSubtaskToTask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtask } = req.body;
+  const { listId, taskId, subtask } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !subtask) {
+  if (!listId || !taskId || !subtask) {
     return res.status(400).json({ message: "List name or task id or subtask name is required" });
   }
 
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -244,14 +244,14 @@ const addSubtaskToTask = asyncHandler(async (req, res) => {
 // @route DELETE /api/users/todoLists/tasks/subtasks
 // @access Private
 const deleteSubtask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtaskId } = req.body;
+  const { listId, taskId, subtaskId } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !subtaskId) {
+  if (!listId || !taskId || !subtaskId) {
     return res.status(400).json({ message: "List name or task ID or subtask ID is required" });
   }
 
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -275,16 +275,16 @@ const deleteSubtask = asyncHandler(async (req, res) => {
 // @route PATCH /api/users/todoLists/tasks/subtasks
 // @access Private
 const editSubtask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtaskId, updatedFields } = req.body;
+  const { listId, taskId, subtaskId, updatedFields } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !updatedFields || !subtaskId) {
+  if (!listId || !taskId || !updatedFields || !subtaskId) {
     return res
       .status(400)
       .json({ message: "List name, task ID, subtask ID and updated fields are required" });
   }
 
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(404).json({ message: "Todo list not found" });
   }

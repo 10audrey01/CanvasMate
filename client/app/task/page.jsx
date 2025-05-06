@@ -47,7 +47,7 @@ function SortableItem({ list, id }) {
 
       {/* The task list remains non-draggable */}
       <TaskList
-        name={list.listName}
+        list={list}
         tasks={list.tasks}
         isLoadingTasks={!list}
       />

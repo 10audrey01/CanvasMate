@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useTodoListsContext } from "@/contexts/TodoListContext"
 
-export default function TaskModal({ isOpen, closeModal, listName }) {
+export default function TaskModal({ isOpen, closeModal, list }) {
   const [taskName, setTaskName] = useState("")
   const [priority, setPriority] = useState("Medium")
   const [dueDate, setDueDate] = useState(null)
@@ -23,7 +23,7 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
     };
   
     try {
-      await addTaskToTodoList(listName, newTask); // listName must be available in this scope
+      await addTaskToTodoList(list._id, newTask);
   
       // Reset form and close modal
       setTaskName("");

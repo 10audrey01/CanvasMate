@@ -66,11 +66,11 @@ export default function useTodoLists() {
     }
   }
 
-  async function addTaskToTodoList(listName, task) {
+  async function addTaskToTodoList(listId, task) {
     try {
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists`,
-        { listName, task },
+        { listId, task },
         {
           headers: {
             Authorization: `Bearer ${user.token}`,
@@ -116,12 +116,12 @@ export default function useTodoLists() {
     }
   }
 
-  async function editTask(listName, taskId, updatedFields) {
+  async function editTask(listId, taskId, updatedFields) {
     try {
       const response = await axios.patch(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
-          listName,
+          listId,
           taskId,
           updatedFields,
         },
@@ -140,10 +140,10 @@ export default function useTodoLists() {
     }
   }
 
-  async function addSubtaskToTask(listName, taskId, subtask) {
+  async function addSubtaskToTask(listId, taskId, subtask) {
     try {
       console.log("Payload for addSubtaskToTask:", {
-        listName,
+        listId,
         taskId,
         subtask: {
           ...subtask,
@@ -152,7 +152,7 @@ export default function useTodoLists() {
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
-          listName, taskId, subtask: {
+          listId, taskId, subtask: {
             ...subtask,
           }
         },
@@ -171,7 +171,7 @@ export default function useTodoLists() {
     }
   }
 
-  async function deleteSubtask(listName, taskId, subtaskId) {
+  async function deleteSubtask(listId, taskId, subtaskId) {
     try {
       const response = await axios.delete(
         `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
@@ -179,7 +179,7 @@ export default function useTodoLists() {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
-          data: { listName, taskId, subtaskId },
+          data: { listId, taskId, subtaskId },
         }
       );
 
@@ -191,12 +191,12 @@ export default function useTodoLists() {
     }
   }
 
-  async function editSubtask(listName, taskId, subtaskId, updatedFields) {
+  async function editSubtask(listId, taskId, subtaskId, updatedFields) {
     try {
       const response = await axios.patch(
         `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
         {
-          listName,
+          listId,
           taskId,
           subtaskId,
           updatedFields: {
