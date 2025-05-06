@@ -103,12 +103,12 @@ export default function SubtaskModal({ task, list }) {
                             <div className="flex gap-2 flex-wrap mt-1">
                                 <div
                                     className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
-                                        (sub.priority || "Medium").toLowerCase()
+                                        (sub.priority || "Medium")
                                     )}`}
                                 >
                                     <span
                                         className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
-                                            (sub.priority || "Medium").toLowerCase()
+                                            (sub.priority || "Medium")
                                         )}`}
                                     ></span>
                                     <span className="capitalize">{sub.priority || "Medium"} Priority</span>
