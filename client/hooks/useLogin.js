@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import axios from "axios";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -26,6 +27,15 @@ export const useLogin = () => {
     });
 
     const data = await response.json();
+
+    if (response.ok) {
+      await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
+        headers: {
+          Authorization: `Bearer ${data.token}`,
+          "Canvas-Token": canvasToken,
+        },
+      });
+    }
 
     if (!response.ok) {
       setError(data.message);
