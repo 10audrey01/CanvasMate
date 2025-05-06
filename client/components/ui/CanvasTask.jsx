@@ -20,21 +20,31 @@ export default function CanvasTask({ task, listName }) {
           <input
             id={task._id}
             type="checkbox"
-            className="mr-6"
+            className="mr-4"
             checked={task.completed}
             disabled
           />
-          <span className={task.completed ? "line-through text-gray-500" : ""}>
+          <span
+            className={
+              task.completed
+                ? "line-through text-gray-500 text-left"
+                : "text-left"
+            }
+          >
             {task.taskName}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mx-2">
           <button
             onClick={toggleSubtaskModal}
             className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
           >
-            {isSubtaskModalOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-            <span className="ml-1">Subtasks</span>
+            {isSubtaskModalOpen ? (
+              <ChevronDown size={18} />
+            ) : (
+              <ChevronRight size={18} />
+            )}
+            <span>Subtasks</span>
           </button>
           <CanvasLogo className="w-4 h-4" />
         </div>
