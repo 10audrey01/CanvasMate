@@ -66,6 +66,49 @@ export default function useTodoLists() {
     }
   }
 
+  async function editList(listId, updatedFields) {
+    try {
+      const response = await axios.patch(
+        `${API_BASE_URL}/api/users/todoLists`,
+        {
+          listId,
+          updatedFields,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error updating list:", err);
+      setError(err);
+    }
+  }
+
+  async function deleteTodoList(listId) {
+    try {
+      const response = await axios.delete(
+        `${API_BASE_URL}/api/users/todoLists`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+          data: { listId }
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error deleting todo list:", err);
+      setError(err);
+    }
+  }
+
   async function addTaskToTodoList(listId, task) {
     try {
       const response = await axios.put(
@@ -93,28 +136,7 @@ export default function useTodoLists() {
     }
   }
 
-  async function editList(listId, updatedFields) {
-    try {
-      const response = await axios.patch(
-        `${API_BASE_URL}/api/users/todoLists`,
-        {
-          listId,
-          updatedFields,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${user.token}`,
-          },
-        }
-      );
 
-      // Update state with the returned todoLists
-      setTodoLists(response.data.todoLists);
-    } catch (err) {
-      console.error("Error updating list:", err);
-      setError(err);
-    }
-  }
 
   async function editTask(listId, taskId, updatedFields) {
     try {
@@ -171,26 +193,6 @@ export default function useTodoLists() {
     }
   }
 
-  async function deleteSubtask(listId, taskId, subtaskId) {
-    try {
-      const response = await axios.delete(
-        `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
-        {
-          headers: {
-            Authorization: `Bearer ${user.token}`,
-          },
-          data: { listId, taskId, subtaskId },
-        }
-      );
-
-      // Update state with the returned todoLists
-      setTodoLists(response.data.todoLists);
-    } catch (err) {
-      console.error("Error adding todo list:", err);
-      setError(err);
-    }
-  }
-
   async function editSubtask(listId, taskId, subtaskId, updatedFields) {
     try {
       const response = await axios.patch(
@@ -218,6 +220,28 @@ export default function useTodoLists() {
     }
   }
 
+  async function deleteSubtask(listId, taskId, subtaskId) {
+    try {
+      const response = await axios.delete(
+        `${API_BASE_URL}/api/users/todoLists/tasks/subtasks`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+          },
+          data: { listId, taskId, subtaskId },
+        }
+      );
+
+      // Update state with the returned todoLists
+      setTodoLists(response.data.todoLists);
+    } catch (err) {
+      console.error("Error adding todo list:", err);
+      setError(err);
+    }
+  }
+
+
+
   useEffect(() => {
     if (user) {
       fetchTodoLists();
@@ -230,10 +254,11 @@ export default function useTodoLists() {
     error,
     fetchTodoLists,
     addTodoList,
-    addTaskToTodoList,
-    addSubtaskToTask,
-    editTask,
     editList,
+    deleteTodoList,
+    addTaskToTodoList,
+    editTask,
+    addSubtaskToTask,
     editSubtask,
     deleteSubtask,
   };
