@@ -64,7 +64,21 @@ const userSchema = new Schema(
                     },
                   },
                   name: { type: String, required: true },
+                  priority: {
+                    type: String,
+                    enum: ["Low", "Medium", "High"],
+                    default: "Medium", 
+                  },
                   completed: { type: Boolean, default: false },
+                  startTime: {
+                    type: Date, 
+                  },
+                  endTime: {
+                    type: Date,
+                  },
+                  dueDate: {
+                    type: Date,
+                  }
                 },
               ],
               pointsPossible: {
