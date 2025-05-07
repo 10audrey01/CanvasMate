@@ -27,6 +27,7 @@ const userSchema = new Schema(
           },
         },
         listName: { type: String, required: true },
+        colour: { type: String, required: true },
         type: {
           type: String,
           enum: ["canvas", "custom"],

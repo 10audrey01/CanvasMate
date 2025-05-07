@@ -42,7 +42,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
           completed: assignment.has_submitted_submissions,
           type: "canvas",
         }));
-
+        const randomHex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
         // Create a new todo list for the course
         await User.updateOne(
           { _id: user.id },
@@ -51,6 +51,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
               todoLists: {
                 _id: courseId.toString(),
                 listName: courseName,
+                colour: randomHex,
                 type: "canvas",
                 tasks: formattedAssignments,
               }
@@ -131,6 +132,7 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
     const updatedTodoLists = user.todoLists.map((list) => ({
       _id: list._id,
       listName: list.listName,
+      colour: list.colour,
       type: list.type,
       tasks: list.tasks,
       isViewing: list.isViewing,
