@@ -41,7 +41,7 @@ export default function CalendarPage() {
             ...(subtask.startTime && subtask.endTime
               ? [
                   {
-                    title: `Scheduled time for '${subtask.name}'`,
+                    title: `${subtask.name} - Scheduled Time`,
                     start: subtask.startTime,
                     end: subtask.endTime,
                   },
@@ -79,6 +79,7 @@ export default function CalendarPage() {
               minute: "2-digit",
               meridiem: "short",
             }}
+            displayEventEnd={true}
           />
         </div>
       </div>
