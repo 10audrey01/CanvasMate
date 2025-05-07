@@ -1,7 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ChevronUp, Plus, X, Check, Calendar, Trash2 } from "lucide-react";
+import {
+  ChevronUp,
+  Plus,
+  X,
+  Check,
+  Calendar,
+  Trash2,
+  ListFilter,
+} from "lucide-react";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import { useState } from "react";
 
@@ -11,6 +19,8 @@ export function TaskSidebar({
   handleAddTodoList,
   viewMode,
   setViewMode,
+  isAggregated,
+  setIsAggregated,
 }) {
   const [collapsed, setCollapsed] = React.useState(false);
   const [isAddingList, setIsAddingList] = React.useState(false);
@@ -109,6 +119,30 @@ export function TaskSidebar({
         </div>
       </div>
 
+      {/* Aggregated view toggle */}
+      <div className="p-4 pb-0">
+        <div className="rounded-md">
+          <div className="flex items-center mb-2">
+            <ListFilter className="h-4 w-4 text-gray-300 mr-2" />
+            <h3 className="text-sm text-gray-300 font-medium">View options</h3>
+          </div>
+          <div className="flex items-center">
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isAggregated}
+                onChange={() => setIsAggregated(!isAggregated)}
+                className="sr-only peer"
+              />
+              <div className="w-9 h-5 bg-gray-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+              <span className="ml-3 text-sm font-medium text-white">
+                Show all tasks in one list
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
       {/* Lists dropdown section */}
       <div className="p-4 pt-2">
         <div className="flex items-center justify-between mb-4 mt-2 pt-2 border-t border-gray-700">
@@ -145,20 +179,20 @@ export function TaskSidebar({
                     </label>
                   </div>
                   {list.type === "custom" && (
-                      <div>
-                        <button
-                          onClick={() => openModal()}
-                          className="text-red-400 hover:text-red-600 cursor-pointer"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                        <ConfirmDeleteModal
-                          isOpen={isDeleteModalOpen}
-                          closeModal={closeModal}
-                          list={list}
-                        />
-                      </div>
-                    )}
+                    <div>
+                      <button
+                        onClick={() => openModal()}
+                        className="text-red-400 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                      <ConfirmDeleteModal
+                        isOpen={isDeleteModalOpen}
+                        closeModal={closeModal}
+                        list={list}
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}

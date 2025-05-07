@@ -46,11 +46,7 @@ function SortableItem({ list, id }) {
       </div>
 
       {/* The task list remains non-draggable */}
-      <TaskList
-        list={list}
-        tasks={list.tasks}
-        isLoadingTasks={!list}
-      />
+      <TaskList list={list} tasks={list.tasks} isLoadingTasks={!list} />
     </div>
   );
 }

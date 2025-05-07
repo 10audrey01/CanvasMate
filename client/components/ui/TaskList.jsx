@@ -126,11 +126,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </button>
         </div>
       </div>
-      <TaskModal
-        isOpen={isTaskModalOpen}
-        closeModal={closeModal}
-        list={list}
-      />
+      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
     </div>
   );
 }
