@@ -20,7 +20,7 @@ export default function TaskModal({
   );
   const [dueDate, setDueDate] = useState(
     taskToEdit && taskToEdit.dueDate
-      ? new Date(taskToEdit.dueDate).toISOString().split("T")[0]
+      ? new Date(taskToEdit.dueDate)
       : null
   );
   const { addTask, editTask } = useTodoListsContext();
