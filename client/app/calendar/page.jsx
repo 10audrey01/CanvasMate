@@ -80,6 +80,7 @@ export default function CalendarPage() {
               meridiem: "short",
             }}
             displayEventEnd={true}
+            eventDisplay="list-item"
           />
         </div>
       </div>
