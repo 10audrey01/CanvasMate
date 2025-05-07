@@ -6,7 +6,7 @@ import CanvasLogo from "@/components/ui/CanvasLogo";
 import SubtaskModal from "@/components/ui/SubtaskModal";
 import { useState } from "react";
 
-export default function CanvasTask({ task, listName }) {
+export default function CanvasTask({ task, list }) {
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
 
   const toggleSubtaskModal = () => {
@@ -65,7 +65,7 @@ export default function CanvasTask({ task, listName }) {
       {isSubtaskModalOpen && (
         <SubtaskModal
           task={task}
-          listName={listName}
+          list={list}
           isOpen={isSubtaskModalOpen}
           closeModal={toggleSubtaskModal}
         />

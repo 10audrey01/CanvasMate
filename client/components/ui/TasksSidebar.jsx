@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ChevronUp, Plus, X, Check, Calendar } from "lucide-react";
+import { ChevronUp, Plus, X, Check, Calendar, Trash2 } from "lucide-react";
+import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import { useState } from "react";
 
 export function TaskSidebar({
   lists,
@@ -13,6 +15,10 @@ export function TaskSidebar({
   const [collapsed, setCollapsed] = React.useState(false);
   const [isAddingList, setIsAddingList] = React.useState(false);
   const [newListName, setNewListName] = React.useState("");
+  const [isDeleteModalOpen, setisDeleteModalOpen] = useState(false);
+
+  const openModal = () => setisDeleteModalOpen(true);
+  const closeModal = () => setisDeleteModalOpen(false);
 
   const toggleCollapsed = () => {
     setCollapsed(!collapsed);
@@ -121,9 +127,9 @@ export function TaskSidebar({
               return (
                 <div
                   key={list._id}
-                  className="flex items-center justify-between group"
+                  className="flex items-center justify-between mb-1"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-1 overflow-hidden">
                     <input
                       type="checkbox"
                       id={list._id}
@@ -138,6 +144,21 @@ export function TaskSidebar({
                       {list.listName}
                     </label>
                   </div>
+                  {list.type === "custom" && (
+                      <div>
+                        <button
+                          onClick={() => openModal()}
+                          className="text-red-400 hover:text-red-600 cursor-pointer"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                        <ConfirmDeleteModal
+                          isOpen={isDeleteModalOpen}
+                          closeModal={closeModal}
+                          list={list}
+                        />
+                      </div>
+                    )}
                 </div>
               );
             })}

@@ -4,8 +4,9 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import formatDate from "@/lib/formatDate";
+import { getPriorityColor, getPriorityDot } from "@/lib/getPriority";
 
-export default function SubtaskModal({ task, listName }) {
+export default function SubtaskModal({ task, list }) {
     const { addSubtaskToTask, deleteSubtask, editSubtask } =
         useTodoListsContext();
     const [newSubtaskName, setNewSubtaskName] = useState("");
@@ -18,7 +19,7 @@ export default function SubtaskModal({ task, listName }) {
 
     const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
         try {
-            await editSubtask(listName, task._id, subtaskId, {
+            await editSubtask(list._id, task._id, subtaskId, {
                 completed: !wasCompleted,
             });
         } catch (error) {
@@ -57,7 +58,7 @@ export default function SubtaskModal({ task, listName }) {
         };
 
         try {
-            await addSubtaskToTask(listName, task._id, newSubtask);
+            await addSubtaskToTask(list._id, task._id, newSubtask);
             setShowModal(false);
             setNewSubtaskName("");
             setPriority("Medium");
@@ -73,31 +74,13 @@ export default function SubtaskModal({ task, listName }) {
 
     const handleDeleteSubtask = async (subtaskId) => {
         console.log(subtaskId);
-        console.log("Deleting subtask with:", { listName, taskId: task._id, subtaskId });
+        console.log("Deleting subtask with:", { listName: list.listName, taskId: task._id, subtaskId });
         try {
-            await deleteSubtask(listName, task._id, subtaskId);
+            await deleteSubtask(list._id, task._id, subtaskId);
             task.subtasks = task.subtasks.filter(sub => sub._id !== subtaskId);
         } catch (error) {
             console.error("Failed to remove subtask:", error);
         }
-    };
-
-    const getPriorityColor = (selectedPriority) => {
-        const colors = {
-            Low: "bg-green-100 text-green-800 border-green-300",
-            Medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
-            High: "bg-red-100 text-red-800 border-red-300",
-        };
-        return colors[selectedPriority] || colors.Medium;
-    };
-
-    const getPriorityDot = (selectedPriority) => {
-        const colors = {
-            Low: "bg-green-500",
-            Medium: "bg-yellow-500",
-            High: "bg-red-500",
-        };
-        return colors[selectedPriority] || colors.Medium;
     };
 
     return (
@@ -120,12 +103,12 @@ export default function SubtaskModal({ task, listName }) {
                             <div className="flex gap-2 flex-wrap mt-1">
                                 <div
                                     className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
-                                        (sub.priority || "Medium").toLowerCase()
+                                        (sub.priority || "Medium")
                                     )}`}
                                 >
                                     <span
                                         className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
-                                            (sub.priority || "Medium").toLowerCase()
+                                            (sub.priority || "Medium")
                                         )}`}
                                     ></span>
                                     <span className="capitalize">{sub.priority || "Medium"} Priority</span>

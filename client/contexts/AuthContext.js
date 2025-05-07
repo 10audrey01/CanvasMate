@@ -35,8 +35,7 @@ export const AuthContextProvider = ({ children }) => {
         }
         setLoading(false); // Set loading to false after checking local storage
     }, []);
-
-    console.log("AuthContext state", state);
+    
     return (
         <AuthContext.Provider value={{ ...state, dispatch, loading }}>
             {children}
