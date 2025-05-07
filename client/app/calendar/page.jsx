@@ -9,13 +9,13 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 import { useState, useEffect } from "react";
-import useTodoLists from "@/hooks/useTodoLists";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error } = useTodoLists();
+  const { todoLists, isLoading, error } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
