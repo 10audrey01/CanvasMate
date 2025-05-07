@@ -9,152 +9,172 @@ dotenv.config();
 //"https://canvas.instructure.com";
 const BASE_URL = process.env.CANVAS_BASE_URL;
 
-// @desc Queries Canvas for courses and assignments. 
+// @desc Queries Canvas for courses and assignments.
 // If the Course or assignment does not exist in the database or an assignment is different from the one in the database, it adds it to the database
 // The route also returns a response containing the todoLists associated with a user
 // @route GET /api/courses
 // @access Private
 const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
   try {
+    const user = await User.findById(req.user.id);
+    const canvasCourses = await getCourses(req);
 
-  const user = await User.findById(req.user.id);  
-  const canvasCourses = await getCourses(req);
+    for (const course of canvasCourses) {
+      const courseId = course.id;
+      const courseName = course.course_code;
 
-  for (const course of canvasCourses) {
-    const courseId = course.id;
-    const courseName = course.course_code;
-
-    // Check if the course is already in the user's todo lists
-    const existingList = user.todoLists.find((list) => list._id.toString() === courseId.toString());
-
-    if (!existingList) {
-      console.log("Course not found in user's todo lists, trying to add it");
-      // Get the assignments for the course
-      const assignments = await getAssignments(req, courseId);
-
-      // Format the assignments to match the todo list task structure
-      const formattedAssignments = assignments.map((assignment) => ({
-        _id: assignment.id.toString(),
-        taskName: assignment.name,
-        dueDate: assignment.due_at,
-        pointsPossible: assignment.points_possible,
-        completed: assignment.has_submitted_submissions,
-        type: "canvas",
-      }));
-
-      // Create a new todo list for the course
-      await User.updateOne(
-        { _id: user.id },
-        {
-          $addToSet: {
-            todoLists: {
-              _id: courseId.toString(),
-              listName: courseName,
-              type: "canvas",
-              tasks: formattedAssignments,
-            }
-          }
-        }
+      // Check if the course is already in the user's todo lists
+      const existingList = user.todoLists.find(
+        (list) => list._id.toString() === courseId.toString()
       );
-    } else {
-        console.log("Course found in user's todo lists");
-      // If the course is already in the user's todo lists, 
-      const assignments = await getAssignments(req, courseId);
-      
-      const formattedAssignments = assignments.map((assignment) => ({
-        _id: assignment.id.toString(),
-        taskName: assignment.name,
-        dueDate: assignment.due_at,
-        pointsPossible: assignment.points_possible,
-        completed: assignment.has_submitted_submissions,
-        type: "canvas",
-      }));
 
-      // Check if the assignment in canvas has been changed since it was last added to the database
-      for (const newTask of formattedAssignments) {
-        const existingTaskIndex = existingList.tasks.findIndex(
-          (task) => task._id.toString() === newTask._id.toString() && task.type === "canvas"
-        );
-        
+      if (!existingList) {
+        console.log("Course not found in user's todo lists, trying to add it");
+        // Get the assignments for the course
+        const assignments = await getAssignments(req, courseId);
 
-        if (existingTaskIndex !== -1) {
-          const existingTask = existingList.tasks[existingTaskIndex];
-          const fieldsToCheck = ["taskName", "dueDate", "completed", "pointsPossible"];
-      
+        // Format the assignments to match the todo list task structure
+        const formattedAssignments = assignments.map((assignment) => ({
+          _id: assignment.id.toString(),
+          taskName: assignment.name,
+          dueDate: assignment.due_at,
+          pointsPossible: assignment.points_possible,
+          completed: assignment.has_submitted_submissions,
+          type: "canvas",
+        }));
 
-          const hasChanges = fieldsToCheck.some((field) => {
-            let existingVal = existingTask[field];
-            let newVal = newTask[field];
-          
-            // Normalize dueDate to ISO string
-            if (field === "dueDate") {
-              existingVal = new Date(existingVal).toISOString();
-              newVal = new Date(newVal).toISOString();
+        // Create a new todo list for the course
+        await User.updateOne(
+          { _id: user.id },
+          {
+            $addToSet: {
+              todoLists: {
+                _id: courseId.toString(),
+                listName: courseName,
+                type: "canvas",
+                tasks: formattedAssignments,
+              }
             }
-          
-            return (existingVal?.toString() || "") !== (newVal?.toString() || "");
-          });
-      
-          if (hasChanges) {
-            console.log(`Changes to assignment ${existingTask.taskName} have been found, updating assignment`);
-            // Update only changed fields
-            existingList.tasks[existingTaskIndex] = {
-              ...existingTask,
-              ...newTask,
-            };
+          }
+        );
+      } else {
+
+        console.log("Course found in user's todo lists");
+        // If the course is already in the user's todo lists,
+        const assignments = await getAssignments(req, courseId);
+
+        const formattedAssignments = assignments.map((assignment) => ({
+          _id: assignment.id.toString(),
+          taskName: assignment.name,
+          dueDate: assignment.due_at,
+          pointsPossible: assignment.points_possible,
+          completed: assignment.has_submitted_submissions,
+          type: "canvas",
+        }));
+
+        // Check if the assignment in canvas has been changed since it was last added to the database
+        for (const newTask of formattedAssignments) {
+          const existingTaskIndex = existingList.tasks.findIndex(
+            (task) =>
+              task._id.toString() === newTask._id.toString() &&
+              task.type === "canvas"
+          );
+
+          if (existingTaskIndex !== -1) {
+            const existingTask = existingList.tasks[existingTaskIndex];
+            const fieldsToCheck = [
+              "taskName",
+              "dueDate",
+              "completed",
+              "pointsPossible",
+            ];
+
+            const hasChanges = fieldsToCheck.some((field) => {
+              let existingVal = existingTask[field];
+              let newVal = newTask[field];
+
+              // Normalize dueDate to ISO string
+              if (field === "dueDate") {
+                existingVal = new Date(existingVal).toISOString();
+                newVal = new Date(newVal).toISOString();
+              }
+
+              return (
+                (existingVal?.toString() || "") !== (newVal?.toString() || "")
+              );
+            });
+
+            if (hasChanges) {
+              console.log(
+                `Changes to assignment ${existingTask.taskName} have been found, updating assignment`
+              );
+              // Update only changed fields
+              existingList.tasks[existingTaskIndex] = {
+                ...existingTask,
+                ...newTask,
+              };
+            }
           }
         }
-
+      }
     }
-  }
-}
-  // Save the updated user document
-  await user.save();
-  const updatedUser = await User.findById(req.user.id);  
+    
+    user.todoLists.forEach((list, index) => {
+      if (list.position === undefined) {
+        list.position = index;
+      }
+    });
+    await user.save();
+    const updatedUser = await User.findById(req.user.id);  
 
-  // Return the updated todo lists
-    const updatedTodoLists = updatedUser.todoLists.map((list) => ({
-        _id: list._id,
-        listName: list.listName,
-        type: list.type,
-        tasks: list.tasks,
-        isViewing: list.isViewing
+    // Return the updated todo lists
+    const updatedTodoLists = user.todoLists.map((list) => ({
+      _id: list._id,
+      listName: list.listName,
+      type: list.type,
+      tasks: list.tasks,
+      isViewing: list.isViewing,
+      position: list.position,
     }));
 
-  return res.status(200).json(updatedTodoLists);
-} catch (error){
+    return res.status(200).json(updatedTodoLists);
+  } catch (error) {
     console.error("Error syncing Canvas courses and assignments:", error);
-    return res.status(500).json({ message: "Failed to sync Canvas courses and assignments", error: error.message });
-}
+    return res.status(500).json({
+      message: "Failed to sync Canvas courses and assignments",
+      error: error.message,
+    });
+  }
 });
-
-
 
 // Helper method to get the courses
 const getCourses = asyncHandler(async (req) => {
-    // Check for canvas token in request headers
-    const canvasToken = req.headers['canvas-token'];
+  // Check for canvas token in request headers
+  const canvasToken = req.headers["canvas-token"];
 
-    if (!canvasToken) {
-      return null;
-    }
-    try {
-      const response = await axios.get(`${BASE_URL}/api/v1/courses`, {
-        headers: {
-          Authorization: `Bearer ${canvasToken}`,
-        },
-      });
-      return response.data;
-    } catch (error) {
-      throw new Error(`Failed to get courses from Canvas: ${error.response ? error.response.data : error.message}`);
-    }
+  if (!canvasToken) {
+    return null;
+  }
+  try {
+    const response = await axios.get(`${BASE_URL}/api/v1/courses`, {
+      headers: {
+        Authorization: `Bearer ${canvasToken}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(
+      `Failed to get courses from Canvas: ${
+        error.response ? error.response.data : error.message
+      }`
+    );
+  }
 });
-
 
 // Helper method to get the assignments
 const getAssignments = asyncHandler(async (req, courseId) => {
   // Check for canvas token in request headers
-  const canvasToken = req.headers['canvas-token'];
+  const canvasToken = req.headers["canvas-token"];
 
   if (!canvasToken) {
     return null;
@@ -171,7 +191,11 @@ const getAssignments = asyncHandler(async (req, courseId) => {
     );
     return response.data;
   } catch (error) {
-    throw new Error(`Failed to get assignments for course ${courseId}: ${error.response ? error.response.data : error.message}`);
+    throw new Error(
+      `Failed to get assignments for course ${courseId}: ${
+        error.response ? error.response.data : error.message
+      }`
+    );
   }
 });
 
