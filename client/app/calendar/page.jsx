@@ -21,11 +21,22 @@ export default function CalendarPage() {
             start: task.dueDate,
             end: task.dueDate,
           },
-          ...task.subtasks.map((subtask) => ({
-            title: subtask.name,
-            start: subtask.dueDate,
-            end: subtask.dueDate,
-          })),
+          ...task.subtasks.flatMap((subtask) => [
+            {
+              title: subtask.name,
+              start: subtask.dueDate,
+              end: subtask.dueDate,
+            },
+            ...(subtask.startTime && subtask.endTime
+              ? [
+                  {
+                    title: `Scheduled time for '${subtask.name}'`,
+                    start: subtask.startTime,
+                    end: subtask.endTime,
+                  },
+                ]
+              : []),
+          ]),
         ])
       );
       setEvents(formattedEvents);
