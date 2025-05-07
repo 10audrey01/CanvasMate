@@ -90,12 +90,8 @@ const getTodoLists = asyncHandler(async (req, res) => {
 // @access Private
 const addTodoList = asyncHandler(async (req, res) => {
   const { listName } = req.body;
+  if (!requireFields(res, { listName })) return;
   const user = await User.findById(req.user.id);
-
-  if (!listName) {
-    return res.status(401).json({ message: "Invalid username or password" });
-    throw new Error("List name is required");
-  }
 
   user.todoLists.push({
     listName,
@@ -113,18 +109,64 @@ const addTodoList = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc Edit a todo list
+// @route PATCH /api/users/todoLists/tasks
+// @access Private
+const editTodoList = asyncHandler(async (req, res) => {
+  const { listId, updatedFields } = req.body;
+  if (!requireFields(res, { listId, updatedFields })) return;
+
+  const user = await User.findById(req.user.id);
+
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
+  if (!todoList) {
+    return res.status(404).json({ message: "Todo list not found" });
+  }
+
+  applyUpdatedFields(todoList, updatedFields);
+
+  await user.save();
+  console.log("Todo List updated successfully");
+
+  res.status(200).json({
+    message: "TodoList updated",
+    todoLists: user.todoLists,
+  });
+});
+
+// @desc Delete todoList 
+// @route DELETE /api/users/todoLists
+// @access Private
+const deleteTodoList = asyncHandler(async (req, res) => {
+  const { listId } = req.body;
+  if (!requireFields(res, { listId })) return;
+
+  const user = await User.findById(req.user.id);
+
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
+  if (!todoList) {
+    return res.status(400).json({ message: "Todo list not found" });
+  }
+
+  user.todoLists = user.todoLists.filter((list) => list._id.toString() !== listId.toString());
+  await user.save();
+  console.log("Todo List removed successfully");
+
+  res.status(200).json({
+    message: "Todo List removed",
+    todoLists: user.todoLists,
+  });
+});
+
 // @desc Add a task to a todo list 
 // @route PUT /api/users/todoLists
 // @access Private
 const addTaskToTodoList = asyncHandler(async (req, res) => {
-  const { listName, task } = req.body;
+  const { listId, task } = req.body;
+  if (!requireFields(res, { listId, task})) return;
   const user = await User.findById(req.user.id);
 
-  if (!listName || !task) {
-    return res.status(400).json({ message: "List or task name is required" });
-  }
-
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -143,16 +185,12 @@ const addTaskToTodoList = asyncHandler(async (req, res) => {
 // @route PATCH /api/users/todoLists/tasks
 // @access Private
 const editTaskInTodoList = asyncHandler(async (req, res) => {
-  const { listName, taskId, updatedFields } = req.body;
+  const { listId, taskId, updatedFields } = req.body;
+  if (!requireFields(res, { listId, taskId, updatedFields })) return;
+
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !updatedFields) {
-    return res
-      .status(400)
-      .json({ message: "List name, task ID, and updated fields are required" });
-  }
-
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(404).json({ message: "Todo list not found" });
   }
@@ -162,11 +200,7 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: "Task not found" });
   }
 
-  // Update only the provided fields
-  Object.keys(updatedFields).forEach((key) => {
-    task[key] = updatedFields[key];
-  });
-
+  applyUpdatedFields(task, updatedFields);
   await user.save();
   console.log("Task updated successfully");
 
@@ -176,35 +210,28 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Edit a todo list
-// @route PATCH /api/users/todoLists/tasks
+// @desc Delete task 
+// @route DELETE /api/users/todoLists/tasks
 // @access Private
-const editTodoList = asyncHandler(async (req, res) => {
-  const { listId, updatedFields } = req.body;
+const deleteTaskInTodoList = asyncHandler(async (req, res) => {
+  const { listId, taskId } = req.body;
   const user = await User.findById(req.user.id);
 
-  if (!listId|| !updatedFields) {
-    return res
-      .status(400)
-      .json({ message: "List id and updated fields are required" });
+  if (!listId || !taskId) {
+    return res.status(400).json({ message: "List id or task is is required" });
   }
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
-    return res.status(404).json({ message: "Todo list not found" });
+    return res.status(400).json({ message: "Todo list not found" });
   }
 
-
-  // Update only the provided fields
-  Object.keys(updatedFields).forEach((key) => {
-    todoList[key] = updatedFields[key];
-  });
-
+  todoList.tasks = todoList.tasks.filter((task) => task._id.toString() !== taskId.toString());
   await user.save();
-  console.log("Todo List updated successfully");
+  console.log("Task removed successfully");
 
   res.status(200).json({
-    message: "TodoList updated",
+    message: "Task removed",
     todoLists: user.todoLists,
   });
 });
@@ -213,14 +240,12 @@ const editTodoList = asyncHandler(async (req, res) => {
 // @route PUT /api/users/todoLists/tasks
 // @access Private
 const addSubtaskToTask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtask } = req.body;
+  const { listId, taskId, subtask } = req.body;
+  if (!requireFields(res, { listId, taskId, subtask })) return;
+
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !subtask) {
-    return res.status(400).json({ message: "List name or task id or subtask name is required" });
-  }
-
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -240,18 +265,51 @@ const addSubtaskToTask = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc Edit a subtask
+// @route PATCH /api/users/todoLists/tasks/subtasks
+// @access Private
+const editSubtask = asyncHandler(async (req, res) => {
+  const { listId, taskId, subtaskId, updatedFields } = req.body;
+  if (!requireFields(res, { listId, taskId, subtaskId, updatedFields })) return;
+
+  const user = await User.findById(req.user.id);
+
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
+  if (!todoList) {
+    return res.status(404).json({ message: "Todo list not found" });
+  }
+
+  const task = todoList.tasks.id(taskId);
+  if (!task) {
+    return res.status(404).json({ message: "Task not found" });
+  }
+
+  const subtask = task.subtasks.id(subtaskId);
+  if (!subtask) {
+    return res.status(404).json({ message: "Subtask not found" });
+  }
+
+  applyUpdatedFields(subtask, updatedFields);
+
+  await user.save();
+  console.log("Subtask updated successfully");
+
+  res.status(200).json({
+    message: "Subtask updated",
+    todoLists: user.todoLists,
+  });
+});
+
 // @desc Delete subtask 
 // @route DELETE /api/users/todoLists/tasks/subtasks
 // @access Private
 const deleteSubtask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtaskId } = req.body;
+  const { listId, taskId, subtaskId } = req.body;
+  if (!requireFields(res, { listId, taskId, subtaskId })) return;
+
   const user = await User.findById(req.user.id);
 
-  if (!listName || !taskId || !subtaskId) {
-    return res.status(400).json({ message: "List name or task ID or subtask ID is required" });
-  }
-
-  const todoList = user.todoLists.find((list) => list.listName === listName);
+  const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
   if (!todoList) {
     return res.status(400).json({ message: "Todo list not found" });
   }
@@ -271,52 +329,28 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc Edit a subtask
-// @route PATCH /api/users/todoLists/tasks/subtasks
-// @access Private
-const editSubtask = asyncHandler(async (req, res) => {
-  const { listName, taskId, subtaskId, updatedFields } = req.body;
-  const user = await User.findById(req.user.id);
-
-  if (!listName || !taskId || !updatedFields || !subtaskId) {
-    return res
-      .status(400)
-      .json({ message: "List name, task ID, subtask ID and updated fields are required" });
-  }
-
-  const todoList = user.todoLists.find((list) => list.listName === listName);
-  if (!todoList) {
-    return res.status(404).json({ message: "Todo list not found" });
-  }
-
-  const task = todoList.tasks.id(taskId);
-  if (!task) {
-    return res.status(404).json({ message: "Task not found" });
-  }
-
-  const subtask = task.subtasks.id(subtaskId);
-  if (!subtask) {
-    return res.status(404).json({ message: "Subtask not found" });
-  }
-
-  // Update only the provided fields
-  Object.keys(updatedFields).forEach((key) => {
-    subtask[key] = updatedFields[key];
-  });
-
-  await user.save();
-  console.log("Subtask updated successfully");
-
-  res.status(200).json({
-    message: "Subtask updated",
-    todoLists: user.todoLists,
-  });
-});
-
 // Generate JWT token
 const generateAccessToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: "30d",
+  });
+};
+
+// Helper method for validating fields
+const requireFields = (res, fields) => {
+  for (const [key, value] of Object.entries(fields)) {
+    if (!value) {
+      res.status(400).json({ message: `${key} is required` });
+      return false;
+    }
+  }
+  return true;
+};
+
+// Helper method to apply updated fields to a target object
+const applyUpdatedFields = (target, updatedFields) => {
+  Object.keys(updatedFields).forEach((key) => {
+    target[key] = updatedFields[key];
   });
 };
 
@@ -328,10 +362,12 @@ export {
   generateAccessToken,
   getTodoLists,
   addTodoList,
+  editTodoList,
+  deleteTodoList,
   addTaskToTodoList,
   editTaskInTodoList,
-  editTodoList,
-  editSubtask,
+  deleteTaskInTodoList,
   addSubtaskToTask,
+  editSubtask,
   deleteSubtask
 };

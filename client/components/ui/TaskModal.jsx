@@ -1,65 +1,77 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useTodoListsContext } from "@/contexts/TodoListContext"
+import { useState } from "react";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
+import Portal from "./Portal";
+import DatePicker from "react-datepicker";
+import { getPriorityColor, getPriorityDot } from "@/lib/getPriority";
 
-export default function TaskModal({ isOpen, closeModal, listName }) {
-  const [taskName, setTaskName] = useState("")
-  const [priority, setPriority] = useState("Medium")
-  const [dueDate, setDueDate] = useState(null)
-  const { addTaskToTodoList } = useTodoListsContext()
+export default function TaskModal({
+  isOpen,
+  closeModal,
+  list,
+  taskToEdit = null,
+}) {
+  const [taskName, setTaskName] = useState(
+    taskToEdit ? taskToEdit.taskName : ""
+  );
+  const [priority, setPriority] = useState(
+    taskToEdit ? taskToEdit.priority : "Medium"
+  );
+  const [dueDate, setDueDate] = useState(
+    taskToEdit && taskToEdit.dueDate
+      ? new Date(taskToEdit.dueDate)
+      : null
+  );
+  const { addTask, editTask } = useTodoListsContext();
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   // Function to handle adding a task
-  const handleAddTask = async () => {
+  const handleSubmit = async () => {
     if (!taskName.trim()) return;
-  
+
     const newTask = {
       taskName: taskName,
       priority: priority,
       dueDate: dueDate ? new Date(dueDate) : null,
-      completed: false,
     };
-  
+
     try {
-      await addTaskToTodoList(listName, newTask); // listName must be available in this scope
-  
-      // Reset form and close modal
-      setTaskName("");
-      setPriority("Medium");
-      setDueDate(null);
-      closeModal();
+      if (!taskToEdit) {
+        await addTask(list._id, newTask);
+      } else {
+        await editTask(list._id, taskToEdit._id, newTask);
+      }
+
+     resetAndCloseForm();
+
     } catch (error) {
-      console.error("Failed to add task:", error);
+      console.error("Failed to add or edit task:", error);
     }
   };
 
-  const getPriorityColor = (selectedPriority) => {
-    const colors = {
-      Low: "bg-green-100 text-green-800 border-green-300",
-      Medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
-      High: "bg-red-100 text-red-800 border-red-300",
-    }
-    return colors[selectedPriority] || colors.Medium
-  }
-
-  const getPriorityDot = (selectedPriority) => {
-    const colors = {
-      Low: "bg-green-500",
-      Medium: "bg-yellow-500",
-      High: "bg-red-500",
-    }
-    return colors[selectedPriority] || colors.Medium
-  }
+  const resetAndCloseForm = () => {
+    // Reset form and close modal
+    setTaskName("");
+    setPriority("Medium");
+    setDueDate(null);
+    closeModal();
+ };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+    <Portal isOpen={isOpen}>
       <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
         {/* Header */}
         <div className="p-6 border-b">
-          <h2 className="text-2xl font-bold">Add New Task</h2>
-          <p className="text-gray-500 mt-1">Create a new task with name, priority, and due date.</p>
+          <h2 className="text-2xl font-bold">
+            {taskToEdit ? "Edit Task" : "Add New Task"}
+          </h2>
+          <p className="text-gray-500 mt-1">
+            {taskToEdit
+              ? "Update task details."
+              : "Create a new task with name, priority, and due date."}
+          </p>
         </div>
 
         {/* Body */}
@@ -96,9 +108,15 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
             </select>
 
             <div
-              className={`mt-2 px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(priority)}`}
+              className={`mt-2 px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(
+                priority
+              )}`}
             >
-              <span className={`mr-2 inline-block w-2 h-2 rounded-full ${getPriorityDot(priority)}`}></span>
+              <span
+                className={`mr-2 inline-block w-2 h-2 rounded-full ${getPriorityDot(
+                  priority
+                )}`}
+              ></span>
               <span className="capitalize">{priority} Priority</span>
             </div>
           </div>
@@ -108,32 +126,40 @@ export default function TaskModal({ isOpen, closeModal, listName }) {
             <label htmlFor="dueDate" className="block font-medium">
               Due Date
             </label>
-            <input
-              id="dueDate"
-              type="date"
-              value={dueDate || ""}
-              onChange={(e) => setDueDate(e.target.value)}
-              className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            <DatePicker
+              selected={dueDate}
+              onChange={(date) => setDueDate(date)}
+              showTimeSelect
+              timeIntervals={1}
+              dateFormat="Pp"
+              className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholderText={taskToEdit ? 'No current due date' : 'Select Due Date'}
+              withPortal
             />
           </div>
         </div>
 
         {/* Footer */}
         <div className="p-6 border-t flex justify-end gap-2">
-          <button onClick={closeModal} className="px-4 py-2 border rounded-md hover:bg-gray-100 transition-colors">
+          <button
+            onClick={resetAndCloseForm}
+            className="px-4 py-2 border rounded-md hover:bg-gray-100 transition-colors"
+          >
             Cancel
           </button>
           <button
-            onClick={handleAddTask}
+            onClick={handleSubmit}
             disabled={!taskName.trim()}
             className={`px-4 py-2 rounded-md text-white transition-colors ${
-              taskName.trim() ? "bg-blue-600 hover:bg-blue-700" : "bg-blue-400 cursor-not-allowed"
+              taskName.trim()
+                ? "bg-blue-600 hover:bg-blue-700"
+                : "bg-blue-400 cursor-not-allowed"
             }`}
           >
-            Add Task
+            {taskToEdit ? "Save Changes" : "Add Task"}
           </button>
         </div>
       </div>
-    </div>
-  )
+    </Portal>
+  );
 }

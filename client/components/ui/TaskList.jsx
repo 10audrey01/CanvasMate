@@ -12,7 +12,7 @@ import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
-export default function TaskList({ name, tasks, isLoadingTasks }) {
+export default function TaskList({ list, tasks, isLoadingTasks }) {
   // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
   const [taskList, setTaskList] = useState(tasks);
 
@@ -27,7 +27,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
   // Update the task list so that when a task is toggled, it updates its completed status in the database
   const handleToggleTask = async (task, isCompleted) => {
     try {
-      await editTask(name, task._id, { completed: isCompleted });
+      await editTask(list._id, task._id, { completed: isCompleted });
 
       // Update local state
       setTaskList((prev) =>
@@ -61,7 +61,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
   return (
     <div>
       <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
-        <h2 className="text-2xl font-bold mt-2 mb-6">{name}</h2>
+        <h2 className="text-2xl font-bold mt-2 mb-6">{list.listName}</h2>
         {isLoadingTasks ? (
           <div className="flex h-[75%] items-center justify-center">
             <ClipLoader className="flex" color="#ffffff" size={30} />
@@ -75,7 +75,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
                 if (!task.completed) {
                   if (task.type === "canvas") {
                     return (
-                      <CanvasTask key={task._id} task={task} listName={name} />
+                      <CanvasTask key={task._id} task={task} list={list} />
                     );
                   } else {
                     return (
@@ -83,7 +83,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
                         key={task._id}
                         task={task}
                         onToggle={handleToggleTask}
-                        listName={name}
+                        list={list}
                       />
                     );
                   }
@@ -108,7 +108,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
                     <CompleteTaskSection
                       tasks={taskList.filter((task) => task.completed)}
                       onToggle={handleToggleTask}
-                      listName={name}
+                      list={list}
                     />
                   </div>
                 )}
@@ -129,7 +129,7 @@ export default function TaskList({ name, tasks, isLoadingTasks }) {
       <TaskModal
         isOpen={isTaskModalOpen}
         closeModal={closeModal}
-        listName={name}
+        list={list}
       />
     </div>
   );
