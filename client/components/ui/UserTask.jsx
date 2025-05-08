@@ -88,27 +88,27 @@ export default function UserTask({ task, onToggle, list }) {
         </div>
         <div className="flex flex-col">
           <div className="flex items-center">
-          <div className="flex gap-2 flex-wrap mt-1">
-            <div
-              className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
-                (task.priority || "Medium")
-              )}`}
-            >
-              <span
-                className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
-                  (task.priority || "Medium")
+            <div className="flex gap-2 flex-wrap mt-1">
+              <div
+                className={`flex items-center text-xs rounded-full px-2 py-0.5 border ${getPriorityColor(
+                  task.priority || "Medium"
                 )}`}
-              ></span>
-              <span className="capitalize">
-                {task.priority || "Medium"} Priority
-              </span>
-            </div>
-            {task.dueDate && (
-              <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5">
-                <CalendarClock className="inline my-0.5 mr-2" size={16} />
-                {formatDate(task.dueDate)}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full mr-2 ${getPriorityDot(
+                    task.priority || "Medium"
+                  )}`}
+                ></span>
+                <span className="capitalize">
+                  {task.priority || "Medium"} Priority
+                </span>
               </div>
-            )}
+              {task.dueDate && (
+                <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5">
+                  <CalendarClock className="inline my-0.5 mr-2" size={16} />
+                  {formatDate(task.dueDate)}
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -228,9 +228,9 @@ export default function TasksPage() {
             />
 
             {isAggregated ? (
-              // Render aggregated view
-              <div className="flex gap-4">
-                <div className="flex flex-col w-80">
+              // Render aggregated view - centered and wider
+              <div className="flex justify-center w-full">
+                <div className="flex flex-col w-[600px]">
                   <TaskList
                     list={aggregatedTasks}
                     tasks={aggregatedTasks.tasks}
