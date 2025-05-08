@@ -154,7 +154,16 @@ export default function TasksPage() {
               ...task,
               listName: list.listName, // Add original list name to each task
             }))
-          ),
+          )
+          .sort((a, b) => {
+            // Handle cases where dueDate might be missing
+            if (!a.dueDate && !b.dueDate) return 0;
+            if (!a.dueDate) return 1; // Tasks without due date go to the bottom
+            if (!b.dueDate) return -1; // Tasks with due date go to the top
+
+            // Sort chronologically by due date (earlier dates first)
+            return new Date(a.dueDate) - new Date(b.dueDate);
+          }),
         isViewing: true,
       }
     : null;
