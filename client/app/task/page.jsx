@@ -38,7 +38,7 @@ function SortableItem({ list, id }) {
       {/* Long straight line drag handle across the top */}
       <div
         ref={setNodeRef}
-        className="absolute top-[10px] left-15 w-[72%] h-1 bg-zinc-400 hover:bg-zinc-500 rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center z-10"
+        className="absolute top-[10px] left-15 w-[72%] h-1 bg-zinc-400 hover:bg-zinc-500 rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center z-5"
         {...attributes}
         {...listeners}
       >
@@ -46,11 +46,7 @@ function SortableItem({ list, id }) {
       </div>
 
       {/* The task list remains non-draggable */}
-      <TaskList
-        list={list}
-        tasks={list.tasks}
-        isLoadingTasks={!list}
-      />
+      <TaskList list={list} tasks={list.tasks} isLoadingTasks={!list} />
     </div>
   );
 }

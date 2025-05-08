@@ -3,8 +3,12 @@
 import { useState } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Portal from "./Portal";
+import ModalDatePicker from "./modal/ModalDatePicker";
+import ModalNameInput from "./modal/ModalNameInput";
+import ModalPrioritySelector from "./modal/ModalPrioritySelector";
+import ModalCancelButton from "./modal/ModalCancelButton";
+import ModalSubmitButton from "./modal/ModalSubmitButton";
 import DatePicker from "react-datepicker";
-import { getPriorityColor, getPriorityDot } from "@/lib/getPriority";
 
 export default function TaskModal({
   isOpen,
@@ -19,9 +23,7 @@ export default function TaskModal({
     taskToEdit ? taskToEdit.priority : "Medium"
   );
   const [dueDate, setDueDate] = useState(
-    taskToEdit && taskToEdit.dueDate
-      ? new Date(taskToEdit.dueDate)
-      : null
+    taskToEdit && taskToEdit.dueDate ? new Date(taskToEdit.dueDate) : null
   );
   const { addTask, editTask } = useTodoListsContext();
 
@@ -44,8 +46,7 @@ export default function TaskModal({
         await editTask(list._id, taskToEdit._id, newTask);
       }
 
-     resetAndCloseForm();
-
+      resetAndCloseForm();
     } catch (error) {
       console.error("Failed to add or edit task:", error);
     }
@@ -57,7 +58,7 @@ export default function TaskModal({
     setPriority("Medium");
     setDueDate(null);
     closeModal();
- };
+  };
 
   return (
     <Portal isOpen={isOpen}>
@@ -78,86 +79,45 @@ export default function TaskModal({
         <div className="p-6 space-y-6">
           {/* Task Name */}
           <div className="space-y-2">
-            <label htmlFor="taskName" className="block font-medium">
-              Task Name
-            </label>
-            <input
-              id="taskName"
-              type="text"
+            <ModalNameInput
+              placeholder="Enter task name"
               value={taskName}
               onChange={(e) => setTaskName(e.target.value)}
-              placeholder="Enter task name"
-              className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           {/* Priority */}
           <div className="space-y-2">
-            <label htmlFor="priority" className="block font-medium">
-              Priority Level
-            </label>
-            <select
-              id="priority"
+            <ModalPrioritySelector
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="Low">Low</option>
-              <option value="Medium">Medium</option>
-              <option value="High">High</option>
-            </select>
-
-            <div
-              className={`mt-2 px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(
-                priority
-              )}`}
-            >
-              <span
-                className={`mr-2 inline-block w-2 h-2 rounded-full ${getPriorityDot(
-                  priority
-                )}`}
-              ></span>
-              <span className="capitalize">{priority} Priority</span>
-            </div>
+            />
           </div>
 
           {/* Due Date */}
           <div className="space-y-2">
-            <label htmlFor="dueDate" className="block font-medium">
-              Due Date
-            </label>
-            <DatePicker
-              selected={dueDate}
+            <ModalDatePicker
+              name="Due Date"
+              placeholder={
+                taskToEdit ? "No current due date" : "Select Due Date"
+              }
+              value={dueDate}
               onChange={(date) => setDueDate(date)}
-              showTimeSelect
-              timeIntervals={1}
-              dateFormat="Pp"
-              className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholderText={taskToEdit ? 'No current due date' : 'Select Due Date'}
-              withPortal
+              isWithPortal={true}
             />
           </div>
         </div>
 
         {/* Footer */}
         <div className="p-6 border-t flex justify-end gap-2">
-          <button
-            onClick={resetAndCloseForm}
-            className="px-4 py-2 border rounded-md hover:bg-gray-100 transition-colors"
-          >
-            Cancel
-          </button>
-          <button
+          <ModalCancelButton onClick={resetAndCloseForm} />
+
+          <ModalSubmitButton
+            name={taskToEdit ? "Save Changes" : "Add Task"}
             onClick={handleSubmit}
             disabled={!taskName.trim()}
-            className={`px-4 py-2 rounded-md text-white transition-colors ${
-              taskName.trim()
-                ? "bg-blue-600 hover:bg-blue-700"
-                : "bg-blue-400 cursor-not-allowed"
-            }`}
-          >
-            {taskToEdit ? "Save Changes" : "Add Task"}
-          </button>
+            taskToEdit={taskToEdit}
+          />
         </div>
       </div>
     </Portal>

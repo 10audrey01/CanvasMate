@@ -7,6 +7,7 @@ export default function ModalDatePicker({
   placeholder,
   value,
   onChange,
+  isWithPortal = false,
 }) {
   return (
     <>
@@ -18,9 +19,10 @@ export default function ModalDatePicker({
         timeIntervals={15}
         dateFormat="Pp"
         placeholderText={placeholder}
-        className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400"
+        className="w-full border px-3 py-2 mb-4 rounded focus:outline-none focus:ring focus:border-blue-400 z-50"
         portalId="root-portal"
         popperPlacement="right"
+        {...(isWithPortal && { withPortal: true })}
       />
     </>
   );

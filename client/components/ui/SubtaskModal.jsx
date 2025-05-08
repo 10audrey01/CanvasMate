@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
-import ModalPrioritySelector from "./modal/PrioritySelector";
+import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalDatePicker from "./modal/ModalDatePicker";
-import ModalNameInput from "./modal/NameInput";
-import CancelButton from "./modal/CancelButton";
-import SaveButton from "./modal/SubmitButton";
+import ModalNameInput from "./modal/ModalNameInput";
+import ModalCancelButton from "./modal/ModalCancelButton";
+import ModalSubmitButton from "./modal/ModalSubmitButton";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { Modal } from "antd";
 
 export default function SubtaskForm({ list, task, onClose }) {
   const { addSubtaskToTask } = useTodoListsContext();
@@ -62,7 +63,7 @@ export default function SubtaskForm({ list, task, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-10">
       <div className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300">
         <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
         <ModalNameInput
@@ -111,8 +112,12 @@ export default function SubtaskForm({ list, task, onClose }) {
         )}
 
         <div className="p-6 border-t flex justify-end gap-2">
-          <CancelButton onClick={onClose} />
-          <SaveButton onClick={handleSubmit} disabled={!subtaskName.trim()} />
+          <ModalCancelButton onClick={onClose} />
+          <ModalSubmitButton
+            name="Save"
+            onClick={handleSubmit}
+            disabled={!subtaskName.trim()}
+          />
         </div>
       </div>
     </div>

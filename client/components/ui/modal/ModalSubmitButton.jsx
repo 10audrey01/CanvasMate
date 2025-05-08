@@ -1,4 +1,9 @@
-export default function SubmitButton({ onClick, disabled, className = "" }) {
+export default function SubmitButton({
+  name,
+  onClick,
+  disabled = false,
+  className = "",
+}) {
   const baseStyle = "px-4 py-2 rounded-md text-white transition-colors";
   const enabledStyle = "bg-green-600 hover:bg-green-700";
   const disabledStyle = "bg-green-400 cursor-not-allowed";
@@ -11,7 +16,7 @@ export default function SubmitButton({ onClick, disabled, className = "" }) {
         disabled ? disabledStyle : enabledStyle
       } ${className}`}
     >
-      Save
+      {name}
     </button>
   );
 }
