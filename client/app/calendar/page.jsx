@@ -57,7 +57,7 @@ export default function CalendarPage() {
           {
             startTime: event.start,
             endTime: event.end,
-            dueDate: event.start,
+            dueDate: event.start
           }
         );
       }
@@ -65,7 +65,7 @@ export default function CalendarPage() {
       // Update the local state
       setEvents((prevEvents) =>
         prevEvents.map((e) =>
-          e.id === event.id ? { ...e, start: event.start, end: event.end } : e
+          e.id === event.id && event.extendedProps.isScheduledTime && !event.start ? { ...e, start: event.start, end: event.end } : e
         )
       );
     } catch (error) {
@@ -85,6 +85,38 @@ export default function CalendarPage() {
       taskId: event.extendedProps.taskId,
       subtaskId: event.extendedProps.subtaskId,
     });
+  };
+
+  // Function to handle event resizing
+  const handleEventResize = async (info) => {
+    const { event } = info;
+
+    // Only handle resizing for subtasks with scheduled time
+    if (event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+      try {
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+        );
+
+        // Update the local state
+        setEvents((prevEvents) =>
+          prevEvents.map((e) =>
+            e.id === event.id ? { ...e, start: event.start, end: event.end } : e
+          )
+        );
+      } catch (error) {
+        console.error("Error resizing event:", error);
+      }
+    } else {
+      // Revert the event if resizing is not allowed
+      info.revert();
+    }
   };
 
   // The useEffect hook fetches and formats tasks and subtasks into events when
@@ -171,6 +203,7 @@ export default function CalendarPage() {
             // Handle drag-and-drop
             eventDrop={handleEventDrop} 
             eventClick={handleEventClick} 
+            eventResize={handleEventResize}
           />
         </div>
       </div>
