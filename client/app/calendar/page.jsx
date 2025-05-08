@@ -8,8 +8,10 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
+import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { toast } from 'react-toastify';
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
@@ -26,7 +28,7 @@ export default function CalendarPage() {
 
     // Check if the event is a Canvas task
     if (event.extendedProps.isCanvasTask) {
-      alert("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
+      toast.warning("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
       // Revert the event to its original position
       info.revert();
       return;
@@ -115,7 +117,7 @@ export default function CalendarPage() {
       }
     } else {
       // Revert the event if resizing is not allowed
-      alert("You can only resize the 'scheduled time', not the due time for tasks themselves.");
+      toast.warning("Due date timeslots for tasks are fixed and cannot be changed.");
       info.revert();
     }
   };
