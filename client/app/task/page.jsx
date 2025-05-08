@@ -61,6 +61,8 @@ export default function TasksPage() {
   } = useTodoListsContext();
   // State for view mode: 'all', 'daily', 'weekly'
   const [viewMode, setViewMode] = useState("all");
+  // State for aggregated view
+  const [isAggregated, setIsAggregated] = useState(false);
 
   // State for ordered lists and dragging
   const [orderedLists, setOrderedLists] = useState([]);
@@ -140,6 +142,23 @@ export default function TasksPage() {
     tasks: filterTasksByDueDate(list.tasks, viewMode),
   }));
 
+  // Create aggregated view data when needed
+  const aggregatedTasks = isAggregated
+    ? {
+        _id: "aggregated-view",
+        listName: "All Tasks",
+        tasks: processedLists
+          .filter((list) => list.isViewing)
+          .flatMap((list) =>
+            (list.tasks || []).map((task) => ({
+              ...task,
+              listName: list.listName, // Add original list name to each task
+            }))
+          ),
+        isViewing: true,
+      }
+    : null;
+
   const handleAddTodoList = async (listName) => {
     try {
       // Add new list with position at the end
@@ -204,37 +223,58 @@ export default function TasksPage() {
               handleAddTodoList={handleAddTodoList}
               viewMode={viewMode}
               setViewMode={setViewMode}
+              isAggregated={isAggregated}
+              setIsAggregated={setIsAggregated}
             />
 
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={handleDragEnd}
-              onDragStart={handleDragStart}
-            >
-              <SortableContext
-                items={processedLists.map((list) => list._id)}
-                strategy={horizontalListSortingStrategy}
-              >
-                <div className="flex gap-4">
-                  {processedLists.map((list) => {
-                    if (!list.isViewing) return null;
-
-                    // Skip empty lists in non-"all" modes
-                    if (
-                      viewMode !== "all" &&
-                      (!list.tasks || list.tasks.length === 0)
-                    ) {
-                      return null;
-                    }
-
-                    return (
-                      <SortableItem key={list._id} id={list._id} list={list} />
-                    );
-                  })}
+            {isAggregated ? (
+              // Render aggregated view
+              <div className="flex gap-4">
+                <div className="flex flex-col w-80">
+                  <TaskList
+                    list={aggregatedTasks}
+                    tasks={aggregatedTasks.tasks}
+                    isLoadingTasks={isLoading}
+                    isAggregated={true}
+                  />
                 </div>
-              </SortableContext>
-            </DndContext>
+              </div>
+            ) : (
+              // Render regular sortable lists
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={handleDragEnd}
+                onDragStart={handleDragStart}
+              >
+                <SortableContext
+                  items={processedLists.map((list) => list._id)}
+                  strategy={horizontalListSortingStrategy}
+                >
+                  <div className="flex gap-4">
+                    {processedLists.map((list) => {
+                      if (!list.isViewing) return null;
+
+                      // Skip empty lists in non-"all" modes
+                      if (
+                        viewMode !== "all" &&
+                        (!list.tasks || list.tasks.length === 0)
+                      ) {
+                        return null;
+                      }
+
+                      return (
+                        <SortableItem
+                          key={list._id}
+                          id={list._id}
+                          list={list}
+                        />
+                      );
+                    })}
+                  </div>
+                </SortableContext>
+              </DndContext>
+            )}
           </div>
         </div>
       )}
