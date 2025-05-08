@@ -204,6 +204,7 @@ export default function CalendarPage() {
             eventDrop={handleEventDrop} 
             eventClick={handleEventClick} 
             eventResize={handleEventResize}
+            eventResizableFromStart={true}
           />
         </div>
       </div>
