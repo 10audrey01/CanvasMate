@@ -6,7 +6,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { ClipLoader } from "react-spinners";
 import { CirclePlus } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-
+import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
@@ -20,9 +20,8 @@ export default function TaskList({
 }) {
   // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
   const [taskList, setTaskList] = useState(tasks);
-
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
-  const { editTask } = useTodoListsContext();
+  const { editTask, editTodoList } = useTodoListsContext();
   const [isCompleteSectionOpen, setIsCompleteSectionOpen] = useState(false);
   const completeSectionRef = useRef(null);
 
@@ -42,6 +41,15 @@ export default function TaskList({
           t._id === task._id ? { ...t, completed: isCompleted } : t
         )
       );
+    } catch (error) {
+      console.error("Error adding updating task:", error);
+    }
+  };
+
+  const changeListColour = async (colour) => {
+    const colourString = typeof colour === 'string' ? colour : colour.toHexString()
+    try {
+      await editTodoList(list._id, { colour: colourString });
     } catch (error) {
       console.error("Error adding updating task:", error);
     }
@@ -67,7 +75,7 @@ export default function TaskList({
 
   return (
     <div>
-      <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
+      <div style={{border: `5px solid ${list.colour}`}} className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
         <h2 className="text-2xl font-bold mt-2 mb-6">{list.listName}</h2>
         {isLoadingTasks ? (
           <div className="flex h-[75%] items-center justify-center">
@@ -123,6 +131,13 @@ export default function TaskList({
             </div>
           </div>
         )}
+        
+                <div className="absolute bottom-0 left-0 flex justify-center m-5">
+          <ColorPicker value={list.colour} trigger="hover" format="hex" onChangeComplete={changeListColour}>
+            <img style={{width: 32}} className="cursor-pointer" alt="Colour Wheel Icon" src="/colour-wheel.svg"/>
+          </ColorPicker>
+        </div>
+
         {/* Only show the add task button if not in aggregated view */}
         {!isAggregated && (
           <div className="absolute bottom-0 right-0 flex justify-center m-5">
@@ -135,6 +150,7 @@ export default function TaskList({
             </button>
           </div>
         )}
+
       </div>
       {/* Only render the task modal if not in aggregated view */}
       {!isAggregated && (

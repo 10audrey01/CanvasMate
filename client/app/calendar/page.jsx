@@ -1,22 +1,66 @@
 "use client";
 
+// Import necessary libraries and components, including FullCalendar for rendering
+// interactive calendars, ProtectedUserRoute for restricting access to authenticated
+// users, and useTodoLists for fetching the user's todo lists.
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 
+// The CalendarPage component renders a calendar view that displays tasks and
+// subtasks as events. It uses the FullCalendar library and is wrapped in a
+// protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const [events, setEvents] = useState([
-    { title: "Event 1", date: "2025-05-10" },
-    { title: "Event 2", date: "2025-05-15" },
-  ]);
+  const { todoLists, isLoading, error } = useTodoListsContext();
+  // The state variable 'events' stores the events that will be
+  // displayed on the calendar.
+  const [events, setEvents] = useState([]);
 
-  const handleDateClick = (info) => {
-    alert(`Clicked on date: ${info.dateStr}`);
-  };
+  // The useEffect hook fetches and formats tasks and subtasks into events when
+  // the todoLists data is available. It updates the formattedEvents whenever
+  // the todoLists, isLoading, or error values change.
+  useEffect(() => {
+    if (!isLoading && !error) {
+      const formattedEvents = todoLists.flatMap((list) =>
+        list.tasks.flatMap((task) => [
+          {
+            title: task.taskName,
+            start: task.dueDate,
+            end: task.dueDate,
+            color: list.colour
+          },
+          ...task.subtasks.flatMap((subtask) => [
+            {
+              title: subtask.name,
+              start: subtask.dueDate,
+              end: subtask.dueDate,
+              color: list.colour
+            },
+            ...(subtask.startTime && subtask.endTime
+              ? [
+                  {
+                    title: `${subtask.name} - Scheduled Time`,
+                    start: subtask.startTime,
+                    end: subtask.endTime,
+                    color: list.colour
+                  },
+                ]
+              : []),
+          ]),
+        ])
+      );
+      setEvents(formattedEvents);
+    }
+  }, [todoLists, isLoading, error]);
 
+  // The render function displays the calendar inside a styled container. The
+  // FullCalendar component is configured with plugins for day, week, and month
+  // views, and includes features like editable events, selectable dates, and a
+  // custom toolbar.
   return (
     <ProtectedUserRoute>
       <div className="p-6">
@@ -33,6 +77,13 @@ export default function CalendarPage() {
               right: "dayGridMonth,timeGridWeek,timeGridDay",
             }}
             height="100%"
+            eventTimeFormat={{
+              hour: "numeric",
+              minute: "2-digit",
+              meridiem: "short",
+            }}
+            displayEventEnd={true}
+            eventDisplay="list-item"
           />
         </div>
       </div>

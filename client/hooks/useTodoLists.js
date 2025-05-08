@@ -48,18 +48,8 @@ export default function useTodoLists() {
           },
         }
       );
-      const newList = response.data.addedTodoList;
 
-      setTodoLists((prev) => [
-        ...prev,
-        {
-          _id: newList._id,
-          listName: newList.listName,
-          tasks: newList.tasks || [],
-          isViewing: true,
-          type: newList.type,
-        },
-      ]);
+      setTodoLists(response.data.todoLists);
     } catch (err) {
       console.error("Error adding todo list:", err);
       setError(err);

@@ -92,20 +92,20 @@ const addTodoList = asyncHandler(async (req, res) => {
   const { listName } = req.body;
   if (!requireFields(res, { listName })) return;
   const user = await User.findById(req.user.id);
-
+  const randomHex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
   user.todoLists.push({
     listName,
+    colour: randomHex,
     tasks: [],
   });
 
   await user.save();
-
-  const addedTodoList = user.todoLists[user.todoLists.length - 1];
-  console.log("addedTodoList in backend:", addedTodoList);
+  const updatedTodoLists = user.todoLists
+  console.log("addedTodoList in backend:", updatedTodoLists[-1]);
 
   res.status(201).json({
     message: "Todo list added",
-    addedTodoList,
+    todoLists: user.todoLists,
   });
 });
 
