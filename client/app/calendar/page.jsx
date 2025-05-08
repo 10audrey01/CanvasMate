@@ -115,6 +115,7 @@ export default function CalendarPage() {
       }
     } else {
       // Revert the event if resizing is not allowed
+      alert("You can only resize the 'scheduled time', not the due time for tasks themselves.");
       info.revert();
     }
   };
