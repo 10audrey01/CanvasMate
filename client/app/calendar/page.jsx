@@ -3,15 +3,16 @@
 // Import necessary libraries and components, including FullCalendar for rendering
 // interactive calendars, ProtectedUserRoute for restricting access to authenticated
 // users, and useTodoLists for fetching the user's todo lists.
+import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import "react-toastify/dist/ReactToastify.css";
+
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import 'react-toastify/dist/ReactToastify.css';
-import { useState, useEffect } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import { toast } from 'react-toastify';
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
