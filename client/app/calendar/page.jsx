@@ -57,7 +57,7 @@ export default function CalendarPage() {
           {
             startTime: event.start,
             endTime: event.end,
-            dueDate: event.start
+  
           }
         );
       }
