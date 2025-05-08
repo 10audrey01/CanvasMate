@@ -31,12 +31,14 @@ export default function CalendarPage() {
             title: task.taskName,
             start: task.dueDate,
             end: task.dueDate,
+            color: list.colour
           },
           ...task.subtasks.flatMap((subtask) => [
             {
               title: subtask.name,
               start: subtask.dueDate,
               end: subtask.dueDate,
+              color: list.colour
             },
             ...(subtask.startTime && subtask.endTime
               ? [
@@ -44,6 +46,7 @@ export default function CalendarPage() {
                     title: `${subtask.name} - Scheduled Time`,
                     start: subtask.startTime,
                     end: subtask.endTime,
+                    color: list.colour
                   },
                 ]
               : []),
