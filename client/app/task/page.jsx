@@ -145,20 +145,18 @@ export default function TasksPage() {
   // Create aggregated view data when needed
   const aggregatedTasks = isAggregated
     ? {
-        _id: "aggregated-view",
+        _id: processedLists.find((list) => list.isViewing)?._id || "none",
         listName: "All Tasks",
         tasks: processedLists
           .filter((list) => list.isViewing)
           .flatMap((list) =>
             (list.tasks || []).map((task) => ({
               ...task,
-              listId: list._id, // Add list ID reference for API calls
-              listName: list.listName, // Keep list name for display purposes
+              originalListId: list._id,
+              originalListName: list.listName,
             }))
           )
           .sort((a, b) => {
-            if (!a.dueDate && !b.dueDate) return 0;
-            if (!a.dueDate) return 1;
             if (!b.dueDate) return -1;
 
             return new Date(a.dueDate) - new Date(b.dueDate);

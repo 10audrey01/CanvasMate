@@ -12,7 +12,12 @@ import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
-export default function TaskList({ list, tasks, isLoadingTasks }) {
+export default function TaskList({
+  list,
+  tasks,
+  isLoadingTasks,
+  isAggregated,
+}) {
   // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
   const [taskList, setTaskList] = useState(tasks);
 
@@ -118,17 +123,27 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
             </div>
           </div>
         )}
-        <div className="absolute bottom-0 right-0 flex justify-center m-5">
-          <button
-            className="hover:bg-white/20 text-white font-bold rounded-full flex items-center cursor-pointer"
-            onClick={openModal}
-            data-testid="add-task-button"
-          >
-            <CirclePlus size={32} />
-          </button>
-        </div>
+        {/* Only show the add task button if not in aggregated view */}
+        {!isAggregated && (
+          <div className="absolute bottom-0 right-0 flex justify-center m-5">
+            <button
+              className="hover:bg-white/20 text-white font-bold rounded-full flex items-center cursor-pointer"
+              onClick={openModal}
+              data-testid="add-task-button"
+            >
+              <CirclePlus size={32} />
+            </button>
+          </div>
+        )}
       </div>
-      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
+      {/* Only render the task modal if not in aggregated view */}
+      {!isAggregated && (
+        <TaskModal
+          isOpen={isTaskModalOpen}
+          closeModal={closeModal}
+          list={list}
+        />
+      )}
     </div>
   );
 }
