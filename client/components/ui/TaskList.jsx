@@ -27,7 +27,9 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
   // Update the task list so that when a task is toggled, it updates its completed status in the database
   const handleToggleTask = async (task, isCompleted) => {
     try {
-      await editTask(list._id, task._id, { completed: isCompleted });
+      // Use the task's listId property if it exists (for aggregated view), otherwise use the list's ID
+      const listId = task.listId || list._id;
+      await editTask(listId, task._id, { completed: isCompleted });
 
       // Update local state
       setTaskList((prev) =>
