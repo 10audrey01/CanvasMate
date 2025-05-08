@@ -15,7 +15,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error, editTask } = useTodoListsContext();
+  const { todoLists, isLoading, error, editTask, editSubtask } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
@@ -32,12 +32,35 @@ export default function CalendarPage() {
       return;
     }
 
-    const updatedFields = event.extendedProps.isSubtask
-      ? { startTime: event.start, endTime: event.end }
-      : { dueDate: event.start };
-
     try {
-      await editTask(event.extendedProps.listId, event.extendedProps.taskId, updatedFields);
+      if (!event.extendedProps.isSubtask) {
+        // Path 1: Task
+        await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          { dueDate: event.start }
+        );
+      } else if (!event.extendedProps.isScheduledTime) {
+        // Path 2: Subtask without scheduled time
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          { dueDate: event.start }
+        );
+      } else {
+        // Path 3: Subtask with scheduled time
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+            dueDate: event.start,
+          }
+        );
+      }
 
       // Update the local state
       setEvents((prevEvents) =>
@@ -89,6 +112,7 @@ export default function CalendarPage() {
               end: subtask.dueDate,
               extendedProps: {
                 isSubtask: true,
+                isScheduledTime: false,
                 listId: list._id,
                 taskId: task._id,
                 subtaskId: subtask._id,
@@ -102,6 +126,7 @@ export default function CalendarPage() {
                     end: subtask.endTime,
                     extendedProps: {
                       isSubtask: true,
+                      isScheduledTime: true,
                       listId: list._id,
                       taskId: task._id,
                       subtaskId: subtask._id,
