@@ -15,10 +15,45 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error } = useTodoListsContext();
+  const { todoLists, isLoading, error, editTask } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
+
+  // Function to handle event drag-and-drop
+  const handleEventDrop = async (info) => {
+    const { event } = info;
+    const updatedFields = event.extendedProps.isSubtask
+      ? { startTime: event.start, endTime: event.end }
+      : { dueDate: event.start };
+
+    try {
+      await editTask(event.extendedProps.listId, event.extendedProps.taskId, updatedFields);
+
+      // Update the local state
+      setEvents((prevEvents) =>
+        prevEvents.map((e) =>
+          e.id === event.id ? { ...e, start: event.start, end: event.end } : e
+        )
+      );
+    } catch (error) {
+      console.error("Error updating event:", error);
+    }
+  };
+
+  // Temporary function to log event details for debugging
+  const handleEventClick = (info) => {
+    const { event } = info;
+    console.log("Event Details:", {
+      title: event.title,
+      start: event.start,
+      end: event.end,
+      isSubtask: event.extendedProps.isSubtask,
+      listId: event.extendedProps.listId,
+      taskId: event.extendedProps.taskId,
+      subtaskId: event.extendedProps.subtaskId,
+    });
+  };
 
   // The useEffect hook fetches and formats tasks and subtasks into events when
   // the todoLists data is available. It updates the formattedEvents whenever
@@ -31,12 +66,23 @@ export default function CalendarPage() {
             title: task.taskName,
             start: task.dueDate,
             end: task.dueDate,
+            extendedProps: {
+              isSubtask: false,
+              listId: list._id,
+              taskId: task._id,
+            },
           },
           ...task.subtasks.flatMap((subtask) => [
             {
               title: subtask.name,
               start: subtask.dueDate,
               end: subtask.dueDate,
+              extendedProps: {
+                isSubtask: true,
+                listId: list._id,
+                taskId: task._id,
+                subtaskId: subtask._id,
+              },
             },
             ...(subtask.startTime && subtask.endTime
               ? [
@@ -44,6 +90,12 @@ export default function CalendarPage() {
                     title: `${subtask.name} - Scheduled Time`,
                     start: subtask.startTime,
                     end: subtask.endTime,
+                    extendedProps: {
+                      isSubtask: true,
+                      listId: list._id,
+                      taskId: task._id,
+                      subtaskId: subtask._id,
+                    },
                   },
                 ]
               : []),
@@ -81,6 +133,9 @@ export default function CalendarPage() {
             }}
             displayEventEnd={true}
             eventDisplay="list-item"
+            // Handle drag-and-drop
+            eventDrop={handleEventDrop} 
+            eventClick={handleEventClick} 
           />
         </div>
       </div>
