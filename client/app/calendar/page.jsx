@@ -134,6 +134,7 @@ export default function CalendarPage() {
             title: task.taskName,
             start: task.dueDate,
             end: task.dueDate,
+            color: list.colour,
             extendedProps: {
               isSubtask: false,
               isCanvasTask: task.type === "canvas",
@@ -146,6 +147,7 @@ export default function CalendarPage() {
               title: subtask.name,
               start: subtask.dueDate,
               end: subtask.dueDate,
+              color: list.colour,
               extendedProps: {
                 isSubtask: true,
                 isScheduledTime: false,
@@ -160,6 +162,7 @@ export default function CalendarPage() {
                     title: `${subtask.name} - Scheduled Time`,
                     start: subtask.startTime,
                     end: subtask.endTime,
+                    color: list.colour,
                     extendedProps: {
                       isSubtask: true,
                       isScheduledTime: true,
