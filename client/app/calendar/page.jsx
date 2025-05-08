@@ -23,6 +23,15 @@ export default function CalendarPage() {
   // Function to handle event drag-and-drop
   const handleEventDrop = async (info) => {
     const { event } = info;
+
+    // Check if the event is a Canvas task
+    if (event.extendedProps.isCanvasTask) {
+      alert("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
+      // Revert the event to its original position
+      info.revert();
+      return;
+    }
+
     const updatedFields = event.extendedProps.isSubtask
       ? { startTime: event.start, endTime: event.end }
       : { dueDate: event.start };
@@ -40,7 +49,7 @@ export default function CalendarPage() {
       console.error("Error updating event:", error);
     }
   };
-
+   
   // Temporary function to log event details for debugging
   const handleEventClick = (info) => {
     const { event } = info;
@@ -68,6 +77,7 @@ export default function CalendarPage() {
             end: task.dueDate,
             extendedProps: {
               isSubtask: false,
+              isCanvasTask: task.type === "canvas",
               listId: list._id,
               taskId: task._id,
             },
