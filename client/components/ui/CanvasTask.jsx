@@ -3,7 +3,7 @@
 import formatDate from "@/lib/formatDate";
 import { CalendarClock, ChevronDown, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
-import SubtaskModal from "@/components/ui/SubtaskModal";
+import SubtaskModal from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 
 export default function CanvasTask({ task, list }) {
