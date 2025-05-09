@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Portal from "./Portal";
 import ModalDatePicker from "./modal/ModalDatePicker";
@@ -9,16 +9,7 @@ import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 
-import DatePicker from "react-datepicker";
-import TextArea from "antd/es/input/TextArea";
-
-export default function NewTaskModal({
-  isOpen,
-  closeModal,
-  list,
-  task,
-  subtask = null,
-}) {
+export default function NewTaskModal({ isOpen, closeModal, list, task }) {
   // If task is passed, it means we are adding a new subtask instead of a new task
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("Medium");
@@ -39,9 +30,9 @@ export default function NewTaskModal({
       priority: priority,
       completed: false,
       description: description,
-      startTime: startDateTime ? startDateTime.toISOString() : null,
-      endTime: endDateTime ? endDateTime.toISOString() : null,
-      dueDate: dueDate ? dueDate.toISOString() : null,
+      startTime: startDateTime ? new Date(startDateTime).toISOString() : null,
+      endTime: endDateTime ? new Date(endDateTime).toISOString() : null,
+      dueDate: dueDate ? new Date(dueDate).toISOString() : null,
     };
 
     try {

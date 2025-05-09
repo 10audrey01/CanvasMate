@@ -1,14 +1,6 @@
-import {
-  CalendarClock,
-  Trash2,
-  ChevronDown,
-  ChevronRight,
-  Pencil,
-} from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, Pencil } from "lucide-react";
 import { useState } from "react";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import TaskModal from "./NewTaskModal";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";

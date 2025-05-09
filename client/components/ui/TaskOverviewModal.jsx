@@ -12,13 +12,7 @@ import ModalSubmitButton from "./modal/ModalSubmitButton";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import ClearDateButton from "./modal/ModalClearDateButton";
 
-export default function NewTaskModal({
-  isOpen,
-  closeModal,
-  list,
-  task,
-  subtask = null,
-}) {
+export default function NewTaskModal({isOpen, closeModal, list, task, subtask = null,}) {
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("");
   const [dueDate, setDueDate] = useState(null);
@@ -54,9 +48,9 @@ export default function NewTaskModal({
       priority: priority,
       completed: false,
       description: description,
-      startTime: startDateTime ? startDateTime.toISOString() : null,
-      endTime: endDateTime ? endDateTime.toISOString() : null,
-      dueDate: dueDate ? dueDate.toISOString() : null,
+      startTime: startDateTime ? new Date(startDateTime).toISOString() : null,
+      endTime: endDateTime ? new Date(endDateTime).toISOString() : null,
+      dueDate: dueDate ? new Date(dueDate).toISOString() : null,
     };
 
     try {
