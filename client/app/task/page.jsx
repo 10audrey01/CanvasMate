@@ -34,19 +34,21 @@ function SortableItem({ list, id }) {
   };
 
   return (
-    <div style={style} className="flex flex-col w-80 relative">
-      {/* Long straight line drag handle across the top */}
-      <div
-        ref={setNodeRef}
-        className="absolute top-[10px] left-15 w-[72%] h-1 bg-zinc-400 hover:bg-zinc-500 rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center z-5"
-        {...attributes}
-        {...listeners}
-      >
-        {/* Empty span - the div itself is the line */}
-      </div>
+    <div className="hover:scale-[1.01] transition-transform duration-200 ease-in-out">
+      <div style={style} className="flex flex-col w-80 relative">
+        {/* Long straight line drag handle across the top */}
+        <div
+          ref={setNodeRef}
+          className="absolute top-[18px] left-15 w-[72%] h-1 bg-zinc-400 hover:bg-zinc-500 rounded-full cursor-grab active:cursor-grabbing flex items-center justify-center z-5"
+          {...attributes}
+          {...listeners}
+        >
+          {/* Empty span - the div itself is the line */}
+        </div>
 
-      {/* The task list remains non-draggable */}
-      <TaskList list={list} tasks={list.tasks} isLoadingTasks={!list} />
+        {/* The task list remains non-draggable */}
+        <TaskList list={list} tasks={list.tasks} isLoadingTasks={!list} />
+      </div>
     </div>
   );
 }

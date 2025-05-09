@@ -6,15 +6,8 @@ import SubtaskItem from "./SubtaskItem";
 import SubtaskForm from "./SubtaskModal";
 
 export default function SubtaskModal({ task, list }) {
-  const { addSubtaskToTask, deleteSubtask, editSubtask } =
-    useTodoListsContext();
-  const [newSubtaskName, setNewSubtaskName] = useState("");
-  const [priority, setPriority] = useState("Medium");
+  const { deleteSubtask, editSubtask } = useTodoListsContext();
   const [showModal, setShowModal] = useState(false);
-  const [startDateTime, setStartDateTime] = useState(null);
-  const [endDateTime, setEndDateTime] = useState(null);
-  const [dueDate, setDueDate] = useState(null);
-  const [showAdvancedTimes, setShowAdvancedTimes] = useState(false);
 
   const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
     try {
@@ -62,13 +55,12 @@ export default function SubtaskModal({ task, list }) {
           </button>
         </div>
 
-        {showModal && (
-          <SubtaskForm
-            list={list}
-            task={task}
-            onClose={() => setShowModal(false)}
-          />
-        )}
+        <SubtaskForm
+          list={list}
+          task={task}
+          isOpen={showModal}
+          onClose={() => setShowModal(false)}
+        />
       </div>
     </div>
   );

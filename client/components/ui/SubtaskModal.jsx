@@ -6,9 +6,9 @@ import ModalNameInput from "./modal/ModalNameInput";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import { Modal } from "antd";
+import { motion, AnimatePresence } from "framer-motion";
 
-export default function SubtaskForm({ list, task, onClose }) {
+export default function SubtaskForm({ list, task, isOpen, onClose }) {
   const { addSubtaskToTask } = useTodoListsContext();
   const [subtaskName, setSubtaskName] = useState("");
   const [priority, setPriority] = useState("Medium");
@@ -63,63 +63,78 @@ export default function SubtaskForm({ list, task, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-10">
-      <div className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300">
-        <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
-        <ModalNameInput
-          placeholder="Enter subtask name"
-          value={subtaskName}
-          onChange={(e) => {
-            setSubtaskName(e.target.value);
-          }}
-        />
-        <ModalPrioritySelector
-          value={priority}
-          onChange={(e) => setPriority(e.target.value)}
-        />
-        <ModalDatePicker
-          name="Due Date"
-          placeholder="Select due date"
-          value={dueDate}
-          onChange={setDueDate}
-        />
-
-        <button
-          onClick={() => setShowAdvancedTimes(!showAdvancedTimes)}
-          className="text-sm text-blue-600 hover:underline mb-3"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-10"
         >
-          {showAdvancedTimes
-            ? "Hide Task Scheduling"
-            : "Add Start/End Time Scheduling"}
-        </button>
-
-        {showAdvancedTimes && (
-          <>
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300"
+          >
+            <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
+            <ModalNameInput
+              placeholder="Enter subtask name"
+              value={subtaskName}
+              onChange={(e) => {
+                setSubtaskName(e.target.value);
+              }}
+            />
+            <ModalPrioritySelector
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+            />
             <ModalDatePicker
-              name="Start (Optional)"
-              placeholder="Select start time"
-              value={startDateTime}
-              onChange={(date) => setStartDateTime(date)}
+              name="Due Date"
+              placeholder="Select due date"
+              value={dueDate}
+              onChange={setDueDate}
             />
 
-            <ModalDatePicker
-              name="End (Optional)"
-              placeholder="Select end time"
-              value={endDateTime}
-              onChange={(date) => setEndDateTime(date)}
-            />
-          </>
-        )}
+            <button
+              onClick={() => setShowAdvancedTimes(!showAdvancedTimes)}
+              className="text-sm text-blue-600 hover:underline mb-3"
+            >
+              {showAdvancedTimes
+                ? "Hide Task Scheduling"
+                : "Add Start/End Time Scheduling"}
+            </button>
 
-        <div className="p-6 border-t flex justify-end gap-2">
-          <ModalCancelButton onClick={onClose} />
-          <ModalSubmitButton
-            name="Save"
-            onClick={handleSubmit}
-            disabled={!subtaskName.trim()}
-          />
-        </div>
-      </div>
-    </div>
+            {showAdvancedTimes && (
+              <>
+                <ModalDatePicker
+                  name="Start (Optional)"
+                  placeholder="Select start time"
+                  value={startDateTime}
+                  onChange={(date) => setStartDateTime(date)}
+                />
+
+                <ModalDatePicker
+                  name="End (Optional)"
+                  placeholder="Select end time"
+                  value={endDateTime}
+                  onChange={(date) => setEndDateTime(date)}
+                />
+              </>
+            )}
+
+            <div className="p-6 border-t flex justify-end gap-2">
+              <ModalCancelButton onClick={onClose} />
+              <ModalSubmitButton
+                name="Save"
+                onClick={handleSubmit}
+                disabled={!subtaskName.trim()}
+              />
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
