@@ -42,7 +42,7 @@ export default function UserTask({ task, onToggle, list }) {
   return (
     <div>
       <motion.div
-        layout
+        layout={!isDragging.current}
         className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm"
       >
         <div className="flex items-center justify-between">

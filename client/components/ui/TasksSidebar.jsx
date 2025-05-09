@@ -137,8 +137,8 @@ export function TaskSidebar({
         <motion.div
           initial={false}
           animate={{
-            height: isCollapsed ? "auto" : 0,
-            opacity: isCollapsed ? 1 : 0,
+            height: isCollapsed ? 0 : "auto",
+            opacity: isCollapsed ? 0 : 1,
           }}
           transition={{
             duration: 0.3,
