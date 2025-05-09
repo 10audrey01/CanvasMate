@@ -91,7 +91,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
             <div className="space-y-2 flex-1">
               <ModalPrioritySelector
                 value={priority}
-                onChange={(e) => setPriority(e.target.value)}
+                onChange={((e) => setPriority(e.target.value))}
               />
             </div>
 
@@ -107,7 +107,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                 name=""
                 placeholder="Select Due Date"
                 value={dueDate}
-                onChange={(date) => setDueDate(date)}
+                onChange={(value) => setDueDate(value)}
                 isWithPortal={true}
               />
             </div>

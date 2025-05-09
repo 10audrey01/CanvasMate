@@ -10,9 +10,15 @@ import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import ClearDateButton from "./modal/ModalClearDateButton";
+import dayjs from "dayjs";
 
-export default function NewTaskModal({isOpen, closeModal, list, task, subtask = null,}) {
+export default function NewTaskModal({
+  isOpen,
+  closeModal,
+  list,
+  task,
+  subtask = null,
+}) {
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("");
   const [dueDate, setDueDate] = useState(null);
@@ -28,12 +34,17 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
 
     const item = subtask ?? task;
     if (!item) return;
+    console.log();
 
+    console.log("Start time", item.startDateTime)
+    console.log("End time", item.startDateTime)
+    console.log("Start time", dayjs(item.startDateTime) )
+    console.log("Start time", dayjs(item.endDateTime) )
     setTaskName(item.name ?? item.taskName ?? "");
     setPriority(item.priority);
-    setDueDate(item.dueDate ? new Date(item.dueDate) : null);
-    setStartDateTime(item.startTime ? new Date(item.startTime) : null);
-    setEndDateTime(item.endTime ? new Date(item.endTime) : null);
+    setDueDate(item.dueDate ? dayjs(item.dueDate) : null);
+    setStartDateTime(item.startTime ? dayjs(item.startTime) : null);
+    setEndDateTime(item.endTime ? dayjs(item.endTime) : null);
     setDescription(item.description ?? "");
   }, [isOpen, task, subtask]);
 
@@ -94,7 +105,7 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
             />
           </div>
 
-          <div className="flex gap-x-4 ">
+          <div className="flex gap-x-4">
             {/* Priority */}
             <div className="space-y-2 flex-1">
               <ModalPrioritySelector
@@ -104,22 +115,18 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
             </div>
 
             {/* Due Date */}
-            <div className="space-y-2 flex-1">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold -mb-1">
-                  Due Date
-                </h3>
-                { dueDate && (
-                  <ClearDateButton
-                    setDate={setDueDate}
-                  />
-                )}
+            <div className="space-y-2">
+              <div className="text-sm font-semibold mb-1 flex-1">
+                Due Date
+                <span className="ml-1 text-gray-400 italic font-normal">
+                  (Optional)
+                </span>
               </div>
               <ModalDatePicker
                 name=""
                 placeholder="Select Due Date"
                 value={dueDate}
-                onChange={(date) => setDueDate(date)}
+                onChange={(value) => setDueDate(value)}
                 isWithPortal={true}
               />
             </div>
@@ -147,12 +154,6 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
               <h3 className="text-sm font-semibold mb-1">
                 Scheduled Time To Work On
               </h3>
-              {(startDateTime || endDateTime) && (
-                <ClearDateButton
-                  setDate={setStartDateTime}
-                  setEndTime={setEndDateTime}
-                />
-              )}
             </div>
             <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
               <div className="flex-1">
@@ -160,7 +161,7 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
                   name="Start"
                   placeholder="Select Start"
                   value={startDateTime}
-                  onChange={(date) => setStartDateTime(date)}
+                  onChange={(value) => setStartDateTime(value)}
                   isWithPortal={true}
                 />
               </div>
@@ -169,7 +170,7 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
                   name="End"
                   placeholder="Select End"
                   value={endDateTime}
-                  onChange={(date) => setEndDateTime(date)}
+                  onChange={(value) => setEndDateTime(value)}
                   isWithPortal={true}
                 />
               </div>
@@ -202,4 +203,3 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
     </Portal>
   );
 }
-
