@@ -31,9 +31,9 @@ export default function NewTaskModal({isOpen, closeModal, list, task, subtask = 
 
     setTaskName(item.name ?? item.taskName ?? "");
     setPriority(item.priority);
-    setDueDate(item.dueDate ?? null);
-    setStartDateTime(item.startTime ?? null);
-    setEndDateTime(item.endTime ?? null);
+    setDueDate(item.dueDate ? new Date(item.dueDate) : null);
+    setStartDateTime(item.startTime ? new Date(item.startTime) : null);
+    setEndDateTime(item.endTime ? new Date(item.endTime) : null);
     setDescription(item.description ?? "");
   }, [isOpen, task, subtask]);
 
