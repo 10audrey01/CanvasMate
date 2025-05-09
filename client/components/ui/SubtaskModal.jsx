@@ -69,14 +69,14 @@ export default function SubtaskForm({ list, task, isOpen, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm z-10"
+          className="fixed inset-0 flex items-center justify-center bg-black/30 backdrop-blur-sm rounded-lg z-10"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300"
+            className="bg-white text-black rounded-xl p-6 w-[22rem] shadow-2xl border border-gray-300 m-4"
           >
             <h2 className="text-lg font-semibold mb-4">Add Subtask</h2>
             <ModalNameInput

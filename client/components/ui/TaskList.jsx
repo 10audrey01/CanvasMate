@@ -1,22 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import useCourses from "@/hooks/useCourses.js";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { ClipLoader } from "react-spinners";
 import { CirclePlus } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { useDragContext } from "@/contexts/DragContext";
 import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
 import TaskModal from "./TaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
+import { motion } from "framer-motion";
 
 export default function TaskList({ list, tasks, isLoadingTasks }) {
   // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
   const [taskList, setTaskList] = useState(tasks);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const { editTask, editTodoList } = useTodoListsContext();
+  const { isDragging } = useDragContext();
   const [isCompleteSectionOpen, setIsCompleteSectionOpen] = useState(false);
   const completeSectionRef = useRef(null);
 
@@ -56,10 +58,12 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
   // When the section opens, scroll it into view automatically
   useEffect(() => {
     if (isCompleteSectionOpen && completeSectionRef.current) {
-      completeSectionRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      setTimeout(() => {
+        completeSectionRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 300); // Match the duration of the animation
     }
   }, [isCompleteSectionOpen]);
 
@@ -69,9 +73,12 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
 
   return (
     <div>
-      <div
+      <motion.div
+        whileHover={{
+          boxShadow: "0 0px 8px rgba(0, 0, 0, 0.5)",
+        }}
         style={{ border: `5px solid ${list.colour}` }}
-        className="relative bg-white/20 backdrop-blur-md p-4 mx-4 my-2 rounded-2xl  text-center text-white min-w-80 w-[100%] h-[70vh] shadow-lg"
+        className="relative bg-white/20 backdrop-blur-md my-2 py-4 rounded-2xl text-center text-white min-w-80 w-[100%] h-[70vh]"
       >
         <h2 className="text-2xl font-bold mt-2 mb-6">{list.listName}</h2>
         {isLoadingTasks ? (
@@ -82,7 +89,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           <p>No tasks!</p>
         ) : (
           <div className="overflow-y-auto h-[80%] custom-scrollbar">
-            <div className="min-h-0">
+            <div className="min-h-0 p-2 ">
               {taskList.map((task) => {
                 if (!task.completed) {
                   if (task.type === "canvas") {
@@ -103,27 +110,45 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
               })}
 
               <div className="relative bottom-0 left-0 flex flex-col my-5 ml-2">
-                <button
+                <motion.button
+                  layout={!isDragging.current}
+                  initial={false}
                   onClick={toggleCompleteSection}
-                  className="text-sm text-white hover:text-blue-600 flex items-center"
+                  className="text-sm text-white flex items-center"
+                  whileHover={{ color: "#3b82f6" }} // Tailwind blue-500
+                  transition={{ duration: 0.3 }}
                 >
-                  {isCompleteSectionOpen ? (
-                    <ChevronDown size={18} />
-                  ) : (
+                  <motion.div
+                    initial={false}
+                    animate={{ rotate: isCompleteSectionOpen ? 90 : 0 }}
+                    transition={{
+                      duration: 0.3,
+                    }}
+                  >
                     <ChevronRight size={18} />
-                  )}
+                  </motion.div>
                   <span className="ml-1">Completed</span>
-                </button>
+                </motion.button>
 
-                {isCompleteSectionOpen && (
-                  <div ref={completeSectionRef}>
-                    <CompleteTaskSection
-                      tasks={taskList.filter((task) => task.completed)}
-                      onToggle={handleToggleTask}
-                      list={list}
-                    />
-                  </div>
-                )}
+                <motion.div
+                  ref={completeSectionRef}
+                  initial={false}
+                  animate={{
+                    height: isCompleteSectionOpen ? "auto" : 0,
+                    opacity: isCompleteSectionOpen ? 1 : 0,
+                  }}
+                  transition={{
+                    duration: 0.3,
+                    ease: "easeInOut",
+                  }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <CompleteTaskSection
+                    tasks={taskList.filter((task) => task.completed)}
+                    onToggle={handleToggleTask}
+                    list={list}
+                  />
+                </motion.div>
               </div>
             </div>
           </div>
@@ -137,22 +162,27 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           >
             <img
               style={{ width: 32 }}
-              className="cursor-pointer"
+              className="transition-transform duration-300 ease-in-out hover:scale-101 cursor-pointer"
               alt="Colour Wheel Icon"
               src="/colour-wheel.svg"
             />
           </ColorPicker>
         </div>
         <div className="absolute bottom-0 right-0 flex justify-center m-5">
-          <button
-            className="hover:bg-white/20 text-white font-bold rounded-full flex items-center cursor-pointer"
+          <motion.button
+            className="text-white font-bold rounded-full flex items-center cursor-pointer "
             onClick={openModal}
             data-testid="add-task-button"
+            whileHover={{
+              scale: 1.05,
+              backgroundColor: "rgba(255, 255, 255, 0.4)",
+            }}
+            whileTap={{ scale: 0.95 }}
           >
             <CirclePlus size={32} />
-          </button>
+          </motion.button>
         </div>
-      </div>
+      </motion.div>
       <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
     </div>
   );
