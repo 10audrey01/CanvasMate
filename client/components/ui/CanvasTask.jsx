@@ -20,7 +20,8 @@ export default function CanvasTask({ task, list }) {
   return (
     <motion.div
       layout={!isDragging.current}
-      className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm"
+      whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+      className="flex flex-col  px-2 pb-2 mb-4 rounded-sm"
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center">
