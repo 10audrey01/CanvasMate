@@ -18,7 +18,10 @@ export default function CanvasTask({ task, list }) {
   };
 
   return (
-    <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
+    <motion.div
+      layout
+      className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm"
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center">
           <input
@@ -31,8 +34,8 @@ export default function CanvasTask({ task, list }) {
           <span
             className={
               task.completed
-                ? "line-through text-gray-500 text-left"
-                : "text-left"
+                ? "line-through text-gray-500 text-left mr-2"
+                : "text-left mr-2"
             }
           >
             {task.taskName}
@@ -91,6 +94,6 @@ export default function CanvasTask({ task, list }) {
           list={list}
         />
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

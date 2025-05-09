@@ -88,7 +88,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
         ) : tasks.length === 0 ? (
           <p>No tasks!</p>
         ) : (
-          <div className="overflow-y-auto h-[80%] custom-scrollbar">
+          <div className="overflow-y-auto h-[80%] custom-scrollbar overflow-x-hidden">
             <div className="min-h-0 p-2 ">
               {taskList.map((task) => {
                 if (!task.completed) {

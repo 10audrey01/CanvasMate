@@ -10,7 +10,7 @@ export default function SubtaskItem({ subtask, onToggle, onDelete }) {
         <div className="flex items-center">
           <input
             type="checkbox"
-            className="mr-2"
+            className="mr-2 cursor-pointer"
             checked={subtask.completed}
             onChange={() => onToggle(subtask._id, subtask.completed)}
           />
