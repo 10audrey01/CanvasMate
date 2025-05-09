@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Portal from "./Portal";
 import ModalDatePicker from "./modal/ModalDatePicker";
@@ -8,9 +8,10 @@ import ModalNameInput from "./modal/ModalNameInput";
 import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
+
 import DatePicker from "react-datepicker";
 
-export default function TaskModal({ isOpen, closeModal, list, task = null }) {
+export default function NewTaskModal({ isOpen, closeModal, list, task, subtask = null }) {
   // If task is passed, it means we are adding a new subtask instead of a new task
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("Medium");
@@ -19,7 +20,6 @@ export default function TaskModal({ isOpen, closeModal, list, task = null }) {
   const [endDateTime, setEndDateTime] = useState(null);
   const { addTask, addSubtaskToTask } = useTodoListsContext();
 
-  console.log("Task ", task);
 
   if (!isOpen) return null;
 
@@ -27,7 +27,7 @@ export default function TaskModal({ isOpen, closeModal, list, task = null }) {
   const handleSubmit = async () => {
     if (!taskName.trim()) return;
 
-    const newSubtask = {
+    const newTask = {
       ...(task ? { name: taskName.trim() } : { taskName: taskName.trim() }),
       priority: priority,
       completed: false,
@@ -39,13 +39,10 @@ export default function TaskModal({ isOpen, closeModal, list, task = null }) {
     try {
       if (task) {
         // If task is passed, we are adding a subtask
-        console.log("Adding subtask to task:", task);
-        console.log("New subtask:", newSubtask);
-        await addSubtaskToTask(list._id, task._id, newSubtask);
+        await addSubtaskToTask(list._id, task._id, newTask);
       } else {
         // Otherwise, we are adding a new task
-        console.log("Adding new task:", newSubtask);
-        await addTask(list._id, newSubtask);
+        await addTask(list._id, newTask);
       }
       resetAndCloseForm();
     } catch (error) {

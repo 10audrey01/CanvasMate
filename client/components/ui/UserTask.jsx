@@ -12,14 +12,13 @@ import TaskModal from "./NewTaskModal";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";
+import TaskOverviewModal from "./TaskOverviewModal";
 
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
 
-  const [isEditModalOpen, setisEditModalOpen] = useState(false);
-  const openEditModal = () => setisEditModalOpen(true);
-  const closeEditModal = () => setisEditModalOpen(false);
+  const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
   const openDeleteModal = () => setIsDeleteModelOpen(true);
@@ -69,7 +68,7 @@ export default function UserTask({ task, onToggle, list }) {
               )}
               <span>Subtasks</span>
             </button>
-            <button onClick={openEditModal}>
+            <button onClick={() => setisOverviewModalOpen(true)}>
               <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
             <button
@@ -78,11 +77,11 @@ export default function UserTask({ task, onToggle, list }) {
             >
               <Trash2 size={16} />
             </button>
-            <TaskModal
-              isOpen={isEditModalOpen}
-              closeModal={closeEditModal}
+            <TaskOverviewModal
+              isOpen={isOverviewModalOpen}
+              closeModal={() => setisOverviewModalOpen(false)}
               list={list}
-              taskToEdit={task}
+              task={task}
             />
           </div>
         </div>

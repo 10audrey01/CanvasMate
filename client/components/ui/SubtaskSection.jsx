@@ -44,6 +44,8 @@ export default function SubtaskDropdownSection({ task, list }) {
             subtask={subtask}
             onToggle={handleSubtaskToggle}
             onDelete={handleDeleteSubtask}
+            task={task}
+            list={list}
           />
         ))}
         <div className="flex items-center mt-2">

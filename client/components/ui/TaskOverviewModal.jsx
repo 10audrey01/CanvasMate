@@ -1,0 +1,148 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
+import Portal from "./Portal";
+import ModalDatePicker from "./modal/ModalDatePicker";
+import ModalNameInput from "./modal/ModalNameInput";
+import ModalPrioritySelector from "./modal/ModalPrioritySelector";
+import ModalCancelButton from "./modal/ModalCancelButton";
+import ModalSubmitButton from "./modal/ModalSubmitButton";
+
+import DatePicker from "react-datepicker";
+
+export default function NewTaskModal({ isOpen, closeModal, list, task, subtask = null }) {
+  const [taskName, setTaskName] = useState("");
+  const [priority, setPriority] = useState("");
+  const [dueDate, setDueDate] = useState(null);
+  const [startDateTime, setStartDateTime] = useState(null);
+  const [endDateTime, setEndDateTime] = useState(null);
+  const { editTask, editSubtask } = useTodoListsContext();
+
+  useEffect(() => {
+    // Reset form fields when the modal opens, or when the task/subtask changes
+    if (isOpen) {
+      if (subtask) {
+        setTaskName(subtask.name);
+        setPriority(subtask.priority ?? "Medium");
+        setDueDate(subtask.dueDate ? new Date(subtask.dueDate) : null);
+        setStartDateTime(subtask.startTime ? new Date(subtask.startTime) : null);
+        setEndDateTime(subtask.endTime ? new Date(subtask.endTime) : null);
+      } else if (task) {
+        setTaskName(task.taskName);
+        setPriority(task.priority ? task.priority : null);
+        setDueDate(task.dueDate ? new Date(task.dueDate) : null);
+        setStartDateTime(task.startTime ? new Date(task.startTime) : null);
+        setEndDateTime(task.endTime ? new Date(task.endTime) : null);
+      }
+    }
+  }, [isOpen, task, subtask]);
+
+  if (!isOpen) return null;
+
+  // Function to handle editing a task or subtask
+  const handleSubmit = async () => {
+    if (!taskName.trim()) return;
+
+    const editedTask = {
+      ...(subtask ? { name: taskName.trim() } : { taskName: taskName.trim() }),
+      priority: priority,
+      completed: false,
+      startTime: startDateTime ? startDateTime.toISOString() : null, 
+      endTime: endDateTime ? endDateTime.toISOString() : null,
+      dueDate: dueDate ? dueDate.toISOString() : null,
+    };
+
+    try {
+      if (subtask) {
+        // If subtask is passed, we are editing a subtask
+        await editSubtask(list._id, task._id, subtask._id, editedTask);
+      } else {
+        // Otherwise, we are editing a task
+        await editTask(list._id, task._id,  editedTask);
+      }
+      closeModal();
+    } catch (error) {
+      console.error("Failed to edit task or subtask:", error);
+    }
+  };
+
+  return (
+    <Portal isOpen={isOpen}>
+      <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
+        {/* Header */}
+        <div className="p-6 border-b">
+          <h2 className="text-2xl font-bold">{subtask ? `Edit ${subtask.name}` : `Edit ${task.taskName}`}</h2>
+        </div>
+
+        {/* Body */}
+        <div className="p-6 space-y-6">
+          {/* Task Name */}
+          <div className="space-y-2">
+            <ModalNameInput
+              placeholder="No name"
+              value={taskName}
+              onChange={(e) => setTaskName(e.target.value)}
+            />
+          </div>
+
+          {/* Priority */}
+          <div className="space-y-2">
+            <ModalPrioritySelector
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+            />
+          </div>
+
+          {/* Due Date */}
+          <div className="space-y-2">
+            <ModalDatePicker
+              name="Due Date"
+              placeholder="Select Due Date"
+              value={dueDate}
+              onChange={(date) => setDueDate(date)}
+              isWithPortal={true}
+            />
+          </div>
+          {/* Scheduling Time */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold mb-1">Scheduled Time To Work On</h3>
+            <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
+              <div className="flex-1">
+                <ModalDatePicker
+                  name="Start"
+                  placeholder="Select Start"
+                  value={startDateTime}
+                  onChange={(date) => setStartDateTime(date)}
+                  isWithPortal={true}
+                />
+              </div>
+              <div className="flex-1">
+                <ModalDatePicker
+                  name="End"
+                  placeholder="Select End"
+                  value={endDateTime}
+                  onChange={(date) => setEndDateTime(date)}
+                  isWithPortal={true}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="p-6 border-t flex justify-end gap-2">
+          <ModalCancelButton onClick={() => closeModal()} />
+
+          <ModalSubmitButton
+            name={"Confirm"}
+            onClick={handleSubmit}
+            disabled={!taskName?.trim() ||
+              (startDateTime !== null && endDateTime === null) ||
+              (startDateTime === null && endDateTime !== null)}
+          />
+        </div>
+      </div>
+    </Portal>
+  );
+}
