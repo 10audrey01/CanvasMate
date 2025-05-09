@@ -9,7 +9,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
-import TaskModal from "./TaskModal";
+import NewTaskModal from "./NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
 export default function TaskList({
@@ -135,7 +135,6 @@ export default function TaskList({
             </div>
           </div>
         )}
-
         {/* Show bottom controls only if not in aggregated view */}
         {!isAggregated && (
           <>
@@ -169,11 +168,7 @@ export default function TaskList({
       </div>
       {/* Only render the task modal if not in aggregated view */}
       {!isAggregated && (
-        <TaskModal
-          isOpen={isTaskModalOpen}
-          closeModal={closeModal}
-          list={list}
-        />
+<NewTaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
       )}
     </div>
   );

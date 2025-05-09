@@ -60,9 +60,18 @@ const userSchema = new Schema(
             dueDate: {
               type: Date,
             },
+            startTime: {
+              type: Date, 
+            },
+            endTime: {
+              type: Date,
+            },
             completed: {
               type: Boolean,
               default: false,
+            },
+            description: {
+              type: String,
             },
             subtasks: [
               {
@@ -87,7 +96,10 @@ const userSchema = new Schema(
                   },
                   dueDate: {
                     type: Date,
-                  }
+                  },
+                  description: {
+                    type: String,
+                  },
               },
             ],
             pointsPossible: {

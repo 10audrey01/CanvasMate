@@ -3,22 +3,125 @@
 // Import necessary libraries and components, including FullCalendar for rendering
 // interactive calendars, ProtectedUserRoute for restricting access to authenticated
 // users, and useTodoLists for fetching the user's todo lists.
+import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import "react-toastify/dist/ReactToastify.css";
+
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { useState, useEffect } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error } = useTodoListsContext();
+  const { todoLists, isLoading, error, editTask, editSubtask } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
+
+  // Function to handle event drag-and-drop
+  const handleEventDrop = async (info) => {
+    const { event } = info;
+
+    // Check if the event is a Canvas task
+    if (event.extendedProps.isCanvasTask) {
+      toast.warning("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
+      // Revert the event to its original position
+      info.revert();
+      return;
+    }
+
+    try {
+      if (!event.extendedProps.isSubtask) {
+        // Path 1: Task
+        await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          { dueDate: event.start }
+        );
+      } else if (!event.extendedProps.isScheduledTime) {
+        // Path 2: Subtask without scheduled time
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          { dueDate: event.start }
+        );
+      } else {
+        // Path 3: Subtask with scheduled time
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+  
+          }
+        );
+      }
+
+      // Update the local state
+      setEvents((prevEvents) =>
+        prevEvents.map((e) =>
+          e.id === event.id && event.extendedProps.isScheduledTime && !event.start ? { ...e, start: event.start, end: event.end } : e
+        )
+      );
+    } catch (error) {
+      console.error("Error updating event:", error);
+    }
+  };
+   
+  // Temporary function to log event details for debugging
+  const handleEventClick = (info) => {
+    const { event } = info;
+    console.log("Event Details:", {
+      title: event.title,
+      start: event.start,
+      end: event.end,
+      isSubtask: event.extendedProps.isSubtask,
+      listId: event.extendedProps.listId,
+      taskId: event.extendedProps.taskId,
+      subtaskId: event.extendedProps.subtaskId,
+    });
+  };
+
+  // Function to handle event resizing
+  const handleEventResize = async (info) => {
+    const { event } = info;
+
+    // Only handle resizing for subtasks with scheduled time
+    if (event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+      try {
+        await editSubtask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          event.extendedProps.subtaskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+        );
+
+        // Update the local state
+        setEvents((prevEvents) =>
+          prevEvents.map((e) =>
+            e.id === event.id ? { ...e, start: event.start, end: event.end } : e
+          )
+        );
+      } catch (error) {
+        console.error("Error resizing event:", error);
+      }
+    } else {
+      // Revert the event if resizing is not allowed
+      toast.warning("Due date timeslots for tasks are fixed and cannot be changed.");
+      info.revert();
+    }
+  };
 
   // The useEffect hook fetches and formats tasks and subtasks into events when
   // the todoLists data is available. It updates the formattedEvents whenever
@@ -31,14 +134,27 @@ export default function CalendarPage() {
             title: task.taskName,
             start: task.dueDate,
             end: task.dueDate,
-            color: list.colour
+            color: list.colour,
+            extendedProps: {
+              isSubtask: false,
+              isCanvasTask: task.type === "canvas",
+              listId: list._id,
+              taskId: task._id,
+            },
           },
           ...task.subtasks.flatMap((subtask) => [
             {
               title: subtask.name,
               start: subtask.dueDate,
               end: subtask.dueDate,
-              color: list.colour
+              color: list.colour,
+              extendedProps: {
+                isSubtask: true,
+                isScheduledTime: false,
+                listId: list._id,
+                taskId: task._id,
+                subtaskId: subtask._id,
+              },
             },
             ...(subtask.startTime && subtask.endTime
               ? [
@@ -46,7 +162,14 @@ export default function CalendarPage() {
                     title: `${subtask.name} - Scheduled Time`,
                     start: subtask.startTime,
                     end: subtask.endTime,
-                    color: list.colour
+                    color: list.colour,
+                    extendedProps: {
+                      isSubtask: true,
+                      isScheduledTime: true,
+                      listId: list._id,
+                      taskId: task._id,
+                      subtaskId: subtask._id,
+                    },
                   },
                 ]
               : []),
@@ -84,6 +207,11 @@ export default function CalendarPage() {
             }}
             displayEventEnd={true}
             eventDisplay="list-item"
+            // Handle drag-and-drop
+            eventDrop={handleEventDrop} 
+            eventClick={handleEventClick} 
+            eventResize={handleEventResize}
+            eventResizableFromStart={true}
           />
         </div>
       </div>
