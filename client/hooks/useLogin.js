@@ -28,20 +28,32 @@ export const useLogin = () => {
 
     const data = await response.json();
 
-    if (response.ok) {
+    if (!response.ok) {
+      setError(data.message);
+      setIsLoading(false);
+      return false;
+    } else {
+      try {
+        await axios.get(`${API_BASE_URL}/api/canvas/check`, {
+        headers: {
+          Authorization: `Bearer ${data.token}`,
+          "Canvas-Token": canvasToken,
+        },
+        });
+      } catch {
+        setError("Access token check unsuccessful");
+        setIsLoading(false);
+        return false;
+      }
+
+      console.log("CHECK SUCCESSFUL")
+
       await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
         headers: {
           Authorization: `Bearer ${data.token}`,
           "Canvas-Token": canvasToken,
         },
       });
-    }
-
-    if (!response.ok) {
-      setError(data.message);
-      setIsLoading(false);
-      return false;
-    } else {
       const userWithCanvasToken = { ...data, canvasToken };
 
       // Save the user object (including canvasToken) to localStorage
