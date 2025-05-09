@@ -121,7 +121,7 @@ export function TaskSidebar({
               whileHover={{ color: "#3b82f6" }}
               transition={{ duration: 0.3 }}
             >
-              <span>Subtasks</span>
+              <span>Lists</span>
               <motion.div
                 initial={false}
                 animate={{ rotate: isCollapsed ? 180 : 0 }}
