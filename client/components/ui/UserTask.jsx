@@ -6,7 +6,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { useState } from "react";
-import SubtaskModal from "@/components/ui/SubtaskSection";
+import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import TaskModal from "./NewTaskModal";
 import formatDate from "@/lib/formatDate";
@@ -15,7 +15,7 @@ import Badge from "@/components/ui/Badge";
 
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
-  const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
+  const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
 
   const [isEditModalOpen, setisEditModalOpen] = useState(false);
   const openEditModal = () => setisEditModalOpen(true);
@@ -26,7 +26,7 @@ export default function UserTask({ task, onToggle, list }) {
   const closeDeleteModal = () => setIsDeleteModelOpen(false);
 
   const toggleSubtaskModal = () => {
-    setIsSubtaskModalOpen((prev) => !prev);
+    setSubtaskDropdownOpen((prev) => !prev);
   };
 
   const handleToggle = () => {
@@ -62,7 +62,7 @@ export default function UserTask({ task, onToggle, list }) {
               onClick={toggleSubtaskModal}
               className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
             >
-              {isSubtaskModalOpen ? (
+              {isSubtaskDropdownOpen ? (
                 <ChevronDown size={18} />
               ) : (
                 <ChevronRight size={18} />
@@ -103,10 +103,10 @@ export default function UserTask({ task, onToggle, list }) {
           </div>
         </div>
 
-        {isSubtaskModalOpen && (
-          <SubtaskModal
+        {isSubtaskDropdownOpen && (
+          <SubtaskDropdownSection
             task={task}
-            isOpen={isSubtaskModalOpen}
+            isOpen={isSubtaskDropdownOpen}
             closeModal={toggleSubtaskModal}
             list={list}
           />

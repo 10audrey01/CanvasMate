@@ -10,13 +10,16 @@ import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 import DatePicker from "react-datepicker";
 
-export default function TaskModal({ isOpen, closeModal, list }) {
+export default function TaskModal({ isOpen, closeModal, list, task = null }) {
+  // If task is passed, it means we are adding a new subtask instead of a new task
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("Medium");
   const [dueDate, setDueDate] = useState(null);
   const [startDateTime, setStartDateTime] = useState(null);
   const [endDateTime, setEndDateTime] = useState(null);
-  const { addTask } = useTodoListsContext();
+  const { addTask, addSubtaskToTask } = useTodoListsContext();
+
+  console.log("Task ", task);
 
   if (!isOpen) return null;
 
@@ -24,16 +27,26 @@ export default function TaskModal({ isOpen, closeModal, list }) {
   const handleSubmit = async () => {
     if (!taskName.trim()) return;
 
-    const newTask = {
-      taskName: taskName,
+    const newSubtask = {
+      ...(task ? { name: taskName.trim() } : { taskName: taskName.trim() }),
       priority: priority,
+      completed: false,
       startTime: startDateTime ? startDateTime.toISOString() : null,
       endTime: endDateTime ? endDateTime.toISOString() : null,
       dueDate: dueDate ? dueDate.toISOString() : null,
     };
 
     try {
-      await addTask(list._id, newTask);
+      if (task) {
+        // If task is passed, we are adding a subtask
+        console.log("Adding subtask to task:", task);
+        console.log("New subtask:", newSubtask);
+        await addSubtaskToTask(list._id, task._id, newSubtask);
+      } else {
+        // Otherwise, we are adding a new task
+        console.log("Adding new task:", newSubtask);
+        await addTask(list._id, newSubtask);
+      }
       resetAndCloseForm();
     } catch (error) {
       console.error("Failed to add task:", error);
@@ -55,9 +68,11 @@ export default function TaskModal({ isOpen, closeModal, list }) {
       <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
         {/* Header */}
         <div className="p-6 border-b">
-          <h2 className="text-2xl font-bold">Add New Task</h2>
+          <h2 className="text-2xl font-bold">{task ? "Add New Subtask"  : "Add New Task" }</h2>
           <p className="text-gray-500 mt-1">
-            Create a new task with name and priority.
+            {task
+              ? "Create a new subtask with name and priority."
+              : "Create a new task with name and priority."}
           </p>
         </div>
 
@@ -66,7 +81,7 @@ export default function TaskModal({ isOpen, closeModal, list }) {
           {/* Task Name */}
           <div className="space-y-2">
             <ModalNameInput
-              placeholder="Enter task name"
+              placeholder={task ? "Enter subtask name" : "Enter task name"}
               value={taskName}
               onChange={(e) => setTaskName(e.target.value)}
             />
@@ -97,7 +112,7 @@ export default function TaskModal({ isOpen, closeModal, list }) {
               Scheduled Time To Work On
             </h3>
             <h3 className="text-xs text-gray-500  italic">
-              Fill in both Start and End  to schedule a task
+              Fill in both Start and End
             </h3>
             <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
               <div className="flex-1">

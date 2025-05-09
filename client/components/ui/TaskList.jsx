@@ -9,7 +9,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
-import TaskModal from "./NewTaskModal";
+import NewTaskModal from "./NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
 export default function TaskList({ list, tasks, isLoadingTasks }) {
@@ -153,7 +153,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </button>
         </div>
       </div>
-      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
+      <NewTaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
     </div>
   );
 }

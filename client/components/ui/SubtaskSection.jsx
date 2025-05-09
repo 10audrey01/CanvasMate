@@ -3,18 +3,12 @@ import { Plus } from "lucide-react";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import SubtaskItem from "./SubtaskItem";
-import SubtaskForm from "./SubtaskModal";
+import NewSubtaskModal from "@/components/ui/NewTaskModal";
 
-export default function SubtaskModal({ task, list }) {
-  const { addSubtaskToTask, deleteSubtask, editSubtask } =
+export default function SubtaskDropdownSection({ task, list }) {
+  const { deleteSubtask, editSubtask } =
     useTodoListsContext();
-  const [newSubtaskName, setNewSubtaskName] = useState("");
-  const [priority, setPriority] = useState("Medium");
   const [showModal, setShowModal] = useState(false);
-  const [startDateTime, setStartDateTime] = useState(null);
-  const [endDateTime, setEndDateTime] = useState(null);
-  const [dueDate, setDueDate] = useState(null);
-  const [showAdvancedTimes, setShowAdvancedTimes] = useState(false);
 
   const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
     try {
@@ -63,10 +57,11 @@ export default function SubtaskModal({ task, list }) {
         </div>
 
         {showModal && (
-          <SubtaskForm
+          <NewSubtaskModal
+            isOpen={showModal}
             list={list}
             task={task}
-            onClose={() => setShowModal(false)}
+            closeModal={() => setShowModal(false)}
           />
         )}
       </div>
