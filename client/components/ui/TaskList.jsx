@@ -9,7 +9,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
-import TaskModal from "./TaskModal";
+import TaskModal from "./NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 
 export default function TaskList({ list, tasks, isLoadingTasks }) {
@@ -40,7 +40,8 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
   };
 
   const changeListColour = async (colour) => {
-    const colourString = typeof colour === 'string' ? colour : colour.toHexString()
+    const colourString =
+      typeof colour === "string" ? colour : colour.toHexString();
     try {
       await editTodoList(list._id, { colour: colourString });
     } catch (error) {
@@ -68,7 +69,10 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
 
   return (
     <div>
-      <div style={{border: `5px solid ${list.colour}`}} className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden">
+      <div
+        style={{ border: `5px solid ${list.colour}` }}
+        className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-center text-white min-w-80 w-[100%] h-[70vh] overflow-hidden"
+      >
         <h2 className="text-2xl font-bold mt-2 mb-6">{list.listName}</h2>
         {isLoadingTasks ? (
           <div className="flex h-[75%] items-center justify-center">
@@ -125,8 +129,18 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </div>
         )}
         <div className="absolute bottom-0 left-0 flex justify-center m-5">
-          <ColorPicker value={list.colour} trigger="hover" format="hex" onChangeComplete={changeListColour}>
-            <img style={{width: 32}} className="cursor-pointer" alt="Colour Wheel Icon" src="/colour-wheel.svg"/>
+          <ColorPicker
+            value={list.colour}
+            trigger="hover"
+            format="hex"
+            onChangeComplete={changeListColour}
+          >
+            <img
+              style={{ width: 32 }}
+              className="cursor-pointer"
+              alt="Colour Wheel Icon"
+              src="/colour-wheel.svg"
+            />
           </ColorPicker>
         </div>
         <div className="absolute bottom-0 right-0 flex justify-center m-5">
@@ -139,11 +153,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </button>
         </div>
       </div>
-      <TaskModal
-        isOpen={isTaskModalOpen}
-        closeModal={closeModal}
-        list={list}
-      />
+      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
     </div>
   );
 }

@@ -13,19 +13,12 @@ import DatePicker from "react-datepicker";
 export default function TaskModal({
   isOpen,
   closeModal,
-  list,
-  taskToEdit = null,
+  list
 }) {
-  const [taskName, setTaskName] = useState(
-    taskToEdit ? taskToEdit.taskName : ""
-  );
-  const [priority, setPriority] = useState(
-    taskToEdit ? taskToEdit.priority : "Medium"
-  );
-  const [dueDate, setDueDate] = useState(
-    taskToEdit && taskToEdit.dueDate ? new Date(taskToEdit.dueDate) : null
-  );
-  const { addTask, editTask } = useTodoListsContext();
+  const [taskName, setTaskName] = useState("");
+  const [priority, setPriority] = useState("Medium");
+  const [dueDate, setDueDate] = useState(null);
+  const { addTask } = useTodoListsContext();
 
   if (!isOpen) return null;
 
@@ -40,15 +33,10 @@ export default function TaskModal({
     };
 
     try {
-      if (!taskToEdit) {
-        await addTask(list._id, newTask);
-      } else {
-        await editTask(list._id, taskToEdit._id, newTask);
-      }
-
+      await addTask(list._id, newTask);
       resetAndCloseForm();
     } catch (error) {
-      console.error("Failed to add or edit task:", error);
+      console.error("Failed to add task:", error);
     }
   };
 
@@ -66,12 +54,10 @@ export default function TaskModal({
         {/* Header */}
         <div className="p-6 border-b">
           <h2 className="text-2xl font-bold">
-            {taskToEdit ? "Edit Task" : "Add New Task"}
+            Add New Task
           </h2>
           <p className="text-gray-500 mt-1">
-            {taskToEdit
-              ? "Update task details."
-              : "Create a new task with name, priority, and due date."}
+            Create a new task with name and priority.
           </p>
         </div>
 
@@ -99,7 +85,7 @@ export default function TaskModal({
             <ModalDatePicker
               name="Due Date"
               placeholder={
-                taskToEdit ? "No current due date" : "Select Due Date"
+               "Select Due Date"
               }
               value={dueDate}
               onChange={(date) => setDueDate(date)}
@@ -113,10 +99,9 @@ export default function TaskModal({
           <ModalCancelButton onClick={resetAndCloseForm} />
 
           <ModalSubmitButton
-            name={taskToEdit ? "Save Changes" : "Add Task"}
+            name={"Add Task"}
             onClick={handleSubmit}
             disabled={!taskName.trim()}
-            taskToEdit={taskToEdit}
           />
         </div>
       </div>

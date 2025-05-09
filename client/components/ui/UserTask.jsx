@@ -8,7 +8,7 @@ import {
 import { useState } from "react";
 import SubtaskModal from "@/components/ui/SubtaskSection";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import TaskModal from "./TaskModal";
+import TaskModal from "./NewTaskModal";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";

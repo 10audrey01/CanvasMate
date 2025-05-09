@@ -15,7 +15,7 @@ export default function ModalPrioritySelector({ value, onChange }) {
       </select>
 
       <div
-        className={`mb-3 px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(
+        className={`px-3 py-1 rounded-md text-sm inline-flex items-center border ${getPriorityColor(
           value
         )}`}
       >
