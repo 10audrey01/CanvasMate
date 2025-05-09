@@ -70,6 +70,9 @@ const userSchema = new Schema(
               type: Boolean,
               default: false,
             },
+            description: {
+              type: String,
+            },
             subtasks: [
               {
                 _id: {
@@ -93,7 +96,10 @@ const userSchema = new Schema(
                   },
                   dueDate: {
                     type: Date,
-                  }
+                  },
+                  description: {
+                    type: String,
+                  },
               },
             ],
             pointsPossible: {

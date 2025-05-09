@@ -10,9 +10,15 @@ import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import { set } from "date-fns";
+import ClearDateButton from "./modal/ModalClearDateButton";
 
-export default function NewTaskModal({ isOpen, closeModal, list, task, subtask = null }) {
+export default function NewTaskModal({
+  isOpen,
+  closeModal,
+  list,
+  task,
+  subtask = null,
+}) {
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("");
   const [dueDate, setDueDate] = useState(null);
@@ -24,25 +30,17 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
 
   useEffect(() => {
     // Reset form fields when the modal opens, or when the task/subtask changes
-    if (isOpen) {
-      if (subtask) {
-        setTaskName(subtask.name);
-        setPriority(subtask.priority ?? "Medium");
-        setDueDate(subtask.dueDate ? new Date(subtask.dueDate) : null);
-        setStartDateTime(
-          subtask.startTime ? new Date(subtask.startTime) : null
-        );
-        setEndDateTime(subtask.endTime ? new Date(subtask.endTime) : null);
-        setDescription(subtask.description ?? "");
-      } else if (task) {
-        setTaskName(task.taskName);
-        setPriority(task.priority ? task.priority : null);
-        setDueDate(task.dueDate ? new Date(task.dueDate) : null);
-        setStartDateTime(task.startTime ? new Date(task.startTime) : null);
-        setEndDateTime(task.endTime ? new Date(task.endTime) : null);
-        setDescription(task.description ?? "");
-      }
-    }
+    if (!isOpen) return;
+
+    const item = subtask ?? task;
+    if (!item) return;
+
+    setTaskName(item.name ?? item.taskName ?? "");
+    setPriority(item.priority);
+    setDueDate(item.dueDate ?? null);
+    setStartDateTime(item.startTime ?? null);
+    setEndDateTime(item.endTime ?? null);
+    setDescription(item.description ?? "");
   }, [isOpen, task, subtask]);
 
   if (!isOpen) return null;
@@ -102,7 +100,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
             />
           </div>
 
-          <div className="flex gap-x-4">
+          <div className="flex gap-x-4 ">
             {/* Priority */}
             <div className="space-y-2 flex-1">
               <ModalPrioritySelector
@@ -112,9 +110,19 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
             </div>
 
             {/* Due Date */}
-            <div className="space-y-2">
+            <div className="space-y-2 flex-1">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold -mb-1">
+                  Due Date
+                </h3>
+                { dueDate && (
+                  <ClearDateButton
+                    setDate={setDueDate}
+                  />
+                )}
+              </div>
               <ModalDatePicker
-                name="Due Date"
+                name=""
                 placeholder="Select Due Date"
                 value={dueDate}
                 onChange={(date) => setDueDate(date)}
@@ -139,12 +147,19 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
             />
           </div>
 
-
           {/* Scheduling Time */}
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold mb-1">
-              Scheduled Time To Work On
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold mb-1">
+                Scheduled Time To Work On
+              </h3>
+              {(startDateTime || endDateTime) && (
+                <ClearDateButton
+                  setDate={setStartDateTime}
+                  setEndTime={setEndDateTime}
+                />
+              )}
+            </div>
             <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
               <div className="flex-1">
                 <ModalDatePicker
@@ -193,3 +208,4 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
     </Portal>
   );
 }
+
