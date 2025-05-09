@@ -33,13 +33,20 @@ export default function CanvasTask({ task, list }) {
           />
         </div>
         <div className="flex items-center gap-2 mx-2">
-          <button
+          <motion.button
+            layout={!isDragging.current}
+            initial={false}
             onClick={toggleSubtaskDropdown}
-            className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
+            className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
+            transition={{ duration: 0.3 }}
           >
-            {isSubtaskModalOpen ? (
-              <ChevronDown size={18} />
-            ) : (
+            <motion.div
+              initial={false}
+              animate={{ rotate: isSubtaskDropdownOpen ? 90 : 0 }}
+              transition={{
+                duration: 0.3,
+              }}
+            >
               <ChevronRight size={18} />
             </motion.div>
             <span className="ml-1">Subtasks</span>
@@ -70,13 +77,11 @@ export default function CanvasTask({ task, list }) {
         }}
         style={{ overflow: "hidden" }}
       >
-        <SubtaskModal
+        <SubtaskDropdownSection
           task={task}
           isOpen={isSubtaskDropdownOpen}
           closeModal={toggleSubtaskDropdown}
           list={list}
-          isOpen={isSubtaskModalOpen}
-          closeModal={toggleSubtaskDropdown}
         />
       </motion.div>
     </motion.div>

@@ -1,5 +1,5 @@
 import { useDragContext } from "@/contexts/DragContext";
-import { CalendarClock, Trash2, ChevronRight, Pencil } from "lucide-react";
+import { CalendarClock, ChevronRight, Pencil } from "lucide-react";
 import { useState } from "react";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
@@ -42,18 +42,25 @@ export default function UserTask({ task, onToggle, list }) {
             />
           </div>
           <div className="flex items-center gap-3">
-            <button
+            <motion.button
+              layout={!isDragging.current}
+              initial={false}
               onClick={toggleSubtaskDropdown}
-              className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
+              className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
+              transition={{ duration: 0.3 }}
             >
-              {isSubtaskModalOpen ? (
-                <ChevronDown size={18} />
-              ) : (
+              <motion.div
+                initial={false}
+                animate={{ rotate: isSubtaskDropdownOpen ? 90 : 0 }}
+                transition={{
+                  duration: 0.3,
+                }}
+              >
                 <ChevronRight size={18} />
               </motion.div>
               <span className="ml-1">Subtasks</span>
             </motion.button>
-            <button onClick={openEditModal}>
+            <button onClick={() => setisOverviewModalOpen(true)}>
               <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
             <TaskOverviewModal
@@ -93,20 +100,14 @@ export default function UserTask({ task, onToggle, list }) {
           }}
           style={{ overflow: "hidden" }}
         >
-          <SubtaskModal
+          <SubtaskDropdownSection
             task={task}
-            isOpen={isSubtaskModalOpen}
+            isOpen={isSubtaskDropdownOpen}
             closeModal={toggleSubtaskDropdown}
             list={list}
           />
         </motion.div>
       </motion.div>
-      <ConfirmDeleteModal
-        isOpen={isDeleteModalOpen}
-        closeModal={closeDeleteModal}
-        list={list}
-        task={task}
-      />
     </div>
   );
 }

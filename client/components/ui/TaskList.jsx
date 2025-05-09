@@ -182,7 +182,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </motion.button>
         </div>
       </motion.div>
-      <NewTaskModalTaskModal
+      <NewTaskModal
         isOpen={isTaskModalOpen}
         closeModal={closeModal}
         list={list}
