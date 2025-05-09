@@ -34,7 +34,7 @@ export default function NavBar() {
 
   return (
     <div className="flex flex-col">
-      <div className="p-6 flex flex-col h-[15vh]">
+      <div className="p-6 flex flex-col h-[13vh]">
         {/* Top navigation area */}
         <div className="flex justify-between items-center mb-12">
           <h1 className="text-2xl font-bold text-white">My Dashboard</h1>

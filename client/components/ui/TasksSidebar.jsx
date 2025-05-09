@@ -160,7 +160,7 @@ export function TaskSidebar({
                       id={list._id}
                       checked={list.isViewing}
                       onChange={() => handleToggleViewing(list)}
-                      className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
+                      className="w-3 h-3 rounded border-gray-300 text-white focus:ring-gray-500"
                     />
                     <label
                       htmlFor={list._id}

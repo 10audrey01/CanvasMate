@@ -37,8 +37,7 @@ export default function CanvasTask({ task, list }) {
             layout={!isDragging.current}
             initial={false}
             onClick={toggleSubtaskSection}
-            className="text-sm text-blue-400 flex items-center cursor-pointer"
-            whileHover={{ color: "#3b82f6" }} // Tailwind blue-500
+            className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
             transition={{ duration: 0.3 }}
           >
             <motion.div

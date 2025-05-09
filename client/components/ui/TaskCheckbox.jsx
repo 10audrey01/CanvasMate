@@ -23,10 +23,14 @@ export default function TaskCheckbox({
         animate={{
           opacity: isCompleted ? 0.5 : 1,
           x: isCompleted ? 5 : 0,
-          textDecoration: isCompleted ? "line-through" : "none",
-          color: isCompleted ? "#6B7280" : "white",
+          color: isCompleted
+            ? "rgba(113, 113, 113, 0.8)"
+            : "rgb(255, 255, 255)",
         }}
         transition={{ duration: 0.1 }}
+        style={{
+          textDecoration: isCompleted ? "line-through" : "none",
+        }}
         className="text-left mr-2"
       >
         {task.taskName}
