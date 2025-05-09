@@ -10,14 +10,12 @@ import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
 import DatePicker from "react-datepicker";
 
-export default function TaskModal({
-  isOpen,
-  closeModal,
-  list
-}) {
+export default function TaskModal({ isOpen, closeModal, list }) {
   const [taskName, setTaskName] = useState("");
   const [priority, setPriority] = useState("Medium");
   const [dueDate, setDueDate] = useState(null);
+  const [startDateTime, setStartDateTime] = useState(null);
+  const [endDateTime, setEndDateTime] = useState(null);
   const { addTask } = useTodoListsContext();
 
   if (!isOpen) return null;
@@ -29,7 +27,9 @@ export default function TaskModal({
     const newTask = {
       taskName: taskName,
       priority: priority,
-      dueDate: dueDate ? new Date(dueDate) : null,
+      startTime: startDateTime ? startDateTime.toISOString() : null,
+      endTime: endDateTime ? endDateTime.toISOString() : null,
+      dueDate: dueDate ? dueDate.toISOString() : null,
     };
 
     try {
@@ -45,6 +45,8 @@ export default function TaskModal({
     setTaskName("");
     setPriority("Medium");
     setDueDate(null);
+    setStartDateTime(null);
+    setEndDateTime(null);
     closeModal();
   };
 
@@ -53,9 +55,7 @@ export default function TaskModal({
       <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
         {/* Header */}
         <div className="p-6 border-b">
-          <h2 className="text-2xl font-bold">
-            Add New Task
-          </h2>
+          <h2 className="text-2xl font-bold">Add New Task</h2>
           <p className="text-gray-500 mt-1">
             Create a new task with name and priority.
           </p>
@@ -82,15 +82,43 @@ export default function TaskModal({
 
           {/* Due Date */}
           <div className="space-y-2">
+            <div className="text-sm text-gray-500 italic">Optionally add:</div>
             <ModalDatePicker
               name="Due Date"
-              placeholder={
-               "Select Due Date"
-              }
+              placeholder="Select Due Date"
               value={dueDate}
               onChange={(date) => setDueDate(date)}
               isWithPortal={true}
             />
+          </div>
+          {/* Scheduling Time */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold mb-1">
+              Scheduled Time To Work On
+            </h3>
+            <h3 className="text-xs text-gray-500  italic">
+              Fill in both Start and End  to schedule a task
+            </h3>
+            <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
+              <div className="flex-1">
+                <ModalDatePicker
+                  name="Start"
+                  placeholder="Select Start"
+                  value={startDateTime}
+                  onChange={(date) => setStartDateTime(date)} // Replace with setStartTime if separating state
+                  isWithPortal={true}
+                />
+              </div>
+              <div className="flex-1">
+                <ModalDatePicker
+                  name="End"
+                  placeholder="Select End"
+                  value={endDateTime}
+                  onChange={(date) => setEndDateTime(date)} // Replace with setEndTime if separating state
+                  isWithPortal={true}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -101,7 +129,9 @@ export default function TaskModal({
           <ModalSubmitButton
             name={"Add Task"}
             onClick={handleSubmit}
-            disabled={!taskName.trim()}
+            disabled={!taskName.trim() ||
+              (startDateTime !== null && endDateTime === null) ||
+              (startDateTime === null && endDateTime !== null)}
           />
         </div>
       </div>

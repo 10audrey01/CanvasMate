@@ -60,6 +60,12 @@ const userSchema = new Schema(
             dueDate: {
               type: Date,
             },
+            startTime: {
+              type: Date, 
+            },
+            endTime: {
+              type: Date,
+            },
             completed: {
               type: Boolean,
               default: false,
