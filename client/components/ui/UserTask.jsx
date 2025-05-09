@@ -20,7 +20,7 @@ export default function UserTask({ task, onToggle, list }) {
     setSubtaskDropdownOpen((prev) => !prev);
   };
 
-  const handleSubtaskToggle = () => {
+  const handleTaskToggle = () => {
     const newCompletedValue = !isCompleted;
     setIsCompleted(newCompletedValue);
     onToggle(task, newCompletedValue);
@@ -38,7 +38,7 @@ export default function UserTask({ task, onToggle, list }) {
             <TaskCheckbox
               task={task}
               isCompleted={isCompleted}
-              onToggle={handleSubtaskToggle}
+              onToggle={handleTaskToggle}
             />
           </div>
           <div className="flex items-center gap-3">

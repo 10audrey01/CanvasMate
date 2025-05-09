@@ -33,7 +33,7 @@ export default function TaskCheckbox({
         }}
         className="text-left mr-2"
       >
-        {task.taskName}
+        {task.taskName ?? task.name}
       </motion.span>
     </div>
   );

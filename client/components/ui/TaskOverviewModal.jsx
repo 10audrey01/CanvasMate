@@ -69,7 +69,6 @@ export default function TaskOverviewModal({
         // Otherwise, we are editing a task
         await editTask(list._id, task._id, editedTask);
       }
-      closeModal();
     } catch (error) {
       console.error("Failed to edit task or subtask:", error);
     }
@@ -83,7 +82,7 @@ export default function TaskOverviewModal({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.1, ease: "easeInOut" }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
             className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
           >
             <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
