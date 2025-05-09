@@ -20,21 +20,6 @@ export default function SubtaskDropdownSection({ task, list }) {
     }
   };
 
-  const handleDeleteSubtask = async (subtaskId) => {
-    console.log(subtaskId);
-    console.log("Deleting subtask with:", {
-      listName: list.listName,
-      taskId: task._id,
-      subtaskId,
-    });
-    try {
-      await deleteSubtask(list._id, task._id, subtaskId);
-      task.subtasks = task.subtasks.filter((sub) => sub._id !== subtaskId);
-    } catch (error) {
-      console.error("Failed to remove subtask:", error);
-    }
-  };
-
   return (
     <div>
       <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
@@ -43,7 +28,6 @@ export default function SubtaskDropdownSection({ task, list }) {
             key={index}
             subtask={subtask}
             onToggle={handleSubtaskToggle}
-            onDelete={handleDeleteSubtask}
             task={task}
             list={list}
           />

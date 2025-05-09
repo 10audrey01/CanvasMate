@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { Trash2 } from "lucide-react";
 import Portal from "./Portal";
 import ModalDatePicker from "./modal/ModalDatePicker";
 import ModalNameInput from "./modal/ModalNameInput";
 import ModalPrioritySelector from "./modal/ModalPrioritySelector";
 import ModalCancelButton from "./modal/ModalCancelButton";
 import ModalSubmitButton from "./modal/ModalSubmitButton";
+import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
 import DatePicker from "react-datepicker";
 
@@ -18,6 +20,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
   const [startDateTime, setStartDateTime] = useState(null);
   const [endDateTime, setEndDateTime] = useState(null);
   const { editTask, editSubtask } = useTodoListsContext();
+  const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
 
   useEffect(() => {
     // Reset form fields when the modal opens, or when the task/subtask changes
@@ -71,8 +74,14 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
     <Portal isOpen={isOpen}>
       <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
         {/* Header */}
-        <div className="p-6 border-b">
+        <div className="p-6 border-b flex justify-between items-center">
           <h2 className="text-2xl font-bold">{subtask ? `Edit ${subtask.name}` : `Edit ${task.taskName}`}</h2>
+          <button
+              onClick={() => setIsDeleteModelOpen(true)}
+              className="text-red-400 hover:text-red-600 cursor-pointer"
+            >
+              <Trash2 size={16} />
+            </button>
         </div>
 
         {/* Body */}
@@ -143,6 +152,13 @@ export default function NewTaskModal({ isOpen, closeModal, list, task, subtask =
           />
         </div>
       </div>
+      <ConfirmDeleteModal
+        isOpen={isDeleteModalOpen}
+        closeModal={() => setIsDeleteModelOpen(false)}
+        list={list}
+        task={task}
+        subtask={subtask}
+      />
     </Portal>
   );
 }

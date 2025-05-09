@@ -8,7 +8,6 @@ import SubtaskOverviewModal from "./TaskOverviewModal";
 export default function SubtaskItem({
   subtask,
   onToggle,
-  onDelete,
   list,
   task,
 }) {
@@ -55,12 +54,6 @@ export default function SubtaskItem({
           )}
         </div>
       </div>
-      <button
-        onClick={() => onDelete(subtask._id)}
-        className="text-red-400 hover:text-red-600"
-      >
-        <Trash2 size={16} />
-      </button>
       <SubtaskOverviewModal
         isOpen={isOverviewModalOpen}
         closeModal={() => setisOverviewModalOpen(false)}

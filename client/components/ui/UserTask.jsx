@@ -17,12 +17,7 @@ import TaskOverviewModal from "./TaskOverviewModal";
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
-
   const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
-
-  const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
-  const openDeleteModal = () => setIsDeleteModelOpen(true);
-  const closeDeleteModal = () => setIsDeleteModelOpen(false);
 
   const toggleSubtaskModal = () => {
     setSubtaskDropdownOpen((prev) => !prev);
@@ -71,12 +66,6 @@ export default function UserTask({ task, onToggle, list }) {
             <button onClick={() => setisOverviewModalOpen(true)}>
               <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
-            <button
-              onClick={openDeleteModal}
-              className="text-red-400 hover:text-red-600 cursor-pointer"
-            >
-              <Trash2 size={16} />
-            </button>
             <TaskOverviewModal
               isOpen={isOverviewModalOpen}
               closeModal={() => setisOverviewModalOpen(false)}
@@ -111,12 +100,6 @@ export default function UserTask({ task, onToggle, list }) {
           />
         )}
       </div>
-      <ConfirmDeleteModal
-        isOpen={isDeleteModalOpen}
-        closeModal={closeDeleteModal}
-        list={list}
-        task={task}
-      />
     </div>
   );
 }
