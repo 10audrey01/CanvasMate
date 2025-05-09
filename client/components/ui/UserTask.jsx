@@ -1,11 +1,5 @@
 import { useDragContext } from "@/contexts/DragContext";
-import {
-  CalendarClock,
-  Trash2,
-  ChevronRight,
-  Pencil,
-  Check,
-} from "lucide-react";
+import { CalendarClock, Trash2, ChevronRight, Pencil } from "lucide-react";
 import { useState } from "react";
 import SubtaskModal from "@/components/ui/SubtaskSection";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
@@ -14,6 +8,7 @@ import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";
 import { motion } from "framer-motion";
+import TaskCheckbox from "./TaskCheckbox";
 
 export default function UserTask({ task, onToggle, list }) {
   const { isDragging } = useDragContext();
@@ -48,22 +43,11 @@ export default function UserTask({ task, onToggle, list }) {
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <input
-              id={task._id}
-              type="checkbox"
-              className="mr-4 cursor-pointer"
-              checked={isCompleted}
-              onChange={handleSubtaskToggle}
+            <TaskCheckbox
+              task={task}
+              isCompleted={isCompleted}
+              onToggle={handleSubtaskToggle}
             />
-            <span
-              className={
-                isCompleted
-                  ? "line-through text-gray-500 text-left mr-2"
-                  : "text-left mr-2"
-              }
-            >
-              {task.taskName}
-            </span>
           </div>
           <div className="flex items-center gap-3">
             <motion.button

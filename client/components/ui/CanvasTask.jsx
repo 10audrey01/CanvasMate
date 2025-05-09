@@ -8,6 +8,7 @@ import SubtaskModal from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
 import { motion } from "framer-motion";
+import TaskCheckbox from "./TaskCheckbox";
 
 export default function CanvasTask({ task, list }) {
   const { isDragging } = useDragContext();
@@ -25,22 +26,11 @@ export default function CanvasTask({ task, list }) {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center">
-          <input
-            id={task._id}
-            type="checkbox"
-            className="mr-4"
-            checked={task.completed}
-            disabled
+          <TaskCheckbox
+            task={task}
+            isCompleted={task.completed}
+            disabled={true}
           />
-          <span
-            className={
-              task.completed
-                ? "line-through text-gray-500 text-left mr-2"
-                : "text-left mr-2"
-            }
-          >
-            {task.taskName}
-          </span>
         </div>
         <div className="flex items-center gap-2 mx-2">
           <motion.button
