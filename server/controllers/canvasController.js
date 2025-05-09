@@ -9,6 +9,22 @@ dotenv.config();
 //"https://canvas.instructure.com";
 const BASE_URL = process.env.CANVAS_BASE_URL;
 
+const checkAccessToken = asyncHandler(async (req, res) => {
+  const canvasToken = req.headers["canvas-token"];
+  try {
+    const response = await axios.get(`${BASE_URL}/api/v1/accounts`, {
+    headers: {
+      Authorization: `Bearer ${canvasToken}`,
+    },
+    });
+    return res.status(200).json(response.data);
+  } catch (error) {
+    console.error("Error with access token");
+    return res.status(401).json({ message: "Access token check unsuccessful" });
+  }
+  
+})
+
 // @desc Queries Canvas for courses and assignments.
 // If the Course or assignment does not exist in the database or an assignment is different from the one in the database, it adds it to the database
 // The route also returns a response containing the todoLists associated with a user
@@ -201,4 +217,4 @@ const getAssignments = asyncHandler(async (req, courseId) => {
   }
 });
 
-export { getAndSyncCanvasCoursesAndAssignments };
+export { getAndSyncCanvasCoursesAndAssignments, checkAccessToken };
