@@ -1,8 +1,10 @@
 import "./globals.css";
+import 'react-toastify/dist/ReactToastify.css';
 import NavBar from "@/components/ui/NavBar";
 import NavBarWrapper from "@/components/ui/NavBarWrapper";
 import { AuthContextProvider } from "@/contexts/AuthContext";
 import { TodoListsProvider } from "@/contexts/TodoListContext";
+import { ToastContainer } from 'react-toastify';
 
 export const metadata = {
   title: "Create Next App",
@@ -18,6 +20,15 @@ export default function RootLayout({ children }) {
           <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
             <NavBarWrapper>{children}</NavBarWrapper>
           </main>
+          <ToastContainer
+              position="top-right"
+              autoClose={3000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick
+              pauseOnHover
+              draggable
+            />
           </TodoListsProvider>
         </AuthContextProvider>
       </body>
