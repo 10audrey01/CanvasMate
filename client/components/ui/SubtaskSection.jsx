@@ -3,10 +3,11 @@ import { Plus } from "lucide-react";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import SubtaskItem from "./SubtaskItem";
-import SubtaskForm from "./SubtaskModal";
+import NewSubtaskModal from "@/components/ui/NewTaskModal";
 
-export default function SubtaskSection({ task, list }) {
-  const { deleteSubtask, editSubtask } = useTodoListsContext();
+export default function SubtaskDropdownSection({ task, list }) {
+  const { editSubtask } =
+    useTodoListsContext();
   const [showModal, setShowModal] = useState(false);
 
   const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
@@ -19,21 +20,6 @@ export default function SubtaskSection({ task, list }) {
     }
   };
 
-  const handleDeleteSubtask = async (subtaskId) => {
-    console.log(subtaskId);
-    console.log("Deleting subtask with:", {
-      listName: list.listName,
-      taskId: task._id,
-      subtaskId,
-    });
-    try {
-      await deleteSubtask(list._id, task._id, subtaskId);
-      task.subtasks = task.subtasks.filter((sub) => sub._id !== subtaskId);
-    } catch (error) {
-      console.error("Failed to remove subtask:", error);
-    }
-  };
-
   return (
     <div>
       <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
@@ -42,7 +28,8 @@ export default function SubtaskSection({ task, list }) {
             key={index}
             subtask={subtask}
             onToggle={handleSubtaskToggle}
-            onDelete={handleDeleteSubtask}
+            task={task}
+            list={list}
           />
         ))}
         <div className="flex items-center mt-2">
@@ -55,12 +42,14 @@ export default function SubtaskSection({ task, list }) {
           </button>
         </div>
 
-        <SubtaskForm
-          list={list}
-          task={task}
-          isOpen={showModal}
-          onClose={() => setShowModal(false)}
-        />
+        {showModal && (
+          <NewSubtaskModal
+            isOpen={showModal}
+            list={list}
+            task={task}
+            closeModal={() => setShowModal(false)}
+          />
+        )}
       </div>
     </div>
   );

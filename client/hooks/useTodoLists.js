@@ -28,12 +28,23 @@ export default function useTodoLists() {
       );
 
       setTodoLists(response.data);
-
       setIsLoading(false);
+      return true
     } catch (err) {
-      setError(err);
+      console.log(err)
+      const response = await axios.get(
+        `${API_BASE_URL}/api/users/todoLists`,
+        {
+          headers: {
+            Authorization: `Bearer ${user.token}`,
+            "Canvas-Token": user.canvasToken,
+          },
+        }
+      );
+
+      setTodoLists(response.data.todoLists);
       setIsLoading(false);
-      console.error("Error fetching courses:", err);
+      return false
     }
   }
 

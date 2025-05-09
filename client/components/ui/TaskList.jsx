@@ -9,7 +9,7 @@ import { useDragContext } from "@/contexts/DragContext";
 import { ColorPicker } from "antd";
 import CanvasTask from "./CanvasTask";
 import UserTask from "./UserTask";
-import TaskModal from "./TaskModal";
+import NewTaskModal from "./NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 import { motion } from "framer-motion";
 
@@ -182,7 +182,11 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           </motion.button>
         </div>
       </motion.div>
-      <TaskModal isOpen={isTaskModalOpen} closeModal={closeModal} list={list} />
+      <NewTaskModalTaskModal
+        isOpen={isTaskModalOpen}
+        closeModal={closeModal}
+        list={list}
+      />
     </div>
   );
 }

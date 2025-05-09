@@ -1,31 +1,23 @@
 import { useDragContext } from "@/contexts/DragContext";
 import { CalendarClock, Trash2, ChevronRight, Pencil } from "lucide-react";
 import { useState } from "react";
-import SubtaskModal from "@/components/ui/SubtaskSection";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import TaskModal from "./TaskModal";
+import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";
 import { motion } from "framer-motion";
 import TaskCheckbox from "./TaskCheckbox";
+import TaskOverviewModal from "./TaskOverviewModal";
 
 export default function UserTask({ task, onToggle, list }) {
   const { isDragging } = useDragContext();
 
   const [isCompleted, setIsCompleted] = useState(task.completed);
-  const [isSubtaskSectionOpen, setIsSubtaskSectionOpen] = useState(false);
+  const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
+  const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
-  const [isEditModalOpen, setisEditModalOpen] = useState(false);
-  const openEditModal = () => setisEditModalOpen(true);
-  const closeEditModal = () => setisEditModalOpen(false);
-
-  const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
-  const openDeleteModal = () => setIsDeleteModelOpen(true);
-  const closeDeleteModal = () => setIsDeleteModelOpen(false);
-
-  const toggleSubtaskSection = () => {
-    setIsSubtaskSectionOpen((prev) => !prev);
+  const toggleSubtaskDropdown = () => {
+    setSubtaskDropdownOpen((prev) => !prev);
   };
 
   const handleSubtaskToggle = () => {
@@ -50,20 +42,13 @@ export default function UserTask({ task, onToggle, list }) {
             />
           </div>
           <div className="flex items-center gap-3">
-            <motion.button
-              layout={!isDragging.current}
-              initial={false}
-              onClick={toggleSubtaskSection}
-              className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
-              transition={{ duration: 0.3 }}
+            <button
+              onClick={toggleSubtaskDropdown}
+              className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
             >
-              <motion.div
-                initial={false}
-                animate={{ rotate: isSubtaskSectionOpen ? 90 : 0 }}
-                transition={{
-                  duration: 0.3,
-                }}
-              >
+              {isSubtaskModalOpen ? (
+                <ChevronDown size={18} />
+              ) : (
                 <ChevronRight size={18} />
               </motion.div>
               <span className="ml-1">Subtasks</span>
@@ -71,17 +56,11 @@ export default function UserTask({ task, onToggle, list }) {
             <button onClick={openEditModal}>
               <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
-            <button
-              onClick={openDeleteModal}
-              className="text-red-400 hover:text-red-600 cursor-pointer"
-            >
-              <Trash2 size={16} />
-            </button>
-            <TaskModal
-              isOpen={isEditModalOpen}
-              closeModal={closeEditModal}
+            <TaskOverviewModal
+              isOpen={isOverviewModalOpen}
+              closeModal={() => setisOverviewModalOpen(false)}
               list={list}
-              taskToEdit={task}
+              task={task}
             />
           </div>
         </div>
@@ -105,8 +84,8 @@ export default function UserTask({ task, onToggle, list }) {
         <motion.div
           initial={false}
           animate={{
-            height: isSubtaskSectionOpen ? "auto" : 0,
-            opacity: isSubtaskSectionOpen ? 1 : 0,
+            height: isSubtaskDropdownOpen ? "auto" : 0,
+            opacity: isSubtaskDropdownOpen ? 1 : 0,
           }}
           transition={{
             duration: 0.3,
@@ -116,8 +95,8 @@ export default function UserTask({ task, onToggle, list }) {
         >
           <SubtaskModal
             task={task}
-            isOpen={isSubtaskSectionOpen}
-            closeModal={toggleSubtaskSection}
+            isOpen={isSubtaskModalOpen}
+            closeModal={toggleSubtaskDropdown}
             list={list}
           />
         </motion.div>

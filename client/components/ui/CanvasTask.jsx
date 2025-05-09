@@ -4,7 +4,7 @@ import { useDragContext } from "@/contexts/DragContext";
 import formatDate from "@/lib/formatDate";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
-import SubtaskModal from "@/components/ui/SubtaskSection";
+import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
 import { motion } from "framer-motion";
@@ -12,10 +12,10 @@ import TaskCheckbox from "./TaskCheckbox";
 
 export default function CanvasTask({ task, list }) {
   const { isDragging } = useDragContext();
-  const [isSubtaskSectionOpen, setIsSubtaskSectionOpen] = useState(false);
+  const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
 
-  const toggleSubtaskSection = () => {
-    setIsSubtaskSectionOpen((prev) => !prev);
+  const toggleSubtaskDropdown = () => {
+    setSubtaskDropdownOpen((prev) => !prev);
   };
 
   return (
@@ -33,20 +33,13 @@ export default function CanvasTask({ task, list }) {
           />
         </div>
         <div className="flex items-center gap-2 mx-2">
-          <motion.button
-            layout={!isDragging.current}
-            initial={false}
-            onClick={toggleSubtaskSection}
-            className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
-            transition={{ duration: 0.3 }}
+          <button
+            onClick={toggleSubtaskDropdown}
+            className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
           >
-            <motion.div
-              initial={false}
-              animate={{ rotate: isSubtaskSectionOpen ? 90 : 0 }}
-              transition={{
-                duration: 0.3,
-              }}
-            >
+            {isSubtaskModalOpen ? (
+              <ChevronDown size={18} />
+            ) : (
               <ChevronRight size={18} />
             </motion.div>
             <span className="ml-1">Subtasks</span>
@@ -68,8 +61,8 @@ export default function CanvasTask({ task, list }) {
       <motion.div
         initial={false}
         animate={{
-          height: isSubtaskSectionOpen ? "auto" : 0,
-          opacity: isSubtaskSectionOpen ? 1 : 0,
+          height: isSubtaskDropdownOpen ? "auto" : 0,
+          opacity: isSubtaskDropdownOpen ? 1 : 0,
         }}
         transition={{
           duration: 0.3,
@@ -79,9 +72,11 @@ export default function CanvasTask({ task, list }) {
       >
         <SubtaskModal
           task={task}
-          isOpen={isSubtaskSectionOpen}
-          closeModal={toggleSubtaskSection}
+          isOpen={isSubtaskDropdownOpen}
+          closeModal={toggleSubtaskDropdown}
           list={list}
+          isOpen={isSubtaskModalOpen}
+          closeModal={toggleSubtaskDropdown}
         />
       </motion.div>
     </motion.div>

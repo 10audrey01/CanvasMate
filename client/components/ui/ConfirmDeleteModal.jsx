@@ -10,12 +10,15 @@ export default function ConfirmDeleteModal({
   closeModal,
   list,
   task = null,
+  subtask = null,
 }) {
-  const { deleteTodoList, deleteTask } = useTodoListsContext();
+  const { deleteTodoList, deleteTask, deleteSubtask } = useTodoListsContext();
 
   const handleConfirm = async () => {
     try {
-      if (task) {
+      if (subtask) {
+        await deleteSubtask(list._id, task._id, subtask._id);
+      } else if (task) {
         await deleteTask(list._id, task._id);
       } else {
         await deleteTodoList(list._id);
@@ -46,7 +49,9 @@ export default function ConfirmDeleteModal({
             <h2 className="text-2xl font-semibold mb-2">Are you sure?</h2>
             <p className="text-gray-500 mb-6">
               Do you really want to delete{" "}
-              <strong>{task ? task.taskName : list.listName}</strong>?<br />
+              <strong>
+                {subtask ? subtask.name : task ? task.taskName : list.listName}?{" "}
+              </strong>
               This process cannot be undone.
             </p>
 
