@@ -1,17 +1,20 @@
 "use client";
 
+import { useDragContext } from "@/contexts/DragContext";
 import formatDate from "@/lib/formatDate";
-import { CalendarClock, ChevronDown, ChevronRight } from "lucide-react";
+import { CalendarClock, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
 import SubtaskModal from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
+import { motion } from "framer-motion";
 
 export default function CanvasTask({ task, list }) {
-  const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
+  const { isDragging } = useDragContext();
+  const [isSubtaskSectionOpen, setIsSubtaskSectionOpen] = useState(false);
 
-  const toggleSubtaskModal = () => {
-    setIsSubtaskModalOpen((prev) => !prev);
+  const toggleSubtaskSection = () => {
+    setIsSubtaskSectionOpen((prev) => !prev);
   };
 
   return (
@@ -36,17 +39,25 @@ export default function CanvasTask({ task, list }) {
           </span>
         </div>
         <div className="flex items-center gap-2 mx-2">
-          <button
-            onClick={toggleSubtaskModal}
-            className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
+          <motion.button
+            layout={!isDragging.current}
+            initial={false}
+            onClick={toggleSubtaskSection}
+            className="text-sm text-blue-400 flex items-center cursor-pointer"
+            whileHover={{ color: "#3b82f6" }} // Tailwind blue-500
+            transition={{ duration: 0.3 }}
           >
-            {isSubtaskModalOpen ? (
-              <ChevronDown size={18} />
-            ) : (
+            <motion.div
+              initial={false}
+              animate={{ rotate: isSubtaskSectionOpen ? 90 : 0 }}
+              transition={{
+                duration: 0.3,
+              }}
+            >
               <ChevronRight size={18} />
-            )}
-            <span>Subtasks</span>
-          </button>
+            </motion.div>
+            <span className="ml-1">Subtasks</span>
+          </motion.button>
           <CanvasLogo className="w-4 h-4" />
         </div>
       </div>
@@ -61,14 +72,25 @@ export default function CanvasTask({ task, list }) {
         </div>
       </div>
 
-      {isSubtaskModalOpen && (
+      <motion.div
+        initial={false}
+        animate={{
+          height: isSubtaskSectionOpen ? "auto" : 0,
+          opacity: isSubtaskSectionOpen ? 1 : 0,
+        }}
+        transition={{
+          duration: 0.3,
+          ease: "easeInOut",
+        }}
+        style={{ overflow: "hidden" }}
+      >
         <SubtaskModal
           task={task}
+          isOpen={isSubtaskSectionOpen}
+          closeModal={toggleSubtaskSection}
           list={list}
-          isOpen={isSubtaskModalOpen}
-          closeModal={toggleSubtaskModal}
         />
-      )}
+      </motion.div>
     </div>
   );
 }

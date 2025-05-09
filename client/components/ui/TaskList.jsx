@@ -114,7 +114,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
                   layout={!isDragging.current}
                   initial={false}
                   onClick={toggleCompleteSection}
-                  className="text-sm text-white flex items-center"
+                  className="text-sm text-white flex items-center cursor-pointer"
                   whileHover={{ color: "#3b82f6" }} // Tailwind blue-500
                   transition={{ duration: 0.3 }}
                 >
@@ -175,7 +175,6 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
             data-testid="add-task-button"
             whileHover={{
               scale: 1.05,
-              backgroundColor: "rgba(255, 255, 255, 0.4)",
             }}
             whileTap={{ scale: 0.95 }}
           >

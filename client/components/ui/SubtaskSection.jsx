@@ -5,7 +5,7 @@ import { useState } from "react";
 import SubtaskItem from "./SubtaskItem";
 import SubtaskForm from "./SubtaskModal";
 
-export default function SubtaskModal({ task, list }) {
+export default function SubtaskSection({ task, list }) {
   const { deleteSubtask, editSubtask } = useTodoListsContext();
   const [showModal, setShowModal] = useState(false);
 
