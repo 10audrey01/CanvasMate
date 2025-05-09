@@ -3,8 +3,9 @@
 import formatDate from "@/lib/formatDate";
 import { CalendarClock, ChevronDown, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
-import SubtaskModal from "@/components/ui/SubtaskModal";
+import SubtaskModal from "@/components/ui/SubtaskSection";
 import { useState } from "react";
+import Badge from "@/components/ui/Badge";
 
 export default function CanvasTask({ task, list }) {
   const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
@@ -52,13 +53,11 @@ export default function CanvasTask({ task, list }) {
 
       <div className="flex flex-col">
         <div className="flex">
-          <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5 mt-1 mr-1 w-fit">
-            <CalendarClock className="inline my-0.5 mr-2" size={18} />
-            {formatDate(task.dueDate)}
-          </div>
-          <div className="flex items-center text-xs text-white bg-blue-600/80 rounded-full px-2 py-0.5 mt-1 w-fit">
-            {task.pointsPossible} pts
-          </div>
+          <Badge
+            icon={<CalendarClock className="inline my-0.5 mr-2" size={18} />}
+            value={formatDate(task.dueDate)}
+          />
+          <Badge value={`${task.pointsPossible} pts`} />
         </div>
       </div>
 

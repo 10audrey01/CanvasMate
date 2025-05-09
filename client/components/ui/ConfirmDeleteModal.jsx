@@ -2,8 +2,14 @@
 import { CircleX } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Portal from "./Portal";
+import ModalCancelButton from "./modal/ModalCancelButton";
 
-export default function ConfirmDeleteModal({ isOpen, closeModal, list, task = null }) {
+export default function ConfirmDeleteModal({
+  isOpen,
+  closeModal,
+  list,
+  task = null,
+}) {
   const { deleteTodoList, deleteTask } = useTodoListsContext();
 
   const handleConfirm = async () => {
@@ -11,7 +17,7 @@ export default function ConfirmDeleteModal({ isOpen, closeModal, list, task = nu
       if (task) {
         await deleteTask(list._id, task._id);
       } else {
-      await deleteTodoList(list._id);
+        await deleteTodoList(list._id);
       }
       closeModal();
     } catch (error) {
@@ -24,7 +30,6 @@ export default function ConfirmDeleteModal({ isOpen, closeModal, list, task = nu
   return (
     <Portal isOpen={isOpen}>
       <div className="bg-white rounded-lg shadow-xl w-[400px] max-w-[95vw] text-center relative p-6">
-
         <div className="flex justify-center mb-4">
           <div className="w-16 h-16 flex items-center justify-center">
             <CircleX className="text-[#ff2e63] w-50 h-50" />
@@ -33,17 +38,14 @@ export default function ConfirmDeleteModal({ isOpen, closeModal, list, task = nu
 
         <h2 className="text-2xl font-semibold mb-2">Are you sure?</h2>
         <p className="text-gray-500 mb-6">
-          Do you really want to delete <strong>{task ? task.taskName : list.listName}</strong>?<br />
+          Do you really want to delete{" "}
+          <strong>{task ? task.taskName : list.listName}</strong>?<br />
           This process cannot be undone.
         </p>
 
         <div className="flex justify-center gap-4">
-          <button
-            onClick={closeModal}
-            className="px-6 py-2 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 transition cursor-pointer"
-          >
-            Cancel
-          </button>
+          <ModalCancelButton onClick={closeModal} />
+
           <button
             onClick={() => handleConfirm()}
             className="px-6 py-2 rounded-md bg-[#ff2e63] text-white hover:bg-[#e02457] transition cursor-pointer"
