@@ -6,7 +6,7 @@ import SubtaskItem from "./SubtaskItem";
 import NewSubtaskModal from "@/components/ui/NewTaskModal";
 
 export default function SubtaskDropdownSection({ task, list }) {
-  const { deleteSubtask, editSubtask } =
+  const { editSubtask } =
     useTodoListsContext();
   const [showModal, setShowModal] = useState(false);
 
