@@ -1,32 +1,18 @@
-import {
-  CalendarClock,
-  Trash2,
-  ChevronDown,
-  ChevronRight,
-  Pencil,
-} from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, Pencil } from "lucide-react";
 import { useState } from "react";
-import SubtaskModal from "@/components/ui/SubtaskSection";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import TaskModal from "./TaskModal";
+import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";
+import TaskOverviewModal from "./TaskOverviewModal";
 
 export default function UserTask({ task, onToggle, list }) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
-  const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
-
-  const [isEditModalOpen, setisEditModalOpen] = useState(false);
-  const openEditModal = () => setisEditModalOpen(true);
-  const closeEditModal = () => setisEditModalOpen(false);
-
-  const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
-  const openDeleteModal = () => setIsDeleteModelOpen(true);
-  const closeDeleteModal = () => setIsDeleteModelOpen(false);
+  const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
+  const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
   const toggleSubtaskModal = () => {
-    setIsSubtaskModalOpen((prev) => !prev);
+    setSubtaskDropdownOpen((prev) => !prev);
   };
 
   const handleToggle = () => {
@@ -62,27 +48,21 @@ export default function UserTask({ task, onToggle, list }) {
               onClick={toggleSubtaskModal}
               className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
             >
-              {isSubtaskModalOpen ? (
+              {isSubtaskDropdownOpen ? (
                 <ChevronDown size={18} />
               ) : (
                 <ChevronRight size={18} />
               )}
               <span>Subtasks</span>
             </button>
-            <button onClick={openEditModal}>
+            <button onClick={() => setisOverviewModalOpen(true)}>
               <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
-            <button
-              onClick={openDeleteModal}
-              className="text-red-400 hover:text-red-600 cursor-pointer"
-            >
-              <Trash2 size={16} />
-            </button>
-            <TaskModal
-              isOpen={isEditModalOpen}
-              closeModal={closeEditModal}
+            <TaskOverviewModal
+              isOpen={isOverviewModalOpen}
+              closeModal={() => setisOverviewModalOpen(false)}
               list={list}
-              taskToEdit={task}
+              task={task}
             />
           </div>
         </div>
@@ -103,21 +83,15 @@ export default function UserTask({ task, onToggle, list }) {
           </div>
         </div>
 
-        {isSubtaskModalOpen && (
-          <SubtaskModal
+        {isSubtaskDropdownOpen && (
+          <SubtaskDropdownSection
             task={task}
-            isOpen={isSubtaskModalOpen}
+            isOpen={isSubtaskDropdownOpen}
             closeModal={toggleSubtaskModal}
             list={list}
           />
         )}
       </div>
-      <ConfirmDeleteModal
-        isOpen={isDeleteModalOpen}
-        closeModal={closeDeleteModal}
-        list={list}
-        task={task}
-      />
     </div>
   );
 }

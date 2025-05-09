@@ -3,15 +3,15 @@
 import formatDate from "@/lib/formatDate";
 import { CalendarClock, ChevronDown, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
-import SubtaskModal from "@/components/ui/SubtaskSection";
+import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
 
 export default function CanvasTask({ task, list }) {
-  const [isSubtaskModalOpen, setIsSubtaskModalOpen] = useState(false);
+  const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
 
   const toggleSubtaskModal = () => {
-    setIsSubtaskModalOpen((prev) => !prev);
+    setSubtaskDropdownOpen((prev) => !prev);
   };
 
   return (
@@ -40,7 +40,7 @@ export default function CanvasTask({ task, list }) {
             onClick={toggleSubtaskModal}
             className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
           >
-            {isSubtaskModalOpen ? (
+            {isSubtaskDropdownOpen ? (
               <ChevronDown size={18} />
             ) : (
               <ChevronRight size={18} />
@@ -61,11 +61,11 @@ export default function CanvasTask({ task, list }) {
         </div>
       </div>
 
-      {isSubtaskModalOpen && (
-        <SubtaskModal
+      {isSubtaskDropdownOpen && (
+        <SubtaskDropdownSection
           task={task}
           list={list}
-          isOpen={isSubtaskModalOpen}
+          isOpen={isSubtaskDropdownOpen}
           closeModal={toggleSubtaskModal}
         />
       )}
