@@ -84,20 +84,7 @@ export default function CalendarPage() {
       console.error("Error updating event:", error);
     }
   };
-   
-  // Temporary function to log event details for debugging
-  const handleEventClick = (info) => {
-    const { event } = info;
-    console.log("Event Details:", {
-      title: event.title,
-      start: event.start,
-      end: event.end,
-      isSubtask: event.extendedProps.isSubtask,
-      listId: event.extendedProps.listId,
-      taskId: event.extendedProps.taskId,
-      subtaskId: event.extendedProps.subtaskId,
-    });
-  };
+
 
   // Function to handle event resizing
   const handleEventResize = async (info) => {
@@ -247,7 +234,6 @@ export default function CalendarPage() {
             eventDisplay="list-item"
             // Handle drag-and-drop
             eventDrop={handleEventDrop} 
-            eventClick={handleEventClick} 
             eventResize={handleEventResize}
             eventResizableFromStart={true}
           />
