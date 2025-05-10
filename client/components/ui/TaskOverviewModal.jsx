@@ -89,14 +89,14 @@ export default function NewTaskModal({
               className="text-blue-500 hover:text-blue-700"
               title="Edit"
             >
-              <Pencil size={16} />
+              <Pencil size={20} />
             </button>
             <button
               onClick={() => setIsDeleteModelOpen(true)}
               className="text-red-400 hover:text-red-600 cursor-pointer"
               title="Delete"
             >
-              <Trash2 size={16} />
+              <Trash2 size={20} />
             </button>
           </div>
         </div>
