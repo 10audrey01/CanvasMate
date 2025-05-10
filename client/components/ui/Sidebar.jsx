@@ -188,9 +188,9 @@ export function Sidebar({
             duration: 0.3,
             ease: "easeInOut",
           }}
-          className="space-y-2 max-h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar"
+          className="space-y-2"
         >
-          <div>
+          <div className="max-h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar">
             {lists.map((list) => {
               return (
                 <div
