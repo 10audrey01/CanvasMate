@@ -66,13 +66,21 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
       {isOpen && (
         <Portal>
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+            onClick={resetAndCloseForm} // Overlay click closes modal
           >
-            <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
+            <motion.div
+              className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
+            >
               {/* Header */}
               <div className="p-6 border-b">
                 <h2 className="text-2xl font-bold">
@@ -134,14 +142,14 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                     </span>
                   </div>
                   <textarea
-                    className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 "
-                    placeholder={"Enter task description"}
+                    className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
+                    placeholder="Enter task description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
                 </div>
 
-                {/* Scheduling Time */}
+                {/* Scheduled Time */}
                 <div className="space-y-2">
                   <div className="text-sm font-semibold mb-1">
                     Scheduled Time To Work On
@@ -175,7 +183,6 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               {/* Footer */}
               <div className="p-6 border-t flex justify-end gap-2">
                 <ModalCancelButton onClick={resetAndCloseForm} />
-
                 <ModalSubmitButton
                   name={"Add Task"}
                   onClick={handleSubmit}
@@ -186,7 +193,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                   }
                 />
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </Portal>
       )}

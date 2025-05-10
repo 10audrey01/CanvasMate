@@ -1,5 +1,4 @@
-import { useDragContext } from "@/contexts/DragContext";
-import { CalendarClock, ChevronRight, Pencil } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
@@ -8,6 +7,7 @@ import Badge from "@/components/ui/Badge";
 import { motion } from "framer-motion";
 import TaskCheckbox from "./TaskCheckbox";
 import TaskOverviewModal from "./TaskOverviewModal";
+import { useDragContext } from "@/contexts/DragContext";
 
 export default function UserTask({ task, onToggle, list }) {
   const { isDragging } = useDragContext();
@@ -61,7 +61,7 @@ export default function UserTask({ task, onToggle, list }) {
               <span className="ml-1">Subtasks</span>
             </motion.button>
             <button onClick={() => setisOverviewModalOpen(true)}>
-              <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
+              <Info className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
             <TaskOverviewModal
               isOpen={isOverviewModalOpen}
