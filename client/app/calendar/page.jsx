@@ -37,6 +37,17 @@ export default function CalendarPage() {
   const handleAddTodoList = async (listName) => {
     try {
       await addTodoList(listName);
+      // Show a success message
+      toast.success("List added successfully! You can add tasks in the tasks page.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
     } catch (error) {
       console.error("Error adding todo list:", error);
     }
