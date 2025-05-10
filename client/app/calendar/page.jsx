@@ -157,6 +157,7 @@ export default function CalendarPage() {
             color: list.colour,
             extendedProps: {
               isSubtask: false,
+              isScheduledTime: false,
               isCanvasTask: task.type === "canvas",
               listId: list._id,
               taskId: task._id,
