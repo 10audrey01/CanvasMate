@@ -1,4 +1,4 @@
-import { CalendarClock, Pencil } from "lucide-react";
+import { CalendarClock, Trash2, Info } from "lucide-react";
 import { useState } from "react";
 import DateBadge from "./Badge";
 import PriorityBadge from "./PriorityBadge";
@@ -7,7 +7,6 @@ import SubtaskOverviewModal from "./TaskOverviewModal";
 import { motion } from "framer-motion";
 import { useDragContext } from "@/contexts/DragContext";
 import TaskCheckbox from "./TaskCheckbox";
-import { sub } from "date-fns";
 
 export default function SubtaskItem({ subtask, onToggle, list, task }) {
   const { isDragging } = useDragContext();
@@ -15,9 +14,8 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
   const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
   const handleTaskToggle = () => {
-    const newCompletedValue = !isCompleted;
-    setIsCompleted(newCompletedValue);
-    onToggle(subtask, newCompletedValue);
+    setIsCompleted(!isCompleted);
+    onToggle(subtask, isCompleted);
   };
 
   return (
@@ -35,7 +33,7 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
           />
         </div>
         <button onClick={() => setisOverviewModalOpen(true)}>
-          <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600" />
+          <Info className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600" />
         </button>
       </div>
       <div className="flex gap-2 flex-wrap mt-1">
