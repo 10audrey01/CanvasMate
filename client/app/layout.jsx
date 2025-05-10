@@ -1,6 +1,5 @@
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
-import NavBar from "@/components/ui/NavBar";
 import NavBarWrapper from "@/components/ui/NavBarWrapper";
 import { AuthContextProvider } from "@/contexts/AuthContext";
 import { TodoListsProvider } from "@/contexts/TodoListContext";

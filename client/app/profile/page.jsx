@@ -36,7 +36,7 @@ export default function ProfilePage() {
 
   return (
     <ProtectedUserRoute>
-      <div className="bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 p-8 min-h-screen flex flex-col justify-center items-center">
+      <div className="p-8 min-h-screen flex flex-col justify-center items-center">
         <div className="text-white w-full max-w-2xl p-6 rounded-2xl shadow-lg bg-white/20">
           <h1 className="text-4xl font-bold mb-6 text-center">
             <FaUser className="inline mr-2 text-3xl" />
@@ -72,7 +72,11 @@ export default function ProfilePage() {
               </div>
             </div>
           ) : (
-            !error && <p className="text-center text-lg animate-pulse">Loading user data...</p>
+            !error && (
+              <p className="text-center text-lg animate-pulse">
+                Loading user data...
+              </p>
+            )
           )}
         </div>
       </div>

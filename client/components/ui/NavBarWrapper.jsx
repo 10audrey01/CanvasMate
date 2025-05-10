@@ -9,7 +9,7 @@ export default function NavBarWrapper({ children }) {
   const shouldShowNavBar = !hideNavOnRoutes.includes(pathname);
 
   return (
-    <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
+    <main className="min-h-screen flex flex-col">
       {shouldShowNavBar && <NavBar />}
       {children}
     </main>
