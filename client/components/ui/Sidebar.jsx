@@ -60,7 +60,7 @@ export function Sidebar({
   };
 
   return (
-    <div className="w-64 min-w-64 h-full">
+    <div className="w-64 min-w-64 h-full overflow-hidden">
       {/* View mode selector: Allows users to filter tasks by date (disabled in calendar view). */}
       <div className="p-4 pb-0">
         <div className="rounded-md">
@@ -188,8 +188,7 @@ export function Sidebar({
             duration: 0.3,
             ease: "easeInOut",
           }}
-          className="space-y-2"
-          style={{ overflow: "hidden" }}
+          className="space-y-2 max-h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar"
         >
           <div>
             {lists.map((list) => {
