@@ -19,24 +19,26 @@ export default function RootLayout({ children }) {
         <AuthContextProvider>
           <TodoListsProvider>
             <DragProvider>
-              <main
-                className="min-h-screen flex flex-col"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #6b4fcc 0%, #5f43b2 40%, #4a3590 100%)",
-                }}
-              >
-                <NavBarWrapper>{children}</NavBarWrapper>
-              </main>
-              <ToastContainer
-                position="top-right"
-                autoClose={3000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick
-                pauseOnHover
-                draggable
-              />
+              <ThemeProvider>
+                <main
+                  className="min-h-screen flex flex-col"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #6b4fcc 0%, #5f43b2 40%, #4a3590 100%)",
+                  }}
+                >
+                  <NavBarWrapper>{children}</NavBarWrapper>
+                </main>
+                <ToastContainer
+                  position="top-right"
+                  autoClose={3000}
+                  hideProgressBar={false}
+                  newestOnTop={false}
+                  closeOnClick
+                  pauseOnHover
+                  draggable
+                />
+              </ThemeProvider>
             </DragProvider>
           </TodoListsProvider>
         </AuthContextProvider>
