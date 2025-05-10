@@ -46,26 +46,24 @@ export default function NewTaskModal({
     setStartDateTime(item.startTime ? dayjs(item.startTime) : null);
     setEndDateTime(item.endTime ? dayjs(item.endTime) : null);
     setDescription(item.description ?? "");
-    setIsEditing(false); // Always start in view mode
+    setIsEditing(false); 
   }, [isOpen, task, subtask]);
 
   if (!isOpen) return null;
 
   const handleOverlayClick = () => {
-    // Close the modal only if the user is not editing
     if (!isEditing) {
       closeModal();
     }
   };
 
   const handleModalClick = (event) => {
-    // Prevent clicks inside the modal from propagating to the overlay
     event.stopPropagation();
   };
 
   const handleSubmit = async () => {
     if (!taskName.trim()) {
-      setTaskNameError("Task name is required."); // Display error if empty
+      setTaskNameError("Task name is required."); 
       return;
     }
     setTaskNameError("");
@@ -97,12 +95,12 @@ export default function NewTaskModal({
       {/* Full-Screen Overlay */}
       <div
         className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-        onClick={handleOverlayClick} // Handle clicks on the overlay
+        onClick={handleOverlayClick} 
       >
         {/* Modal */}
         <div
           className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
-          onClick={handleModalClick} // Prevent clicks inside the modal from closing it
+          onClick={handleModalClick} 
         >
           {/* Header */}
           <div className="p-6 border-b flex justify-between items-center">
