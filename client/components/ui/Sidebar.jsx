@@ -60,7 +60,7 @@ export function Sidebar({
   };
 
   return (
-    <div className="w-64 min-w-64 h-full overflow-hidden">
+    <div className="w-64 min-w-64 h-full">
       {/* View mode selector: Allows users to filter tasks by date (disabled in calendar view). */}
       <div className="p-4 pb-0">
         <div className="rounded-md">
@@ -155,117 +155,116 @@ export function Sidebar({
       </div>
 
       {/* Lists dropdown section: Displays all task lists and allows users to add or delete lists. */}
-      <div className="p-4 pt-2">
-        <div className="flex items-center mb-4 mt-2 pt-2 border-t border-gray-700">
+      <div className="p-4 pt-2 max-h-155 flex flex-col h-full">
+      {/* Lists header (fixed) */}
+      <div className="flex items-center mb-4 mt-2 pt-2 border-t border-gray-700">
           <div className="w-full">
-            <motion.button
+          <motion.button
               initial={false}
               onClick={toggleIsCollapsed}
               className="text-white cursor-pointer flex items-center justify-between w-full"
               whileHover={{ color: "#3b82f6" }}
               transition={{ duration: 0.3 }}
-            >
+          >
               <span>Lists</span>
               <motion.div
-                initial={false}
-                animate={{ rotate: isCollapsed ? 180 : 0 }}
-                transition={{ duration: 0.3 }}
+              initial={false}
+              animate={{ rotate: isCollapsed ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
               >
-                <ChevronUp size={18} />
+              <ChevronUp size={18} />
               </motion.div>
-            </motion.button>
+          </motion.button>
           </div>
-        </div>
+      </div>
 
-        {/* {!isCollapsed && ( */}
-        <motion.div
+      {/* {!isCollapsed && ( */}
+      <motion.div
           initial={false}
           animate={{
-            height: isCollapsed ? 0 : "auto",
-            opacity: isCollapsed ? 0 : 1,
+          height: isCollapsed ? 0 : "auto",
+          opacity: isCollapsed ? 0 : 1,
           }}
           transition={{
-            duration: 0.3,
-            ease: "easeInOut",
+          duration: 0.3,
+          ease: "easeInOut",
           }}
-          className="space-y-2"
-        >
-          <div className="max-h-[calc(100vh-300px)] overflow-y-auto hide-scrollbar">
-            {lists.map((list) => {
-              return (
-                <div
-                  key={list._id}
-                  className="flex items-center justify-between mb-1"
-                >
-                  <div className="flex items-center gap-2 flex-1 overflow-hidden">
-                    <input
-                      type="checkbox"
-                      id={list._id}
-                      checked={list.isViewing}
-                      onChange={() => handleToggleViewing(list)}
-                      className="w-3 h-3 rounded border-gray-300 text-white focus:ring-gray-500"
-                    />
-                    <label
-                      htmlFor={list._id}
-                      className="text-sm cursor-pointer text-white"
-                    >
-                      {list.listName}
-                    </label>
-                  </div>
-                  {list.type === "custom" && (
-                    <div>
-                      <button
-                        onClick={() => openModal()}
-                        className="text-red-400 hover:text-red-600 cursor-pointer"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                      <ConfirmDeleteModal
-                        isOpen={isDeleteModalOpen}
-                        closeModal={closeModal}
-                        list={list}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          className="overflow-y-auto hide-scrollbar flex-1 space-y-2"
+      >
+          {lists.map((list) => (
+          <div
+              key={list._id}
+              className="flex items-center justify-between mb-1"
+          >
+              <div className="flex items-center gap-2 flex-1 overflow-hidden">
+              <input
+                  type="checkbox"
+                  id={list._id}
+                  checked={list.isViewing}
+                  onChange={() => handleToggleViewing(list)}
+                  className="w-3 h-3 rounded border-gray-300 text-white focus:ring-gray-500"
+              />
+              <label
+                  htmlFor={list._id}
+                  className="text-sm cursor-pointer text-white"
+              >
+                  {list.listName}
+              </label>
+              </div>
+              {list.type === "custom" && (
+              <div>
+                  <button
+                  onClick={() => openModal()}
+                  className="text-red-400 hover:text-red-600 cursor-pointer"
+                  >
+                  <Trash2 size={16} />
+                  </button>
+                  <ConfirmDeleteModal
+                  isOpen={isDeleteModalOpen}
+                  closeModal={closeModal}
+                  list={list}
+                  />
+              </div>
+              )}
+          </div>
+          ))}
 
-            {isAddingList ? (
+          <div className="w-full h-full flex flex-col gap-4 mt-4">
+          {isAddingList ? (
               <div className="flex items-center gap-2 mt-2">
-                <input
+              <input
                   type="text"
                   value={newListName}
                   onChange={(e) => setNewListName(e.target.value)}
                   placeholder="List name"
                   className="w-full p-1 rounded text-sm text-white"
-                />
-                <button
+              />
+              <button
                   onClick={confirmAddList}
                   className="text-green-400 hover:text-green-600 cursor-pointer"
-                >
+              >
                   <Check className="w-4 h-4" />
-                </button>
-                <button
+              </button>
+              <button
                   onClick={cancelAddList}
                   className="text-red-400 hover:text-red-600 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={addNewList}
-                className="flex items-center gap-2 text-sm text-white hover:text-gray-300 mt-2 w-full cursor-pointer"
               >
-                <Plus className="h-4 w-4" />
-                Create new list
+                  <X className="w-4 h-4" />
               </button>
-            )}
+              </div>
+          ) : (
+             <button
+              onClick={addNewList}
+              className="flex items-center gap-2 text-sm text-white hover:text-gray-300 mt-2 w-full cursor-pointer"
+              >
+              <Plus className="h-4 w-4" />
+              Create new list
+              </button>
+          )}
           </div>
-        </motion.div>
-        {/* )} */}
+      </motion.div>
       </div>
+
     </div>
   );
 }
