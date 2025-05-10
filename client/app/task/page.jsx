@@ -197,8 +197,8 @@ export default function TasksPage() {
   return (
     <ProtectedUserRoute>
       {isLoading ? (
-        <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
-          <ClipLoader color="#ffffff" size={50} />
+        <div className="flex flex-col min-h-[65vh] items-center justify-center text-white">
+          <ClipLoader color="#ffffff" size={75} />
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center h-screen text-white">
@@ -206,7 +206,7 @@ export default function TasksPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-4 p-6">
-          <div className="flex gap-4 overflow-x-auto custom-scrollbar overflow-y-hidden">
+          <div className="flex gap-4 overflow-x-auto custom-scrollbar overflow-y-hidden pb-6">
             <TaskSidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
