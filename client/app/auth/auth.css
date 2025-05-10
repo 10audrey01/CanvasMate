@@ -2,8 +2,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 100px;
+  justify-content: center;
+  min-height: 100vh;
   color: black;
+  padding: 0;
+}
+
+.auth__container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  justify-content: center;
 }
 
 .auth__form {
