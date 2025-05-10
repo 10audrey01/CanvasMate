@@ -202,6 +202,7 @@ export default function NewTaskModal({
               </h3>
               {isEditing ? (
                 <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
+                  <div className="flex-1">
                   <ModalDatePicker
                     name="Start"
                     placeholder="Select Start"
@@ -209,6 +210,8 @@ export default function NewTaskModal({
                     onChange={(value) => setStartDateTime(value)}
                     isWithPortal={true}
                   />
+                  </div>
+                  <div className="flex-1">
                   <ModalDatePicker
                     name="End"
                     placeholder="Select End"
@@ -216,6 +219,7 @@ export default function NewTaskModal({
                     onChange={(value) => setEndDateTime(value)}
                     isWithPortal={true}
                   />
+                  </div>
                 </div>
               ) : (
                 <div className="text-gray-700 space-y-1">
