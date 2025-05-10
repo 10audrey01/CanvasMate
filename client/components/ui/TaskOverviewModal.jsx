@@ -68,6 +68,7 @@ export default function TaskOverviewModal({
       } else {
         // Otherwise, we are editing a task
         await editTask(list._id, task._id, editedTask);
+        closeModal();
       }
     } catch (error) {
       console.error("Failed to edit task or subtask:", error);
