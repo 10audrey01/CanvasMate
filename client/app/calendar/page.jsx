@@ -13,15 +13,41 @@ import "react-toastify/dist/ReactToastify.css";
 
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { Sidebar } from "@/components/ui/Sidebar";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error, editTask, editSubtask } = useTodoListsContext();
+  const {
+    todoLists,
+    isLoading,
+    error,
+    editTask,
+    editSubtask,
+    editTodoList,
+    addTodoList,
+  } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
+  const [viewMode, setViewMode] = useState("all");
+
+  const handleAddTodoList = async (listName) => {
+    try {
+      await addTodoList(listName);
+    } catch (error) {
+      console.error("Error adding todo list:", error);
+    }
+  };
+
+  const handleToggleViewing = async (list) => {
+    try {
+      await editTodoList(list._id, { isViewing: !list.isViewing });
+    } catch (error) {
+      console.error("Error toggling viewing state:", error);
+    }
+  };
 
   // Function to handle event drag-and-drop
   const handleEventDrop = async (info) => {
@@ -188,31 +214,43 @@ export default function CalendarPage() {
     <ProtectedUserRoute>
       <div className="p-6">
         <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh]">
-          <FullCalendar
-            plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-            initialView="dayGridMonth"
-            events={events}
-            editable={true}
-            selectable={true}
-            headerToolbar={{
-              left: "prev,next today",
-              center: "title",
-              right: "dayGridMonth,timeGridWeek,timeGridDay",
-            }}
-            height="100%"
-            eventTimeFormat={{
-              hour: "numeric",
-              minute: "2-digit",
-              meridiem: "short",
-            }}
-            displayEventEnd={true}
-            eventDisplay="list-item"
-            // Handle drag-and-drop
-            eventDrop={handleEventDrop} 
-            eventClick={handleEventClick} 
-            eventResize={handleEventResize}
-            eventResizableFromStart={true}
-          />
+          <div className="flex gap-4 h-full">
+            <Sidebar
+              lists={todoLists}
+              handleToggleViewing={handleToggleViewing}
+              handleAddTodoList={handleAddTodoList}
+              viewMode={viewMode}
+              setViewMode={setViewMode}
+              pageType="calendar"
+            />
+            <div className="flex-1 h-full">
+              <FullCalendar
+                plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                initialView="dayGridMonth"
+                events={events}
+                editable={true}
+                selectable={true}
+                headerToolbar={{
+                  left: "prev,next today",
+                  center: "title",
+                  right: "dayGridMonth,timeGridWeek,timeGridDay",
+                }}
+                height="100%"
+                eventTimeFormat={{
+                  hour: "numeric",
+                  minute: "2-digit",
+                  meridiem: "short",
+                }}
+                displayEventEnd={true}
+                eventDisplay="list-item"
+                // Handle drag-and-drop
+                eventDrop={handleEventDrop} 
+                eventClick={handleEventClick} 
+                eventResize={handleEventResize}
+                eventResizableFromStart={true}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </ProtectedUserRoute>
