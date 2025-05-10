@@ -62,7 +62,16 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
   return (
     <Portal isOpen={isOpen}>
-      <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
+      {/* Full-Screen Overlay */}
+      <div
+        className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+        onClick={resetAndCloseForm} // Close modal when clicking on the overlay
+      >
+        {/* Modal */}
+        <div
+          className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+          onClick={(e) => e.stopPropagation()} // Prevent overlay click from closing modal
+        >
         {/* Header */}
         <div className="p-6 border-b">
           <h2 className="text-2xl font-bold">
@@ -174,6 +183,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
             }
           />
         </div>
+      </div>
       </div>
     </Portal>
   );
