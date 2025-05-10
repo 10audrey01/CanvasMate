@@ -29,6 +29,11 @@ export default function NewTaskModal({
   const { editTask, editSubtask } = useTodoListsContext();
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
   const [taskNameError, setTaskNameError] = useState("");
+  const subtasks = task?.subtasks || [];
+  const total = subtasks.length;
+  const completed = subtasks.filter((st) => st.completed).length;
+  const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
 
   useEffect(() => {
     if (!isOpen) return;
@@ -207,6 +212,23 @@ export default function NewTaskModal({
             )}
           </div>
         </div>
+
+        {/* Subtask Progress Indicator */}
+        {!subtask && total > 0 && (
+          <div className="px-6 pb-6 space-y-2">
+            <h3 className="text-sm font-semibold text-gray-700">Subtask Progress</h3>
+            <p className="text-sm text-gray-600">
+              {completed} of {total} completed ({progressPercent}%)
+            </p>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div
+                className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              ></div>
+            </div>
+          </div>
+        )}
+
 
         {/* Footer */}
         {isEditing && (
