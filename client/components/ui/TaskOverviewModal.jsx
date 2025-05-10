@@ -69,6 +69,19 @@ export default function NewTaskModal({
     event.stopPropagation();
   };
 
+  const handleCancelEditing = () => {
+    const item = subtask ?? task; 
+    if (item) {
+      setTaskName(item.name ?? item.taskName ?? ""); 
+      setPriority(item.priority ?? ""); 
+      setDueDate(item.dueDate ? dayjs(item.dueDate) : null); 
+      setStartDateTime(item.startTime ? dayjs(item.startTime) : null); 
+      setEndDateTime(item.endTime ? dayjs(item.endTime) : null); 
+      setDescription(item.description ?? ""); 
+    }
+    setIsEditing(false);
+  };
+
   const handleSubmit = async () => {
     if (!taskName.trim()) {
       setTaskNameError("Task name is required."); 
@@ -267,7 +280,7 @@ export default function NewTaskModal({
           {/* Footer */}
           {isEditing && (
             <div className="p-6 border-t flex justify-end gap-2">
-              <ModalCancelButton onClick={() => setIsEditing(false)} /> 
+              <ModalCancelButton onClick={handleCancelEditing} /> 
               <ModalSubmitButton
                 name={"Confirm"}
                 onClick={handleSubmit}
