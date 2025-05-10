@@ -9,6 +9,8 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import { ClipLoader } from "react-spinners";
+import { motion } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
 
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
@@ -18,7 +20,8 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error, editTask, editSubtask } = useTodoListsContext();
+  const { todoLists, isLoading, error, editTask, editSubtask } =
+    useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
@@ -29,7 +32,9 @@ export default function CalendarPage() {
 
     // Check if the event is a Canvas task
     if (event.extendedProps.isCanvasTask) {
-      toast.warning("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
+      toast.warning(
+        "This is a Canvas task. The due time cannot be changed unless it is updated on Canvas."
+      );
       // Revert the event to its original position
       info.revert();
       return;
@@ -38,11 +43,9 @@ export default function CalendarPage() {
     try {
       if (!event.extendedProps.isSubtask) {
         // Path 1: Task
-        await editTask(
-          event.extendedProps.listId,
-          event.extendedProps.taskId,
-          { dueDate: event.start }
-        );
+        await editTask(event.extendedProps.listId, event.extendedProps.taskId, {
+          dueDate: event.start,
+        });
       } else if (!event.extendedProps.isScheduledTime) {
         // Path 2: Subtask without scheduled time
         await editSubtask(
@@ -60,7 +63,6 @@ export default function CalendarPage() {
           {
             startTime: event.start,
             endTime: event.end,
-  
           }
         );
       }
@@ -68,14 +70,18 @@ export default function CalendarPage() {
       // Update the local state
       setEvents((prevEvents) =>
         prevEvents.map((e) =>
-          e.id === event.id && event.extendedProps.isScheduledTime && !event.start ? { ...e, start: event.start, end: event.end } : e
+          e.id === event.id &&
+          event.extendedProps.isScheduledTime &&
+          !event.start
+            ? { ...e, start: event.start, end: event.end }
+            : e
         )
       );
     } catch (error) {
       console.error("Error updating event:", error);
     }
   };
-   
+
   // Temporary function to log event details for debugging
   const handleEventClick = (info) => {
     const { event } = info;
@@ -118,7 +124,9 @@ export default function CalendarPage() {
       }
     } else {
       // Revert the event if resizing is not allowed
-      toast.warning("Due date timeslots for tasks are fixed and cannot be changed.");
+      toast.warning(
+        "Due date timeslots for tasks are fixed and cannot be changed."
+      );
       info.revert();
     }
   };
@@ -186,35 +194,55 @@ export default function CalendarPage() {
   // custom toolbar.
   return (
     <ProtectedUserRoute>
-      <div className="p-6">
-        <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh]">
-          <FullCalendar
-            plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-            initialView="dayGridMonth"
-            events={events}
-            editable={true}
-            selectable={true}
-            headerToolbar={{
-              left: "prev,next today",
-              center: "title",
-              right: "dayGridMonth,timeGridWeek,timeGridDay",
-            }}
-            height="100%"
-            eventTimeFormat={{
-              hour: "numeric",
-              minute: "2-digit",
-              meridiem: "short",
-            }}
-            displayEventEnd={true}
-            eventDisplay="list-item"
-            // Handle drag-and-drop
-            eventDrop={handleEventDrop} 
-            eventClick={handleEventClick} 
-            eventResize={handleEventResize}
-            eventResizableFromStart={true}
-          />
+      {isLoading ? (
+        <div className="flex flex-col min-h-[65vh] items-center justify-center text-white">
+          <ClipLoader color="#ffffff" size={75} />
         </div>
-      </div>
+      ) : error ? (
+        <div className="flex flex-col items-center justify-center h-screen text-white">
+          <h1>Error: {error.message}</h1>
+        </div>
+      ) : (
+        <div className="p-6 pr-12">
+          <motion.div
+            initial={{ opacity: 0, scale: 1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{
+              opacity: 0,
+              scale: 0.8,
+              transition: { duration: 0.4 },
+            }}
+            transition={{ duration: 0.2 }}
+            className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh] custom-scrollbar"
+          >
+            <FullCalendar
+              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+              initialView="dayGridMonth"
+              events={events}
+              editable={true}
+              selectable={true}
+              headerToolbar={{
+                left: "prev,next today",
+                center: "title",
+                right: "dayGridMonth,timeGridWeek,timeGridDay",
+              }}
+              height="100%"
+              eventTimeFormat={{
+                hour: "numeric",
+                minute: "2-digit",
+                meridiem: "short",
+              }}
+              displayEventEnd={true}
+              eventDisplay="list-item"
+              // Handle drag-and-drop
+              eventDrop={handleEventDrop}
+              eventClick={handleEventClick}
+              eventResize={handleEventResize}
+              eventResizableFromStart={true}
+            />
+          </motion.div>
+        </div>
+      )}
     </ProtectedUserRoute>
   );
 }
