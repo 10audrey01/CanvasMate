@@ -13,7 +13,12 @@ import NewTaskModal from "./NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 import { motion } from "framer-motion";
 
-export default function TaskList({ list, tasks, isLoadingTasks }) {
+export default function TaskList({
+  list,
+  tasks,
+  isLoadingTasks,
+  isAggregated,
+}) {
   // Keep a local state of tasks to manage and update tasks in the UI (moving in/out of completed section)
   const [taskList, setTaskList] = useState(tasks);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
@@ -28,7 +33,9 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
   // Update the task list so that when a task is toggled, it updates its completed status in the database
   const handleToggleTask = async (task, isCompleted) => {
     try {
-      await editTask(list._id, task._id, { completed: isCompleted });
+      // Use the task's listId property if it exists (for aggregated view), otherwise use the list's ID
+      const listId = task.originalListId || list._id;
+      await editTask(listId, task._id, { completed: isCompleted });
 
       // Update local state
       setTaskList((prev) =>
@@ -74,9 +81,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
   return (
     <div>
       <motion.div
-        whileHover={{
-          boxShadow: "0 0px 8px rgba(0, 0, 0, 0.5)",
-        }}
+        whileHover={{ boxShadow: "0 0px 8px rgba(0, 0, 0, 0.5)" }}
         style={{ border: `5px solid ${list.colour}` }}
         className="relative bg-white/20 backdrop-blur-md my-2 py-4 rounded-2xl text-center text-white min-w-80 w-[100%] h-[70vh]"
       >
@@ -89,7 +94,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
           <p>No tasks!</p>
         ) : (
           <div className="overflow-y-auto h-[80%] custom-scrollbar overflow-x-hidden">
-            <div className="min-h-0 p-2 ">
+            <div className="min-h-0 p-2">
               {taskList.map((task) => {
                 if (!task.completed) {
                   if (task.type === "canvas") {
@@ -107,6 +112,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
                     );
                   }
                 }
+                return null;
               })}
 
               <div className="relative bottom-0 left-0 flex flex-col my-5 ml-2">
@@ -115,15 +121,13 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
                   initial={false}
                   onClick={toggleCompleteSection}
                   className="text-sm text-white flex items-center cursor-pointer"
-                  whileHover={{ color: "#3b82f6" }} // Tailwind blue-500
+                  whileHover={{ color: "#3b82f6" }}
                   transition={{ duration: 0.3 }}
                 >
                   <motion.div
                     initial={false}
                     animate={{ rotate: isCompleteSectionOpen ? 90 : 0 }}
-                    transition={{
-                      duration: 0.3,
-                    }}
+                    transition={{ duration: 0.3 }}
                   >
                     <ChevronRight size={18} />
                   </motion.div>
@@ -137,10 +141,7 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
                     height: isCompleteSectionOpen ? "auto" : 0,
                     opacity: isCompleteSectionOpen ? 1 : 0,
                   }}
-                  transition={{
-                    duration: 0.3,
-                    ease: "easeInOut",
-                  }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
                   style={{ overflow: "hidden" }}
                 >
                   <CompleteTaskSection
@@ -153,35 +154,39 @@ export default function TaskList({ list, tasks, isLoadingTasks }) {
             </div>
           </div>
         )}
-        <div className="absolute bottom-0 left-0 flex justify-center m-5">
-          <ColorPicker
-            value={list.colour}
-            trigger="hover"
-            format="hex"
-            onChangeComplete={changeListColour}
-          >
-            <img
-              style={{ width: 32 }}
-              className="transition-transform duration-300 ease-in-out hover:scale-101 cursor-pointer"
-              alt="Colour Wheel Icon"
-              src="/colour-wheel.svg"
-            />
-          </ColorPicker>
-        </div>
-        <div className="absolute bottom-0 right-0 flex justify-center m-5">
-          <motion.button
-            className="text-white font-bold rounded-full flex items-center cursor-pointer "
-            onClick={openModal}
-            data-testid="add-task-button"
-            whileHover={{
-              scale: 1.05,
-            }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <CirclePlus size={32} />
-          </motion.button>
-        </div>
+
+        {!isAggregated && (
+          <>
+            <div className="absolute bottom-0 left-0 flex justify-center m-5">
+              <ColorPicker
+                value={list.colour}
+                trigger="hover"
+                format="hex"
+                onChangeComplete={changeListColour}
+              >
+                <img
+                  style={{ width: 32 }}
+                  className="transition-transform duration-300 ease-in-out hover:scale-101 cursor-pointer"
+                  alt="Colour Wheel Icon"
+                  src="/colour-wheel.svg"
+                />
+              </ColorPicker>
+            </div>
+            <div className="absolute bottom-0 right-0 flex justify-center m-5">
+              <motion.button
+                className="text-white font-bold rounded-full flex items-center cursor-pointer"
+                onClick={openModal}
+                data-testid="add-task-button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <CirclePlus size={32} />
+              </motion.button>
+            </div>
+          </>
+        )}
       </motion.div>
+
       <NewTaskModal
         isOpen={isTaskModalOpen}
         closeModal={closeModal}
