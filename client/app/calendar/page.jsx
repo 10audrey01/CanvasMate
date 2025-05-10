@@ -95,9 +95,10 @@ export default function CalendarPage() {
     const { event } = info;
 
     // Only handle resizing for subtasks with scheduled time
-    if (event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+    if (event.extendedProps.isScheduledTime) {
       try {
-        await editSubtask(
+        if (event.extendedProps.isSubtask){
+          await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
           event.extendedProps.subtaskId,
@@ -105,7 +106,17 @@ export default function CalendarPage() {
             startTime: event.start,
             endTime: event.end,
           }
-        );
+          );
+        } else {
+          await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+          );
+        }
 
         // Update the local state
         setEvents((prevEvents) =>
