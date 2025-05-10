@@ -229,7 +229,7 @@ export function Sidebar({
           </div>
           ))}
 
-          <div className="w-full h-full flex flex-col gap-4 mt-4">
+          <div>
           {isAddingList ? (
               <div className="flex items-center gap-2 mt-2">
               <input
