@@ -70,10 +70,10 @@ export default function SignInPage() {
         >
           Sign In
         </button>
-        <span className="auth__register">
-          Don&apos;t have an account?{" "}
+        <div className="auth__register">
+          <p>Don&apos;t have an account?</p>
           <Link href="/auth/register">Register here</Link>
-        </span>
+        </div>
         {error && <div className="error">{error}</div>}
       </form>
     </main>
