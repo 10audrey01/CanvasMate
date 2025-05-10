@@ -83,7 +83,9 @@ export default function useTodoLists() {
       );
 
       // Update state with the returned todoLists
-      setTodoLists(response.data.todoLists);
+      if (!("position" in updatedFields)) {
+        setTodoLists(response.data.todoLists);
+      }
     } catch (err) {
       console.error("Error updating list:", err);
       setError(err);
@@ -98,7 +100,7 @@ export default function useTodoLists() {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
-          data: { listId }
+          data: { listId },
         }
       );
 
@@ -137,8 +139,6 @@ export default function useTodoLists() {
     }
   }
 
-
-
   async function editTask(listId, taskId, updatedFields) {
     try {
       const response = await axios.patch(
@@ -171,7 +171,7 @@ export default function useTodoLists() {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
-          data: { listId, taskId }
+          data: { listId, taskId },
         }
       );
 
@@ -195,9 +195,11 @@ export default function useTodoLists() {
       const response = await axios.put(
         `${API_BASE_URL}/api/users/todoLists/tasks`,
         {
-          listId, taskId, subtask: {
+          listId,
+          taskId,
+          subtask: {
             ...subtask,
-          }
+          },
         },
         {
           headers: {
@@ -223,7 +225,7 @@ export default function useTodoLists() {
           taskId,
           subtaskId,
           updatedFields: {
-            ...updatedFields, 
+            ...updatedFields,
           },
         },
         {
@@ -260,8 +262,6 @@ export default function useTodoLists() {
       setError(err);
     }
   }
-
-
 
   useEffect(() => {
     if (user) {
