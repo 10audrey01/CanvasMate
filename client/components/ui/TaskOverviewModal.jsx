@@ -84,7 +84,7 @@ export default function NewTaskModal({
       } else {
         await editTask(list._id, task._id, editedTask);
       }
-      closeModal();
+      setIsEditing(false);
     } catch (error) {
       console.error("Failed to edit task or subtask:", error);
     }
@@ -255,7 +255,7 @@ export default function NewTaskModal({
           {/* Footer */}
           {isEditing && (
             <div className="p-6 border-t flex justify-end gap-2">
-              <ModalCancelButton onClick={() => closeModal()} />
+              <ModalCancelButton onClick={() => setIsEditing(false)} /> 
               <ModalSubmitButton
                 name={"Confirm"}
                 onClick={handleSubmit}
