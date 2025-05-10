@@ -5,12 +5,13 @@ import { ChevronUp, Plus, X, Check, Calendar, Trash2 } from "lucide-react";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import { useState } from "react";
 
-export function TaskSidebar({
+export function Sidebar({
   lists,
   handleToggleViewing,
   handleAddTodoList,
   viewMode,
   setViewMode,
+  pageType,
 }) {
   const [collapsed, setCollapsed] = React.useState(false);
   const [isAddingList, setIsAddingList] = React.useState(false);
@@ -48,8 +49,8 @@ export function TaskSidebar({
       <div className="p-4 pb-0">
         <div className="rounded-md">
           <div className="flex items-center mb-2">
-            <Calendar className="h-4 w-4 text-gray-300 mr-2" />
-            <h3 className="text-sm text-gray-300 font-medium">
+            <Calendar className={`h-4 w-4 ${pageType === 'calendar' ? 'text-gray-500' : 'text-gray-300'} mr-2`} />
+            <h3 className={`text-sm ${pageType === 'calendar' ? 'text-gray-500' : 'text-gray-300'} font-medium`}>
               Filter by date
             </h3>
           </div>
@@ -62,11 +63,12 @@ export function TaskSidebar({
                 value="all"
                 checked={viewMode === "all"}
                 onChange={() => setViewMode("all")}
-                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+                disabled={pageType === 'calendar'}
+                className={`w-4 h-4 ${pageType === 'calendar' ? 'text-gray-500 bg-gray-500' : 'text-blue-600 bg-gray-700'} border-gray-600 focus:ring-blue-600`}
               />
               <label
                 htmlFor="all-tasks"
-                className="ml-2 text-sm text-white cursor-pointer"
+                className={`ml-2 text-sm ${pageType === 'calendar' ? 'text-gray-500 cursor-not-allowed' : 'text-white cursor-pointer'}`}
               >
                 All tasks
               </label>
@@ -79,11 +81,12 @@ export function TaskSidebar({
                 value="daily"
                 checked={viewMode === "daily"}
                 onChange={() => setViewMode("daily")}
-                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+                disabled={pageType === 'calendar'}
+                className={`w-4 h-4 ${pageType === 'calendar' ? 'text-gray-500 bg-gray-500' : 'text-blue-600 bg-gray-700'} border-gray-600 focus:ring-blue-600`}
               />
               <label
                 htmlFor="due-today"
-                className="ml-2 text-sm text-white cursor-pointer"
+                className={`ml-2 text-sm ${pageType === 'calendar' ? 'text-gray-500 cursor-not-allowed' : 'text-white cursor-pointer'}`}
               >
                 Due today
               </label>
@@ -96,11 +99,12 @@ export function TaskSidebar({
                 value="weekly"
                 checked={viewMode === "weekly"}
                 onChange={() => setViewMode("weekly")}
-                className="w-4 h-4 text-blue-600 bg-gray-700 border-gray-600 focus:ring-blue-600"
+                disabled={pageType === 'calendar'}
+                className={`w-4 h-4 ${pageType === 'calendar' ? 'text-gray-500 bg-gray-500' : 'text-blue-600 bg-gray-700'} border-gray-600 focus:ring-blue-600`}
               />
               <label
                 htmlFor="due-this-week"
-                className="ml-2 text-sm text-white cursor-pointer"
+                className={`ml-2 text-sm ${pageType === 'calendar' ? 'text-gray-500 cursor-not-allowed' : 'text-white cursor-pointer'}`}
               >
                 Due this week
               </label>

@@ -5,7 +5,7 @@ import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { TaskSidebar } from "@/components/ui/TasksSidebar";
+import { Sidebar } from "@/components/ui/Sidebar";
 import { useState } from "react";
 import {
   DndContext,
@@ -198,7 +198,7 @@ export default function TasksPage() {
       ) : (
         <div className="flex flex-col gap-4 p-6">
           <div className="flex gap-4 overflow-x-auto custom-scrollbar">
-            <TaskSidebar
+            <Sidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
               handleAddTodoList={handleAddTodoList}
