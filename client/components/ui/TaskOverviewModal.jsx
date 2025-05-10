@@ -222,7 +222,10 @@ export default function NewTaskModal({
             </p>
             <div className="w-full bg-gray-200 rounded-full h-2">
               <div
-                className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                className={`h-2 rounded-full transition-all duration-300 
+          ${progressPercent <= 30 ? 'bg-red-500' : ''} 
+          ${progressPercent > 30 && progressPercent <= 70 ? 'bg-yellow-500' : ''} 
+          ${progressPercent > 70 ? 'bg-green-500' : ''}`}
                 style={{ width: `${progressPercent}%` }}
               ></div>
             </div>
