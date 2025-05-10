@@ -45,7 +45,9 @@ export default function CalendarPage() {
   // Function to handle toggling the viewing state of a todo list
   const handleToggleViewing = async (list) => {
     try {
-      await editTodoList(list._id, { isViewing: !list.isViewing });
+      // Toggle the isViewing state of the list
+      const updatedList = { ...list, isViewing: !list.isViewing };
+      await editTodoList(list._id, { isViewing: updatedList.isViewing });
     } catch (error) {
       console.error("Error toggling viewing state:", error);
     }
@@ -156,54 +158,56 @@ export default function CalendarPage() {
   // the todoLists, isLoading, or error values change.
   useEffect(() => {
     if (!isLoading && !error) {
-      const formattedEvents = todoLists.flatMap((list) =>
-        list.tasks.flatMap((task) => [
-          {
-            title: task.taskName,
-            start: task.dueDate,
-            end: task.dueDate,
-            color: list.colour,
-            extendedProps: {
-              isSubtask: false,
-              isCanvasTask: task.type === "canvas",
-              listId: list._id,
-              taskId: task._id,
-            },
-          },
-          ...task.subtasks.flatMap((subtask) => [
+      const formattedEvents = todoLists
+        .filter((list) => list.isViewing) // Only include lists where isViewing is true
+        .flatMap((list) =>
+          list.tasks.flatMap((task) => [
             {
-              title: subtask.name,
-              start: subtask.dueDate,
-              end: subtask.dueDate,
+              title: task.taskName,
+              start: task.dueDate,
+              end: task.dueDate,
               color: list.colour,
               extendedProps: {
-                isSubtask: true,
-                isScheduledTime: false,
+                isSubtask: false,
+                isCanvasTask: task.type === "canvas",
                 listId: list._id,
                 taskId: task._id,
-                subtaskId: subtask._id,
               },
             },
-            ...(subtask.startTime && subtask.endTime
-              ? [
-                  {
-                    title: `${subtask.name} - Scheduled Time`,
-                    start: subtask.startTime,
-                    end: subtask.endTime,
-                    color: list.colour,
-                    extendedProps: {
-                      isSubtask: true,
-                      isScheduledTime: true,
-                      listId: list._id,
-                      taskId: task._id,
-                      subtaskId: subtask._id,
+            ...task.subtasks.flatMap((subtask) => [
+              {
+                title: subtask.name,
+                start: subtask.dueDate,
+                end: subtask.dueDate,
+                color: list.colour,
+                extendedProps: {
+                  isSubtask: true,
+                  isScheduledTime: false,
+                  listId: list._id,
+                  taskId: task._id,
+                  subtaskId: subtask._id,
+                },
+              },
+              ...(subtask.startTime && subtask.endTime
+                ? [
+                    {
+                      title: `${subtask.name} - Scheduled Time`,
+                      start: subtask.startTime,
+                      end: subtask.endTime,
+                      color: list.colour,
+                      extendedProps: {
+                        isSubtask: true,
+                        isScheduledTime: true,
+                        listId: list._id,
+                        taskId: task._id,
+                        subtaskId: subtask._id,
+                      },
                     },
-                  },
-                ]
-              : []),
-          ]),
-        ])
-      );
+                  ]
+                : []),
+            ]),
+          ])
+        );
       setEvents(formattedEvents);
     }
   }, [todoLists, isLoading, error]);
