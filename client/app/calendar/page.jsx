@@ -157,6 +157,9 @@ export default function CalendarPage() {
                   start: task.startTime,
                   end: task.endTime,
                   color: list.colour,
+                  ...(new Date(task.endTime) - new Date(task.startTime) > 86400000
+                    ? { display: "block" }
+                    : {}),
                   extendedProps: {
                     isSubtask: false,
                     isCanvasTask: task.type === "canvas",
@@ -188,6 +191,9 @@ export default function CalendarPage() {
                     start: subtask.startTime,
                     end: subtask.endTime,
                     color: list.colour,
+                    ...(new Date(task.endTime) - new Date(task.startTime) > 86400000
+                      ? { display: "block" }
+                      : {}),
                     extendedProps: {
                       isSubtask: true,
                       isScheduledTime: true,
