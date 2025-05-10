@@ -36,15 +36,25 @@ export default function CalendarPage() {
     }
 
     try {
-      if (!event.extendedProps.isSubtask) {
-        // Path 1: Task
+      if (!event.extendedProps.isSubtask && !event.extendedProps.isScheduledTime) {
+        // Path 1: Task without scheduled time
         await editTask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
           { dueDate: event.start }
         );
+      } else if (!event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+        // Path 2: Task with scheduled time
+        await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+        );
       } else if (!event.extendedProps.isScheduledTime) {
-        // Path 2: Subtask without scheduled time
+        // Path 3: Subtask without scheduled time
         await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -52,7 +62,7 @@ export default function CalendarPage() {
           { dueDate: event.start }
         );
       } else {
-        // Path 3: Subtask with scheduled time
+        // Path 4: Subtask with scheduled time
         await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -60,7 +70,6 @@ export default function CalendarPage() {
           {
             startTime: event.start,
             endTime: event.end,
-  
           }
         );
       }
