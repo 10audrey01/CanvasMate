@@ -5,6 +5,9 @@ import { ChevronUp, Plus, X, Check, Calendar, Trash2 } from "lucide-react";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import { useState } from "react";
 
+// This component renders the sidebar, which includes task lists and view mode filters.
+// It dynamically adjusts its behavior based on the `pageType` prop (e.g., 'calendar' or 'tasks').
+
 export function Sidebar({
   lists,
   handleToggleViewing,
@@ -22,6 +25,7 @@ export function Sidebar({
   const closeModal = () => setisDeleteModalOpen(false);
 
   const toggleCollapsed = () => {
+    // Toggles the visibility of the task lists section in the sidebar.
     setCollapsed(!collapsed);
   };
 
@@ -30,6 +34,7 @@ export function Sidebar({
   };
 
   const confirmAddList = () => {
+    // Validates and adds a new task list, then resets the input field.
     if (!newListName.trim()) return;
 
     handleAddTodoList(newListName);
@@ -45,7 +50,7 @@ export function Sidebar({
 
   return (
     <div className="w-64 min-w-64 h-full">
-      {/* View mode selector */}
+      {/* View mode selector: Allows users to filter tasks by date (disabled in calendar view). */}
       <div className="p-4 pb-0">
         <div className="rounded-md">
           <div className="flex items-center mb-2">
@@ -113,7 +118,7 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Lists dropdown section */}
+      {/* Lists dropdown section: Displays all task lists and allows users to add or delete lists. */}
       <div className="p-4 pt-2">
         <div className="flex items-center justify-between mb-4 mt-2 pt-2 border-t border-gray-700">
           <h2 className="text-lg font-medium text-white">Lists</h2>

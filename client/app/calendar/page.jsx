@@ -33,6 +33,7 @@ export default function CalendarPage() {
   const [events, setEvents] = useState([]);
   const [viewMode, setViewMode] = useState("all");
 
+  // Function to handle adding a new todo list
   const handleAddTodoList = async (listName) => {
     try {
       await addTodoList(listName);
@@ -41,6 +42,7 @@ export default function CalendarPage() {
     }
   };
 
+  // Function to handle toggling the viewing state of a todo list
   const handleToggleViewing = async (list) => {
     try {
       await editTodoList(list._id, { isViewing: !list.isViewing });
@@ -242,11 +244,14 @@ export default function CalendarPage() {
                   meridiem: "short",
                 }}
                 displayEventEnd={true}
+                // Custom event rendering
                 eventDisplay="list-item"
                 // Handle drag-and-drop
                 eventDrop={handleEventDrop} 
                 eventClick={handleEventClick} 
+                // Handle resizing
                 eventResize={handleEventResize}
+                // Allow resizing from the start of the event
                 eventResizableFromStart={true}
               />
             </div>
