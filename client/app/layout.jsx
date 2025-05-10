@@ -23,8 +23,7 @@ export default function RootLayout({ children }) {
                 <main
                   className="min-h-screen flex flex-col"
                   style={{
-                    background:
-                      "linear-gradient(135deg, #6b4fcc 0%, #5f43b2 40%, #4a3590 100%)",
+                    background: "var(--background-gradient)",
                   }}
                 >
                   <NavBarWrapper>{children}</NavBarWrapper>
