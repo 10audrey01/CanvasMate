@@ -18,7 +18,13 @@ export default function RootLayout({ children }) {
         <AuthContextProvider>
           <TodoListsProvider>
             <DragProvider>
-              <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
+              <main
+                className="min-h-screen flex flex-col"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #6b4fcc 0%, #5f43b2 40%, #4a3590 100%)",
+                }}
+              >
                 <NavBarWrapper>{children}</NavBarWrapper>
               </main>
               <ToastContainer
