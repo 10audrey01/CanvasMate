@@ -14,8 +14,7 @@ export default function SignInPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    
-  
+
     const success = await login(
       username.current,
       password.current,
@@ -64,9 +63,15 @@ export default function SignInPage() {
             onChange={(e) => (canvasToken.current = e.target.value)}
           />
         </div>
-        <button disabled={isLoading} type="submit">Sign In</button>
+        <button
+          disabled={isLoading}
+          type="submit"
+          className="minimalist-button"
+        >
+          Sign In
+        </button>
         <span className="auth__register">
-          Don&apos;t have an account? {" "}
+          Don&apos;t have an account?{" "}
           <Link href="/auth/register">Register here</Link>
         </span>
         {error && <div className="error">{error}</div>}
