@@ -126,7 +126,7 @@ export default function TaskOverviewModal({
                 <div className="flex gap-3 items-center">
                   <button
                     onClick={() => setIsEditing((prev) => !prev)}
-                    className="text-blue-500 hover:text-blue-700"
+                    className="text-blue-500 hover:text-blue-700 cursor-pointer"
                     title="Edit"
                   >
                     <Pencil size={20} />

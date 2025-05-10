@@ -7,7 +7,6 @@ import SubtaskOverviewModal from "./TaskOverviewModal";
 import { motion } from "framer-motion";
 import { useDragContext } from "@/contexts/DragContext";
 import TaskCheckbox from "./TaskCheckbox";
-import { sub } from "date-fns";
 
 export default function SubtaskItem({ subtask, onToggle, list, task }) {
   const { isDragging } = useDragContext();
@@ -15,9 +14,8 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
   const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
   const handleTaskToggle = () => {
-    const newCompletedValue = !isCompleted;
-    setIsCompleted(newCompletedValue);
-    onToggle(subtask, newCompletedValue);
+    setIsCompleted(!isCompleted);
+    onToggle(subtask, isCompleted);
   };
 
   return (
