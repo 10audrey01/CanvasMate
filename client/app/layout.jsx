@@ -4,6 +4,7 @@ import NavBarWrapper from "@/components/ui/NavBarWrapper";
 import { AuthContextProvider } from "@/contexts/AuthContext";
 import { TodoListsProvider } from "@/contexts/TodoListContext";
 import { DragProvider } from "@/contexts/DragContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ToastContainer } from "react-toastify";
 
 export const metadata = {
