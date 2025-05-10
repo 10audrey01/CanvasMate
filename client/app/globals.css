@@ -64,7 +64,9 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px; 
+  width: 2px;
+  height: 4px;
+  scrollbar-color: white transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -74,11 +76,7 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background-color: white;
   border-radius: 6px;
-}
-
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: white transparent;
+  cursor: pointer;
 }
 
 .fc {
