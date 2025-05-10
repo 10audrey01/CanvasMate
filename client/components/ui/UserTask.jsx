@@ -1,4 +1,4 @@
-import { CalendarClock, ChevronDown, ChevronRight, Pencil } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
@@ -56,7 +56,7 @@ export default function UserTask({ task, onToggle, list }) {
               <span>Subtasks</span>
             </button>
             <button onClick={() => setisOverviewModalOpen(true)}>
-              <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
+              <Info className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
             <TaskOverviewModal
               isOpen={isOverviewModalOpen}
