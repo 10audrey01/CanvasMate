@@ -23,9 +23,9 @@ export default function SubtaskDropdownSection({ task, list }) {
   return (
     <div>
       <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
-        {task.subtasks.map((subtask, index) => (
+        {task.subtasks.map((subtask) => (
           <SubtaskItem
-            key={index}
+            key={subtask._id}
             subtask={subtask}
             onToggle={handleSubtaskToggle}
             task={task}
