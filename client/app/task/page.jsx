@@ -25,6 +25,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AnimatePresence, motion } from "framer-motion";
+import { toast } from "react-toastify";
 
 function SortableItem({ list, id }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
@@ -179,6 +180,21 @@ export default function TasksPage() {
       // Add new list with position at the end
       const position = orderedLists.length;
       await addTodoList(listName, position);
+      toast.success("List added successfully! You can start adding tasks.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: {
+          fontSize: "0.85rem",
+          borderRadius: "12px",
+          fontFamily: "inherit",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        },
+      });
     } catch (error) {
       console.error("Error adding todo list:", error);
     }
