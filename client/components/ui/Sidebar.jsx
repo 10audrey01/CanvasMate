@@ -1,9 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { ChevronUp, Plus, X, Check, Calendar, Trash2 } from "lucide-react";
+import {
+  ChevronUp,
+  Plus,
+  X,
+  Check,
+  Calendar,
+  Trash2,
+  ListFilter,
+} from "lucide-react";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import { useState } from "react";
+import { motion } from "framer-motion";
 
 // This component renders the sidebar, which includes task lists and view mode filters.
 // It dynamically adjusts its behavior based on the `pageType` prop (e.g., 'calendar' or 'tasks').
@@ -14,19 +23,21 @@ export function Sidebar({
   handleAddTodoList,
   viewMode,
   setViewMode,
+  isAggregated,
+  setIsAggregated,
   pageType,
 }) {
-  const [collapsed, setCollapsed] = React.useState(false);
-  const [isAddingList, setIsAddingList] = React.useState(false);
-  const [newListName, setNewListName] = React.useState("");
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isAddingList, setIsAddingList] = useState(false);
+  const [newListName, setNewListName] = useState("");
   const [isDeleteModalOpen, setisDeleteModalOpen] = useState(false);
 
   const openModal = () => setisDeleteModalOpen(true);
   const closeModal = () => setisDeleteModalOpen(false);
 
-  const toggleCollapsed = () => {
+  const toggleIsCollapsed = () => {
     // Toggles the visibility of the task lists section in the sidebar.
-    setCollapsed(!collapsed);
+    setIsCollapsed(!isCollapsed);
   };
 
   const addNewList = () => {
@@ -118,20 +129,68 @@ export function Sidebar({
         </div>
       </div>
 
+      {/* Aggregated view toggle */}
+      <div className="p-4 pb-0">
+        <div className="rounded-md">
+          <div className="flex items-center mb-2">
+            <ListFilter className="h-4 w-4 text-gray-300 mr-2" />
+            <h3 className="text-sm text-gray-300 font-medium">View options</h3>
+          </div>
+          <div className="flex items-center">
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isAggregated}
+                onChange={() => setIsAggregated(!isAggregated)}
+                className="sr-only peer"
+              />
+              <div className="w-9 h-5 bg-gray-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+              <span className="ml-3 text-sm font-medium text-white">
+                Show all tasks in one list
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
       {/* Lists dropdown section: Displays all task lists and allows users to add or delete lists. */}
       <div className="p-4 pt-2">
-        <div className="flex items-center justify-between mb-4 mt-2 pt-2 border-t border-gray-700">
-          <h2 className="text-lg font-medium text-white">Lists</h2>
-          <button
-            onClick={toggleCollapsed}
-            className="text-white hover:text-gray-700"
-          >
-            <ChevronUp className={`h-5 w-5 ${collapsed ? "rotate-180" : ""}`} />
-          </button>
+        <div className="flex items-center mb-4 mt-2 pt-2 border-t border-gray-700">
+          <div className="w-full">
+            <motion.button
+              initial={false}
+              onClick={toggleIsCollapsed}
+              className="text-white cursor-pointer flex items-center justify-between w-full"
+              whileHover={{ color: "#3b82f6" }}
+              transition={{ duration: 0.3 }}
+            >
+              <span>Lists</span>
+              <motion.div
+                initial={false}
+                animate={{ rotate: isCollapsed ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ChevronUp size={18} />
+              </motion.div>
+            </motion.button>
+          </div>
         </div>
 
-        {!collapsed && (
-          <div className="space-y-2">
+        {/* {!isCollapsed && ( */}
+        <motion.div
+          initial={false}
+          animate={{
+            height: isCollapsed ? 0 : "auto",
+            opacity: isCollapsed ? 0 : 1,
+          }}
+          transition={{
+            duration: 0.3,
+            ease: "easeInOut",
+          }}
+          className="space-y-2"
+          style={{ overflow: "hidden" }}
+        >
+          <div>
             {lists.map((list) => {
               return (
                 <div
@@ -144,7 +203,7 @@ export function Sidebar({
                       id={list._id}
                       checked={list.isViewing}
                       onChange={() => handleToggleViewing(list)}
-                      className="w-4 h-4 rounded border-gray-300 text-white focus:ring-gray-500"
+                      className="w-3 h-3 rounded border-gray-300 text-white focus:ring-gray-500"
                     />
                     <label
                       htmlFor={list._id}
@@ -154,20 +213,20 @@ export function Sidebar({
                     </label>
                   </div>
                   {list.type === "custom" && (
-                      <div>
-                        <button
-                          onClick={() => openModal()}
-                          className="text-red-400 hover:text-red-600 cursor-pointer"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                        <ConfirmDeleteModal
-                          isOpen={isDeleteModalOpen}
-                          closeModal={closeModal}
-                          list={list}
-                        />
-                      </div>
-                    )}
+                    <div>
+                      <button
+                        onClick={() => openModal()}
+                        className="text-red-400 hover:text-red-600 cursor-pointer"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                      <ConfirmDeleteModal
+                        isOpen={isDeleteModalOpen}
+                        closeModal={closeModal}
+                        list={list}
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -204,7 +263,8 @@ export function Sidebar({
               </button>
             )}
           </div>
-        )}
+        </motion.div>
+        {/* )} */}
       </div>
     </div>
   );
