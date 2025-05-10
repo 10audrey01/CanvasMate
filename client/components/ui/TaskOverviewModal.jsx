@@ -51,6 +51,18 @@ export default function NewTaskModal({
 
   if (!isOpen) return null;
 
+  const handleOverlayClick = () => {
+    // Close the modal only if the user is not editing
+    if (!isEditing) {
+      closeModal();
+    }
+  };
+
+  const handleModalClick = (event) => {
+    // Prevent clicks inside the modal from propagating to the overlay
+    event.stopPropagation();
+  };
+
   const handleSubmit = async () => {
     if (!taskName.trim()) {
       setTaskNameError("Task name is required."); // Display error if empty
@@ -82,181 +94,191 @@ export default function NewTaskModal({
 
   return (
     <Portal isOpen={isOpen}>
-      <div className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto">
-        {/* Header */}
-        <div className="p-6 border-b flex justify-between items-center">
-          <h2 className="text-2xl font-bold">
-            {subtask ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}` : `${isEditing ? "Edit" : ""} ${task.taskName}`}
-          </h2>
-          <div className="flex gap-3 items-center">
-            <button
-              onClick={() => setIsEditing((prev) => !prev)}
-              className="text-blue-500 hover:text-blue-700"
-              title="Edit"
-            >
-              <Pencil size={20} />
-            </button>
-            <button
-              onClick={() => setIsDeleteModelOpen(true)}
-              className="text-red-400 hover:text-red-600 cursor-pointer"
-              title="Delete"
-            >
-              <Trash2 size={20} />
-            </button>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="p-6 space-y-6">
-          {/* Task Name */}
-          <div className="space-y-2">
-            {isEditing ? (
-              <ModalNameInput
-                placeholder="No name"
-                value={taskName}
-                onChange={(e) => setTaskName(e.target.value)}
-              />
-            ) : (
-              <div>
-                <h3 className="text-sm font-semibold">Task Name</h3>
-                <p className="text-gray-700">{taskName || "No name"}</p>
-              </div>
-            )}
+      {/* Full-Screen Overlay */}
+      <div
+        className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+        onClick={handleOverlayClick} // Handle clicks on the overlay
+      >
+        {/* Modal */}
+        <div
+          className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+          onClick={handleModalClick} // Prevent clicks inside the modal from closing it
+        >
+          {/* Header */}
+          <div className="p-6 border-b flex justify-between items-center">
+            <h2 className="text-2xl font-bold">
+              {subtask ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}` : `${isEditing ? "Edit" : ""} ${task.taskName}`}
+            </h2>
+            <div className="flex gap-3 items-center">
+              <button
+                onClick={() => setIsEditing((prev) => !prev)}
+                className="text-blue-500 hover:text-blue-700"
+                title="Edit"
+              >
+                <Pencil size={20} />
+              </button>
+              <button
+                onClick={() => setIsDeleteModelOpen(true)}
+                className="text-red-400 hover:text-red-600 cursor-pointer"
+                title="Delete"
+              >
+                <Trash2 size={20} />
+              </button>
+            </div>
           </div>
 
-          <div className="flex gap-x-4">
-            {/* Priority */}
-            <div className="space-y-2 flex-1">
+          {/* Body */}
+          <div className="p-6 space-y-6">
+            {/* Task Name */}
+            <div className="space-y-2">
               {isEditing ? (
-                <ModalPrioritySelector
-                  value={priority}
-                  onChange={(e) => setPriority(e.target.value)}
+                <ModalNameInput
+                  placeholder="No name"
+                  value={taskName}
+                  onChange={(e) => setTaskName(e.target.value)}
                 />
               ) : (
                 <div>
-                  <h3 className="text-sm font-semibold">Priority</h3>
-                  <p className="text-gray-700 capitalize">{priority || "None"}</p>
+                  <h3 className="text-sm font-semibold">Task Name</h3>
+                  <p className="text-gray-700">{taskName || "No name"}</p>
                 </div>
               )}
             </div>
 
-            {/* Due Date */}
-            <div className="space-y-2 flex-1">
-              <div className="text-sm font-semibold mb-1">Due Date</div>
+            <div className="flex gap-x-4">
+              {/* Priority */}
+              <div className="space-y-2 flex-1">
+                {isEditing ? (
+                  <ModalPrioritySelector
+                    value={priority}
+                    onChange={(e) => setPriority(e.target.value)}
+                  />
+                ) : (
+                  <div>
+                    <h3 className="text-sm font-semibold">Priority</h3>
+                    <p className="text-gray-700 capitalize">{priority || "None"}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Due Date */}
+              <div className="space-y-2 flex-1">
+                <div className="text-sm font-semibold mb-1">Due Date</div>
+                {isEditing ? (
+                  <ModalDatePicker
+                    name=""
+                    placeholder="Select Due Date"
+                    value={dueDate}
+                    onChange={(value) => setDueDate(value)}
+                    isWithPortal={true}
+                  />
+                ) : (
+                  <p className="text-gray-700">
+                    {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Description */}
+            <div className="space-y-2">
+              <div className="text-sm font-semibold mb-1">Description</div>
               {isEditing ? (
-                <ModalDatePicker
-                  name=""
-                  placeholder="Select Due Date"
-                  value={dueDate}
-                  onChange={(value) => setDueDate(value)}
-                  isWithPortal={true}
+                <textarea
+                  className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
+                  placeholder={"Enter task description"}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
                 />
               ) : (
-                <p className="text-gray-700">
-                  {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
+                <p className="text-gray-700 whitespace-pre-wrap">
+                  {description || "No description"}
                 </p>
+              )}
+            </div>
+
+            {/* Scheduling Time */}
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold mb-1">
+                Scheduled Time To Work On
+              </h3>
+              {isEditing ? (
+                <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
+                  <ModalDatePicker
+                    name="Start"
+                    placeholder="Select Start"
+                    value={startDateTime}
+                    onChange={(value) => setStartDateTime(value)}
+                    isWithPortal={true}
+                  />
+                  <ModalDatePicker
+                    name="End"
+                    placeholder="Select End"
+                    value={endDateTime}
+                    onChange={(value) => setEndDateTime(value)}
+                    isWithPortal={true}
+                  />
+                </div>
+              ) : (
+                <div className="text-gray-700 space-y-1">
+                  <p>
+                    <strong>Start:</strong>{" "}
+                    {startDateTime ? startDateTime.format("MMM D, YYYY h:mm A") : "Not set"}
+                  </p>
+                  <p>
+                    <strong>End:</strong>{" "}
+                    {endDateTime ? endDateTime.format("MMM D, YYYY h:mm A") : "Not set"}
+                  </p>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Description */}
-          <div className="space-y-2">
-            <div className="text-sm font-semibold mb-1">Description</div>
-            {isEditing ? (
-              <textarea
-                className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
-                placeholder={"Enter task description"}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-              />
-            ) : (
-              <p className="text-gray-700 whitespace-pre-wrap">
-                {description || "No description"}
+          {/* Subtask Progress Indicator */}
+          {!subtask && total > 0 && (
+            <div className="px-6 pb-6 space-y-2">
+              <h3 className="text-sm font-semibold text-gray-700">Subtask Progress</h3>
+              <p className="text-sm text-gray-600">
+                {completed} of {total} completed ({progressPercent}%)
               </p>
-            )}
-          </div>
-
-          {/* Scheduling Time */}
-          <div className="space-y-2">
-            <h3 className="text-sm font-semibold mb-1">
-              Scheduled Time To Work On
-            </h3>
-            {isEditing ? (
-              <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
-                <ModalDatePicker
-                  name="Start"
-                  placeholder="Select Start"
-                  value={startDateTime}
-                  onChange={(value) => setStartDateTime(value)}
-                  isWithPortal={true}
-                />
-                <ModalDatePicker
-                  name="End"
-                  placeholder="Select End"
-                  value={endDateTime}
-                  onChange={(value) => setEndDateTime(value)}
-                  isWithPortal={true}
-                />
-              </div>
-            ) : (
-              <div className="text-gray-700 space-y-1">
-                <p>
-                  <strong>Start:</strong>{" "}
-                  {startDateTime ? startDateTime.format("MMM D, YYYY h:mm A") : "Not set"}
-                </p>
-                <p>
-                  <strong>End:</strong>{" "}
-                  {endDateTime ? endDateTime.format("MMM D, YYYY h:mm A") : "Not set"}
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Subtask Progress Indicator */}
-        {!subtask && total > 0 && (
-          <div className="px-6 pb-6 space-y-2">
-            <h3 className="text-sm font-semibold text-gray-700">Subtask Progress</h3>
-            <p className="text-sm text-gray-600">
-              {completed} of {total} completed ({progressPercent}%)
-            </p>
-            <div className="w-full bg-gray-200 rounded-full h-2">
-              <div
-                className={`h-2 rounded-full transition-all duration-300 
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  className={`h-2 rounded-full transition-all duration-300 
           ${progressPercent <= 30 ? 'bg-red-500' : ''} 
           ${progressPercent > 30 && progressPercent <= 70 ? 'bg-yellow-500' : ''} 
           ${progressPercent > 70 ? 'bg-green-500' : ''}`}
-                style={{ width: `${progressPercent}%` }}
-              ></div>
+                  style={{ width: `${progressPercent}%` }}
+                ></div>
+              </div>
             </div>
+          )}
+
+
+          {/* Footer */}
+          {isEditing && (
+            <div className="p-6 border-t flex justify-end gap-2">
+              <ModalCancelButton onClick={() => closeModal()} />
+              <ModalSubmitButton
+                name={"Confirm"}
+                onClick={handleSubmit}
+                disabled={
+                  !taskName?.trim() ||
+                  (startDateTime !== null && endDateTime === null) ||
+                  (startDateTime === null && endDateTime !== null)
+                }
+              />
+            </div>
+          )}
           </div>
-        )}
+        </div>
 
-
-        {/* Footer */}
-        {isEditing && (
-          <div className="p-6 border-t flex justify-end gap-2">
-            <ModalCancelButton onClick={() => closeModal()} />
-            <ModalSubmitButton
-              name={"Confirm"}
-              onClick={handleSubmit}
-              disabled={
-                !taskName?.trim() ||
-                (startDateTime !== null && endDateTime === null) ||
-                (startDateTime === null && endDateTime !== null)
-              }
-            />
-          </div>
-        )}
-      </div>
-
-      <ConfirmDeleteModal
-        isOpen={isDeleteModalOpen}
-        closeModal={() => setIsDeleteModelOpen(false)}
-        list={list}
-        task={task}
-        subtask={subtask}
-      />
+        <ConfirmDeleteModal
+          isOpen={isDeleteModalOpen}
+          closeModal={() => setIsDeleteModelOpen(false)}
+          list={list}
+          task={task}
+          subtask={subtask}
+        />
     </Portal>
   );
 }
