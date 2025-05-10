@@ -1,52 +1,56 @@
 "use client";
 
+import { useDragContext } from "@/contexts/DragContext";
 import formatDate from "@/lib/formatDate";
-import { CalendarClock, ChevronDown, ChevronRight } from "lucide-react";
+import { CalendarClock, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import { useState } from "react";
 import Badge from "@/components/ui/Badge";
+import { motion } from "framer-motion";
+import TaskCheckbox from "./TaskCheckbox";
 
 export default function CanvasTask({ task, list }) {
+  const { isDragging } = useDragContext();
   const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
 
-  const toggleSubtaskModal = () => {
+  const toggleSubtaskDropdown = () => {
     setSubtaskDropdownOpen((prev) => !prev);
   };
 
   return (
-    <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
+    <motion.div
+      layout={!isDragging.current}
+      whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+      className="flex flex-col  px-2 pb-2 mb-4 rounded-sm"
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center">
-          <input
-            id={task._id}
-            type="checkbox"
-            className="mr-4"
-            checked={task.completed}
-            disabled
+          <TaskCheckbox
+            task={task}
+            isCompleted={task.completed}
+            disabled={true}
           />
-          <span
-            className={
-              task.completed
-                ? "line-through text-gray-500 text-left"
-                : "text-left"
-            }
-          >
-            {task.taskName}
-          </span>
         </div>
         <div className="flex items-center gap-2 mx-2">
-          <button
-            onClick={toggleSubtaskModal}
-            className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
+          <motion.button
+            layout={!isDragging.current}
+            initial={false}
+            onClick={toggleSubtaskDropdown}
+            className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
+            transition={{ duration: 0.3 }}
           >
-            {isSubtaskDropdownOpen ? (
-              <ChevronDown size={18} />
-            ) : (
+            <motion.div
+              initial={false}
+              animate={{ rotate: isSubtaskDropdownOpen ? 90 : 0 }}
+              transition={{
+                duration: 0.3,
+              }}
+            >
               <ChevronRight size={18} />
-            )}
-            <span>Subtasks</span>
-          </button>
+            </motion.div>
+            <span className="ml-1">Subtasks</span>
+          </motion.button>
           <CanvasLogo className="w-4 h-4" />
         </div>
       </div>
@@ -61,14 +65,25 @@ export default function CanvasTask({ task, list }) {
         </div>
       </div>
 
-      {isSubtaskDropdownOpen && (
+      <motion.div
+        initial={false}
+        animate={{
+          height: isSubtaskDropdownOpen ? "auto" : 0,
+          opacity: isSubtaskDropdownOpen ? 1 : 0,
+        }}
+        transition={{
+          duration: 0.3,
+          ease: "easeInOut",
+        }}
+        style={{ overflow: "hidden" }}
+      >
         <SubtaskDropdownSection
           task={task}
-          list={list}
           isOpen={isSubtaskDropdownOpen}
-          closeModal={toggleSubtaskModal}
+          closeModal={toggleSubtaskDropdown}
+          list={list}
         />
-      )}
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
