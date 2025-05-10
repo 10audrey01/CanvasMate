@@ -28,6 +28,7 @@ export default function NewTaskModal({
   const [isEditing, setIsEditing] = useState(false);
   const { editTask, editSubtask } = useTodoListsContext();
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
+  const [taskNameError, setTaskNameError] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -46,7 +47,11 @@ export default function NewTaskModal({
   if (!isOpen) return null;
 
   const handleSubmit = async () => {
-    if (!taskName.trim()) return;
+    if (!taskName.trim()) {
+      setTaskNameError("Task name is required."); // Display error if empty
+      return;
+    }
+    setTaskNameError("");
 
     const editedTask = {
       ...(subtask ? { name: taskName.trim() } : { taskName: taskName.trim() }),
@@ -76,7 +81,7 @@ export default function NewTaskModal({
         {/* Header */}
         <div className="p-6 border-b flex justify-between items-center">
           <h2 className="text-2xl font-bold">
-            {subtask ? `${isEditing ? "Edit" : ""} ${subtask.name}` : `${isEditing ? "Edit" : ""} ${task.taskName}`}
+            {subtask ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}` : `${isEditing ? "Edit" : ""} ${task.taskName}`}
           </h2>
           <div className="flex gap-3 items-center">
             <button
