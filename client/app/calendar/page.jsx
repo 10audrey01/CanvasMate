@@ -46,7 +46,12 @@ export default function CalendarPage() {
         pauseOnHover: true,
         draggable: true,
         progress: undefined,
-        theme: "colored",
+        style: {
+          fontSize: "0.85rem",
+          borderRadius: "12px",
+          fontFamily: "inherit",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        },
       });
     } catch (error) {
       console.error("Error adding todo list:", error);
@@ -70,7 +75,14 @@ export default function CalendarPage() {
 
     // Check if the event is a Canvas task
     if (event.extendedProps.isCanvasTask) {
-      toast.warning("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.");
+      toast.warning("This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.", {
+        style: {
+          fontSize: "0.85rem",
+          borderRadius: "12px",
+          fontFamily: "inherit",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        },
+      });
       // Revert the event to its original position
       info.revert();
       return;
@@ -159,7 +171,14 @@ export default function CalendarPage() {
       }
     } else {
       // Revert the event if resizing is not allowed
-      toast.warning("Due date timeslots for tasks are fixed and cannot be changed.");
+      toast.warning("Due date timeslots for tasks are fixed and cannot be changed.", {
+          style: {
+            fontSize: "0.85rem",
+            borderRadius: "12px",
+            fontFamily: "inherit",
+            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+          },
+        });
       info.revert();
     }
   };
