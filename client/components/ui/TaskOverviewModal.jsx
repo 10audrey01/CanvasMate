@@ -52,8 +52,16 @@ export default function NewTaskModal({
   if (!isOpen) return null;
 
   const handleOverlayClick = () => {
-    if (!isEditing) {
-      closeModal();
+    if (isEditing) {
+      const confirmLeave = window.confirm(
+        "You have unsaved changes. Are you sure you want to leave this page?"
+      );
+      if (confirmLeave) {
+        setIsEditing(false); 
+        closeModal(); 
+      }
+    } else {
+      closeModal(); 
     }
   };
 
