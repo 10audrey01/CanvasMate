@@ -49,8 +49,6 @@ export default function TaskOverviewModal({
     setIsEditing(false);
   }, [isOpen, task, subtask]);
 
-  if (!isOpen) return null;
-
   const handleOverlayClick = () => {
     closeModal();
   };
