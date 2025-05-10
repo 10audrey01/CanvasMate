@@ -34,7 +34,7 @@ export default function TaskList({
   const handleToggleTask = async (task, isCompleted) => {
     try {
       // Use the task's listId property if it exists (for aggregated view), otherwise use the list's ID
-      const listId = task.listId || list._id;
+      const listId = task.originalListId || list._id;
       await editTask(listId, task._id, { completed: isCompleted });
 
       // Update local state

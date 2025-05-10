@@ -64,10 +64,14 @@ export default function TaskOverviewModal({
     try {
       if (subtask) {
         // If subtask is passed, we are editing a subtask
-        await editSubtask(list._id, task._id, subtask._id, editedTask);
+        // Use the task's originalListId if it exists (for aggregated view), otherwise use the list's ID
+        const listId = task.originalListId || list._id;
+        await editSubtask(listId, task._id, subtask._id, editedTask);
       } else {
         // Otherwise, we are editing a task
-        await editTask(list._id, task._id, editedTask);
+        // Use the task's originalListId if it exists (for aggregated view), otherwise use the list's ID
+        const listId = task.originalListId || list._id;
+        await editTask(listId, task._id, editedTask);
         closeModal();
       }
     } catch (error) {

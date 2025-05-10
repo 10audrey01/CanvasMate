@@ -37,7 +37,9 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
     try {
       if (task) {
         // If task is passed, we are adding a subtask
-        await addSubtaskToTask(list._id, task._id, newTask);
+        // Use the task's originalListId if it exists (for aggregated view), otherwise use the list's ID
+        const listId = task.originalListId || list._id;
+        await addSubtaskToTask(listId, task._id, newTask);
       } else {
         // Otherwise, we are adding a new task
         await addTask(list._id, newTask);
