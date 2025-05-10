@@ -142,6 +142,23 @@ export default function CalendarPage() {
               taskId: task._id,
             },
           },
+          ...(task.startTime && task.endTime
+            ? [
+              {
+                 title: `${task.taskName} - Scheduled Time`,
+                  start: task.startTime,
+                  end: task.endTime,
+                  color: list.colour,
+                  extendedProps: {
+                    isSubtask: false,
+                    isCanvasTask: task.type === "canvas",
+                    isScheduledTime: true,
+                    listId: list._id,
+                    taskId: task._id,
+                  },
+              },
+            ]
+          : []),
           ...task.subtasks.flatMap((subtask) => [
             {
               title: subtask.name,
