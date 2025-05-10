@@ -40,10 +40,9 @@ export default function NavBar() {
         <div className="flex justify-between items-center mb-12">
           <h1 className="text-2xl font-bold text-white">My Dashboard</h1>
 
-          <ThemeToggle />
-
           <div className="flex items-center gap-4">
             <div className="flex items-center">
+              <ThemeToggle />
               <ActiveLink href="/calendar">
                 <CalendarIcon />
                 Calendar
