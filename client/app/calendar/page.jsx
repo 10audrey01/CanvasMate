@@ -3,7 +3,7 @@
 // Import necessary libraries and components, including FullCalendar for rendering
 // interactive calendars, ProtectedUserRoute for restricting access to authenticated
 // users, and useTodoLists for fetching the user's todo lists.
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { Popover } from "antd";
 import { CalendarClock } from "lucide-react";
@@ -422,6 +422,8 @@ export default function CalendarPage() {
     }
   }, [todoLists, isLoading, error]);
 
+  const calendarContainerReference = useRef(null)
+
   // The render function displays the calendar inside a styled container. The
   // FullCalendar component is configured with plugins for day, week, and month
   // views, and includes features like editable events, selectable dates, and a
@@ -437,7 +439,7 @@ export default function CalendarPage() {
           <h1>Error: {error.message}</h1>
         </div>
       ) : (
-        <div className="p-6 pr-12">
+        <div className="p-6 pr-12 relative" ref={calendarContainerReference}>
           <motion.div
             initial={{ opacity: 0, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -449,7 +451,7 @@ export default function CalendarPage() {
             transition={{ duration: 0.2 }}
             className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh] custom-scrollbar"
           >
-            <div className="flex gap-4 p-6 h-full">
+            <div className="flex gap-4 p-6 h-full" >
               <Sidebar
                 lists={todoLists}
                 handleToggleViewing={handleToggleViewing}
@@ -486,6 +488,7 @@ export default function CalendarPage() {
                   // Allow resizing from the start of the event
                   eventResizableFromStart={true}
                   eventContent={eventWithPopover}
+                  fixedMirrorParent={calendarContainerReference.current}
                 />
               </div>
             </div>
