@@ -248,9 +248,9 @@ export default function CalendarPage() {
   // custom toolbar.
   return (
     <ProtectedUserRoute>
-      <div className="p-6">
+      <div className="min-h-screen p-4 mr-4 flex flex-col overflow-hidden bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
         <div className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh]">
-          <div className="flex gap-4 h-full">
+          <div className="flex gap-4 p-6 h-full">
             <Sidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
@@ -259,7 +259,7 @@ export default function CalendarPage() {
               setViewMode={setViewMode}
               pageType="calendar"
             />
-            <div className="flex-1 h-full">
+            <div className="flex-1 h-full mr-2">
               <FullCalendar
                 plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
                 initialView="dayGridMonth"
