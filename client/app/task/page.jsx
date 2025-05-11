@@ -3,10 +3,10 @@
 import TaskList from "@/components/ui/TaskList";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useDragContext } from "@/contexts/DragContext";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { TaskSidebar } from "@/components/ui/TasksSidebar";
+import Sidebar from "@/components/ui/Sidebar";
 import { useState } from "react";
 import {
   DndContext,
@@ -25,6 +25,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AnimatePresence, motion } from "framer-motion";
+import { toast } from "react-toastify";
 
 function SortableItem({ list, id }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
@@ -179,6 +180,21 @@ export default function TasksPage() {
       // Add new list with position at the end
       const position = orderedLists.length;
       await addTodoList(listName, position);
+      toast.success("List added successfully! You can start adding tasks.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: {
+          fontSize: "0.85rem",
+          borderRadius: "12px",
+          fontFamily: "inherit",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        },
+      });
     } catch (error) {
       console.error("Error adding todo list:", error);
     }
@@ -222,8 +238,8 @@ export default function TasksPage() {
   return (
     <ProtectedUserRoute>
       {isLoading ? (
-        <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
-          <ClipLoader color="#ffffff" size={50} />
+        <div className="flex flex-col min-h-[65vh] items-center justify-center text-white">
+          <ClipLoader color="#ffffff" size={75} />
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center h-screen text-white">
@@ -232,7 +248,7 @@ export default function TasksPage() {
       ) : (
         <div className="flex flex-col gap-4 p-6">
           <div className="flex gap-4 overflow-x-auto custom-scrollbar overflow-y-hidden">
-            <TaskSidebar
+            <Sidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
               handleAddTodoList={handleAddTodoList}

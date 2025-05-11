@@ -24,14 +24,14 @@ export default function SignInPage() {
 
   return (
     <main className="auth">
-      <div className="auth__container">
-        <form onSubmit={handleSubmit} className="auth__form">
+      <h1 className="mb-2 text-2xl font-semibold">Register</h1>
+      <form onSubmit={handleSubmit} className="auth__form">
+        <div className="flex flex-col gap-2">
           <div>
             <label htmlFor="username">Username</label>
             <input
               type="text"
               name="username"
-              placeholder="e.g. asdf"
               required
               onChange={(e) => (username.current = e.target.value)}
             />
@@ -41,7 +41,6 @@ export default function SignInPage() {
             <input
               type="password"
               name="password"
-              placeholder="••••••••"
               required
               onChange={(e) => (password.current = e.target.value)}
             />
@@ -49,17 +48,20 @@ export default function SignInPage() {
           <button
             disabled={isLoading}
             type="submit"
-            className="minimalist-button"
+            className="bg-indigo-500 text-white w-full mt-6 rounded-xl p-2 hover:bg-indigo-600 transition-colors duration-300"
           >
             Register!
           </button>
-          <div className="auth__register">
-            <p>Already have an account?</p>
-            <Link href="/auth/login">Sign in here</Link>
-          </div>
-          {error && <div className="error">{error}</div>}
-        </form>
-      </div>
+        </div>
+
+        <span className="auth__register">
+          Already have an account?{" "}
+          <Link href="/auth/login" className="hover:text-blue-500 underline">
+            Sign in here
+          </Link>
+        </span>
+        {error && <div className="error">{error}</div>}
+      </form>
     </main>
   );
 }
