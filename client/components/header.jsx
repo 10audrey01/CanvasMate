@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="flex items-center justify-between p-4 border-b bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
       <div className="text-xl font-semibold bg-clip-text text-transparent">
-        My Dashboard
+        CanvasMate
       </div>
       <div className="flex items-center gap-4">
         <div className="flex items-center border rounded-md overflow-hidden border-indigo-200 dark:border-indigo-800">

@@ -166,7 +166,7 @@ export default function TaskList({
               >
                 <img
                   style={{ width: 32 }}
-                  className="transition-transform duration-300 ease-in-out hover:scale-101 cursor-pointer"
+                  className="transition-transform duration-300 ease-in-out hover:scale-105 cursor-pointer"
                   alt="Colour Wheel Icon"
                   src="/colour-wheel.svg"
                 />
