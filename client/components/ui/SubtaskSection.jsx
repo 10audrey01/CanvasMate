@@ -11,7 +11,9 @@ export default function SubtaskDropdownSection({ task, list }) {
 
   const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
     try {
-      await editSubtask(list._id, task._id, subtaskId, {
+      // Use the task's originalListId if it exists (for aggregated view), otherwise use the list's ID
+      const listId = task.originalListId || list._id;
+      await editSubtask(listId, task._id, subtaskId, {
         completed: !wasCompleted,
       });
     } catch (error) {

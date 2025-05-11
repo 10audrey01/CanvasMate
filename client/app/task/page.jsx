@@ -6,7 +6,7 @@ import { useDragContext } from "@/contexts/DragContext";
 import { useEffect, useRef } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { TaskSidebar } from "@/components/ui/TasksSidebar";
+import { Sidebar } from "@/components/ui/Sidebar";
 import { useState } from "react";
 import {
   DndContext,
@@ -25,6 +25,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AnimatePresence, motion } from "framer-motion";
+import { toast } from "react-toastify";
 
 function SortableItem({ list, id }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
@@ -69,6 +70,8 @@ export default function TasksPage() {
   } = useTodoListsContext();
   // State for view mode: 'all', 'daily', 'weekly'
   const [viewMode, setViewMode] = useState("all");
+  // State for aggregated view
+  const [isAggregated, setIsAggregated] = useState(false);
 
   // State for ordered lists and dragging
   const [orderedLists, setOrderedLists] = useState([]);
@@ -149,11 +152,49 @@ export default function TasksPage() {
     tasks: filterTasksByDueDate(list.tasks, viewMode),
   }));
 
+  // Create aggregated view data when needed
+  const aggregatedTasks = isAggregated
+    ? {
+        _id: processedLists.find((list) => list.isViewing)?._id || "none",
+        listName: "All Tasks",
+        tasks: processedLists
+          .filter((list) => list.isViewing)
+          .flatMap((list) =>
+            (list.tasks || []).map((task) => ({
+              ...task,
+              originalListId: list._id,
+              originalListName: list.listName,
+            }))
+          )
+          .sort((a, b) => {
+            if (!b.dueDate) return -1;
+
+            return new Date(a.dueDate) - new Date(b.dueDate);
+          }),
+        isViewing: true,
+      }
+    : null;
+
   const handleAddTodoList = async (listName) => {
     try {
       // Add new list with position at the end
       const position = orderedLists.length;
       await addTodoList(listName, position);
+      toast.success("List added successfully! You can start adding tasks.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        style: {
+          fontSize: "0.85rem",
+          borderRadius: "12px",
+          fontFamily: "inherit",
+          boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+        },
+      });
     } catch (error) {
       console.error("Error adding todo list:", error);
     }
@@ -206,63 +247,89 @@ export default function TasksPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-4 p-6">
-          <div className="flex gap-4 overflow-x-auto custom-scrollbar overflow-y-hidden pb-6">
-            <TaskSidebar
+          <div className="flex gap-4 overflow-x-auto custom-scrollbar overflow-y-hidden">
+            <Sidebar
               lists={todoLists}
               handleToggleViewing={handleToggleViewing}
               handleAddTodoList={handleAddTodoList}
               viewMode={viewMode}
               setViewMode={setViewMode}
+              isAggregated={isAggregated}
+              setIsAggregated={setIsAggregated}
             />
 
-            <DndContext
-              sensors={sensors}
-              collisionDetection={closestCenter}
-              onDragEnd={handleDragEnd}
-              onDragStart={handleDragStart}
-            >
-              <SortableContext
-                items={processedLists.map((list) => list._id)}
-                strategy={horizontalListSortingStrategy}
+            {isAggregated ? (
+              // Render aggregated view - centered and wider
+              <motion.div
+                className="flex justify-center w-full"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.8,
+                  transition: { duration: 0.1 },
+                }}
+                transition={{ duration: 0.4 }}
               >
-                <div className="flex gap-4">
-                  <AnimatePresence>
-                    {processedLists
-                      .filter((list) => {
-                        if (!list.isViewing) return false;
-                        if (
-                          viewMode !== "all" &&
-                          (!list.tasks || list.tasks.length === 0)
-                        ) {
-                          return false;
-                        }
-                        return true;
-                      })
-                      .map((list) => (
-                        <motion.div
-                          key={list._id}
-                          // Only have layout when not dragging to avoid layout shift
-                          layout={!isDragging.current}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{
-                            opacity: 0,
-                            scale: 0.8,
-                            transition: { duration: 0.1 },
-                          }}
-                          transition={{ duration: 0.4 }}
-                        >
-                          <SortableItem
+                <motion.div className="flex flex-col w-[600px]" layout>
+                  <TaskList
+                    list={aggregatedTasks}
+                    tasks={aggregatedTasks.tasks}
+                    isLoadingTasks={isLoading}
+                    isAggregated={true}
+                  />
+                </motion.div>
+              </motion.div>
+            ) : (
+              // Render regular sortable lists
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                onDragEnd={handleDragEnd}
+                onDragStart={handleDragStart}
+              >
+                <SortableContext
+                  items={processedLists.map((list) => list._id)}
+                  strategy={horizontalListSortingStrategy}
+                >
+                  <div className="flex gap-4">
+                    <AnimatePresence>
+                      {processedLists
+                        .filter((list) => {
+                          if (!list.isViewing) return false;
+                          if (
+                            viewMode !== "all" &&
+                            (!list.tasks || list.tasks.length === 0)
+                          ) {
+                            return false;
+                          }
+                          return true;
+                        })
+                        .map((list) => (
+                          <motion.div
                             key={list._id}
-                            id={list._id}
-                            list={list}
-                          />
-                        </motion.div>
-                      ))}
-                  </AnimatePresence>
-                </div>
-              </SortableContext>
-            </DndContext>
+                            layout={!isDragging.current}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{
+                              opacity: 0,
+                              scale: 0.8,
+                              transition: { duration: 0.1 },
+                            }}
+                            transition={{ duration: 0.4 }}
+                          >
+                            <SortableItem
+                              key={list._id}
+                              id={list._id}
+                              list={list}
+                            />
+                          </motion.div>
+                        ))}
+                    </AnimatePresence>
+                  </div>
+                </SortableContext>
+              </DndContext>
+            )}
           </div>
         </div>
       )}

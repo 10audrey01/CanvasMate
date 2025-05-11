@@ -15,16 +15,64 @@ import "react-toastify/dist/ReactToastify.css";
 
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
+import { Sidebar } from "@/components/ui/Sidebar";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
 // protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
-  const { todoLists, isLoading, error, editTask, editSubtask } =
-    useTodoListsContext();
+  const {
+    todoLists,
+    isLoading,
+    error,
+    editTask,
+    editSubtask,
+    editTodoList,
+    addTodoList,
+  } = useTodoListsContext();
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
+  const [viewMode, setViewMode] = useState("all");
+
+  // Function to handle adding a new todo list
+  const handleAddTodoList = async (listName) => {
+    try {
+      await addTodoList(listName);
+      // Show a success message
+      toast.success(
+        "List added successfully! You can add tasks in the tasks page.",
+        {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          style: {
+            fontSize: "0.85rem",
+            borderRadius: "12px",
+            fontFamily: "inherit",
+            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+          },
+        }
+      );
+    } catch (error) {
+      console.error("Error adding todo list:", error);
+    }
+  };
+
+  // Function to handle toggling the viewing state of a todo list
+  const handleToggleViewing = async (list) => {
+    try {
+      // Toggle the isViewing state of the list
+      const updatedList = { ...list, isViewing: !list.isViewing };
+      await editTodoList(list._id, { isViewing: updatedList.isViewing });
+    } catch (error) {
+      console.error("Error toggling viewing state:", error);
+    }
+  };
 
   // Function to handle event drag-and-drop
   const handleEventDrop = async (info) => {
@@ -33,7 +81,15 @@ export default function CalendarPage() {
     // Check if the event is a Canvas task
     if (event.extendedProps.isCanvasTask) {
       toast.warning(
-        "This is a Canvas task. The due time cannot be changed unless it is updated on Canvas."
+        "This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.",
+        {
+          style: {
+            fontSize: "0.85rem",
+            borderRadius: "12px",
+            fontFamily: "inherit",
+            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+          },
+        }
       );
       // Revert the event to its original position
       info.revert();
@@ -125,7 +181,15 @@ export default function CalendarPage() {
     } else {
       // Revert the event if resizing is not allowed
       toast.warning(
-        "Due date timeslots for tasks are fixed and cannot be changed."
+        "Due date timeslots for tasks are fixed and cannot be changed.",
+        {
+          style: {
+            fontSize: "0.85rem",
+            borderRadius: "12px",
+            fontFamily: "inherit",
+            boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+          },
+        }
       );
       info.revert();
     }
@@ -136,54 +200,56 @@ export default function CalendarPage() {
   // the todoLists, isLoading, or error values change.
   useEffect(() => {
     if (!isLoading && !error) {
-      const formattedEvents = todoLists.flatMap((list) =>
-        list.tasks.flatMap((task) => [
-          {
-            title: task.taskName,
-            start: task.dueDate,
-            end: task.dueDate,
-            color: list.colour,
-            extendedProps: {
-              isSubtask: false,
-              isCanvasTask: task.type === "canvas",
-              listId: list._id,
-              taskId: task._id,
-            },
-          },
-          ...task.subtasks.flatMap((subtask) => [
+      const formattedEvents = todoLists
+        .filter((list) => list.isViewing) // Only include lists where isViewing is true
+        .flatMap((list) =>
+          list.tasks.flatMap((task) => [
             {
-              title: subtask.name,
-              start: subtask.dueDate,
-              end: subtask.dueDate,
+              title: task.taskName,
+              start: task.dueDate,
+              end: task.dueDate,
               color: list.colour,
               extendedProps: {
-                isSubtask: true,
-                isScheduledTime: false,
+                isSubtask: false,
+                isCanvasTask: task.type === "canvas",
                 listId: list._id,
                 taskId: task._id,
-                subtaskId: subtask._id,
               },
             },
-            ...(subtask.startTime && subtask.endTime
-              ? [
-                  {
-                    title: `${subtask.name} - Scheduled Time`,
-                    start: subtask.startTime,
-                    end: subtask.endTime,
-                    color: list.colour,
-                    extendedProps: {
-                      isSubtask: true,
-                      isScheduledTime: true,
-                      listId: list._id,
-                      taskId: task._id,
-                      subtaskId: subtask._id,
+            ...task.subtasks.flatMap((subtask) => [
+              {
+                title: subtask.name,
+                start: subtask.dueDate,
+                end: subtask.dueDate,
+                color: list.colour,
+                extendedProps: {
+                  isSubtask: true,
+                  isScheduledTime: false,
+                  listId: list._id,
+                  taskId: task._id,
+                  subtaskId: subtask._id,
+                },
+              },
+              ...(subtask.startTime && subtask.endTime
+                ? [
+                    {
+                      title: `${subtask.name} - Scheduled Time`,
+                      start: subtask.startTime,
+                      end: subtask.endTime,
+                      color: list.colour,
+                      extendedProps: {
+                        isSubtask: true,
+                        isScheduledTime: true,
+                        listId: list._id,
+                        taskId: task._id,
+                        subtaskId: subtask._id,
+                      },
                     },
-                  },
-                ]
-              : []),
-          ]),
-        ])
-      );
+                  ]
+                : []),
+            ]),
+          ])
+        );
       setEvents(formattedEvents);
     }
   }, [todoLists, isLoading, error]);
@@ -215,31 +281,43 @@ export default function CalendarPage() {
             transition={{ duration: 0.2 }}
             className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh] custom-scrollbar"
           >
-            <FullCalendar
-              plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-              initialView="dayGridMonth"
-              events={events}
-              editable={true}
-              selectable={true}
-              headerToolbar={{
-                left: "prev,next today",
-                center: "title",
-                right: "dayGridMonth,timeGridWeek,timeGridDay",
-              }}
-              height="100%"
-              eventTimeFormat={{
-                hour: "numeric",
-                minute: "2-digit",
-                meridiem: "short",
-              }}
-              displayEventEnd={true}
-              eventDisplay="list-item"
-              // Handle drag-and-drop
-              eventDrop={handleEventDrop}
-              eventClick={handleEventClick}
-              eventResize={handleEventResize}
-              eventResizableFromStart={true}
-            />
+            <div className="flex gap-4 p-6 h-full">
+              <Sidebar
+                lists={todoLists}
+                handleToggleViewing={handleToggleViewing}
+                handleAddTodoList={handleAddTodoList}
+                viewMode={viewMode}
+                setViewMode={setViewMode}
+                pageType="calendar"
+              />
+              <div className="flex-1 h-full mr-2">
+                <FullCalendar
+                  plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  initialView="dayGridMonth"
+                  events={events}
+                  editable={true}
+                  selectable={true}
+                  headerToolbar={{
+                    left: "prev,next today",
+                    center: "title",
+                    right: "dayGridMonth,timeGridWeek,timeGridDay",
+                  }}
+                  height="100%"
+                  eventTimeFormat={{
+                    hour: "numeric",
+                    minute: "2-digit",
+                    meridiem: "short",
+                  }}
+                  displayEventEnd={true}
+                  eventDisplay="list-item"
+                  // Handle drag-and-drop
+                  eventDrop={handleEventDrop}
+                  eventClick={handleEventClick}
+                  eventResize={handleEventResize}
+                  eventResizableFromStart={true}
+                />
+              </div>
+            </div>
           </motion.div>
         </div>
       )}
