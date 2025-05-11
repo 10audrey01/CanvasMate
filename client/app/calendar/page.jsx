@@ -7,18 +7,17 @@ import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { Popover } from "antd";
 import { CalendarClock } from "lucide-react";
-import PriorityBadge from "@/components/ui/PriorityBadge";
-import Badge from "@/components/ui/Badge";
-import CanvasLogo from "@/components/ui/CanvasLogo";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import "react-toastify/dist/ReactToastify.css";
-
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { Sidebar } from "@/components/ui/Sidebar";
+import PriorityBadge from "@/components/ui/PriorityBadge";
+import Badge from "@/components/ui/Badge";
+import CanvasLogo from "@/components/ui/CanvasLogo";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
@@ -33,7 +32,7 @@ export default function CalendarPage() {
     editTodoList,
     addTodoList,
   } = useTodoListsContext();
-  
+
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
