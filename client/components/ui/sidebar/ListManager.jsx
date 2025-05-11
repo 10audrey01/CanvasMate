@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronUp, Plus, X, Check, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import ConfirmDeleteModal from "../modal/ConfirmDeleteModal";
 
 export default function ListManager({
   lists,

@@ -1,5 +1,6 @@
 "use client";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/external/button";
+import ThemeToggle from "../ThemeToggle";
 import {
   Calendar as CalendarIcon,
   CheckSquare,
@@ -15,13 +16,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/external/dropdown-menu";
 
 import { useLogout } from "@/hooks/useLogout";
 import { useAuthContext } from "@/hooks/useAuthContext";
 import Avatar from "./Avatar";
 
-import ActiveLink from "@/components/ui/ActiveLink";
+import ActiveLink from "@/components/ui/header/ActiveLink";
 
 export default function NavBar() {
   const { logout } = useLogout();
@@ -40,10 +41,11 @@ export default function NavBar() {
       <div className="p-6 flex flex-col h-[13vh]">
         {/* Top navigation area */}
         <div className="flex justify-between items-center mb-12">
-          <h1 className="text-2xl font-bold text-white">My Dashboard</h1>
+          <h1 className="text-2xl font-bold text-white">CanvasMate</h1>
 
           <div className="flex items-center gap-4">
             <div className="flex items-center">
+              <ThemeToggle />
               <ActiveLink href="/calendar">
                 <CalendarIcon />
                 Calendar

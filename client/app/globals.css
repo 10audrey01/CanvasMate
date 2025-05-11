@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Light mode variables */
   --background: #ffffff;
   --foreground: #171717;
   --border: 214.3 31.8% 91.4%;
@@ -17,6 +18,41 @@
   --card-foreground: 222.2 47.4% 11.2%;
   --destructive: 0 100% 50%;
   --destructive-foreground: 210 40% 98%;
+
+  /* Light theme gradient */
+  --background-gradient: linear-gradient(
+    135deg,
+    #8b6fe9 0%,
+    #5f43b2 40%,
+    #4a3590 100%
+  );
+}
+
+/* Dark mode */
+html[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 48%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+
+  /* Dark theme gradient - darker purples */
+  --background-gradient: linear-gradient(
+    135deg,
+    #4a3590 0%,
+    #3d2b79 40%,
+    #2b1e57 100%
+  );
 }
 
 @theme inline {
@@ -50,17 +86,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
-}
-
-.bg-gradient-radial {
-  background-image: radial-gradient(var(--tw-gradient-stops));
-}
-
-.bg-gradient-conic {
-  background-image: conic-gradient(
-    from 180deg at 50% 50%,
-    var(--tw-gradient-stops)
-  );
 }
 
 .custom-scrollbar::-webkit-scrollbar {

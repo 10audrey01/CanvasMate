@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import SubtaskItem from "./SubtaskItem";
-import NewSubtaskModal from "@/components/ui/NewTaskModal";
+import NewSubtaskModal from "@/components/ui/modal/NewTaskModal";
 
 export default function SubtaskDropdownSection({ task, list }) {
   const { editSubtask } = useTodoListsContext();
@@ -33,12 +33,12 @@ export default function SubtaskDropdownSection({ task, list }) {
             list={list}
           />
         ))}
-        <div className="flex items-center mt-2">
+        <div className="flex items-center mt-2 mb-1">
           <button
             onClick={() => setShowModal(true)}
             className="flex items-center cursor-pointer px-4 py-2 bg-white/80 text-green-500 hover:bg-white hover:text-green-700 border border-green-300 rounded-md shadow-sm transition-all"
           >
-            <Plus size={20} className="mr-1" />
+            <Plus size={20} strokeWidth={3} className="mr-1" />
             Add Subtask
           </button>
         </div>

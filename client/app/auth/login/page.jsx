@@ -34,7 +34,6 @@ export default function SignInPage() {
 
   return (
     <main className="auth">
-      <h1 className="mb-2 text-2xl font-semibold">Sign In</h1>
       <form onSubmit={handleSubmit} className="auth__form">
         <div>
           <label htmlFor="username">Username</label>

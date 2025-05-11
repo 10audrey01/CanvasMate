@@ -31,7 +31,7 @@ export default function TaskCheckbox({
         style={{
           textDecoration: isCompleted ? "line-through" : "none",
         }}
-        className="text-left mr-2"
+        className="text-left mr-2 break-all"
       >
         {task.taskName ?? task.name}
       </motion.span>

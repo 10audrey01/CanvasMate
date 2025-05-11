@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import Portal from "./Portal";
-import ModalDatePicker from "./modal/ModalDatePicker";
-import ModalNameInput from "./modal/ModalNameInput";
-import ModalPrioritySelector from "./modal/ModalPrioritySelector";
-import ModalCancelButton from "./modal/ModalCancelButton";
-import ModalSubmitButton from "./modal/ModalSubmitButton";
+import Portal from "./helper/Portal";
+import ModalDatePicker from "./helper/ModalDatePicker";
+import ModalNameInput from "./helper/ModalNameInput";
+import ModalPrioritySelector from "./helper/ModalPrioritySelector";
+import ModalCancelButton from "./helper/ModalCancelButton";
+import ModalSubmitButton from "./helper/ModalSubmitButton";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function NewTaskModal({ isOpen, closeModal, list, task }) {

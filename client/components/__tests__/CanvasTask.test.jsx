@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { getByRole, getByText } from "@testing-library/jest-dom";
-import CanvasTask from "../ui/CanvasTask";
 import formatDate from "@/lib/formatDate";
+import CanvasTask from "../ui/task/CanvasTask";
 
 jest.mock("@/lib/formatDate", () => jest.fn());
 

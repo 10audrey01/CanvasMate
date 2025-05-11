@@ -1,7 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import TasksPage from "../page";
-import useCourses from "@/hooks/useCourses";
-import useAssignments from "@/hooks/useAssignments";
 import { getByText } from "@testing-library/jest-dom";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { AuthContextProvider } from "@/contexts/AuthContext";

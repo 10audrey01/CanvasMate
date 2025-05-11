@@ -4,9 +4,9 @@ import { useDragContext } from "@/contexts/DragContext";
 import formatDate from "@/lib/formatDate";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
-import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
+import SubtaskDropdownSection from "@/components/ui/task/SubtaskSection";
 import { useState } from "react";
-import Badge from "@/components/ui/Badge";
+import Badge from "@/components/ui/task/Badge";
 import { motion } from "framer-motion";
 import TaskCheckbox from "./TaskCheckbox";
 

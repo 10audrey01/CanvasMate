@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import NavBar from "@/components/ui/NavBar";
+import NavBar from "@/components/ui/header/NavBar";
 
 export default function NavBarWrapper({ children }) {
   const pathname = usePathname();
@@ -9,7 +9,7 @@ export default function NavBarWrapper({ children }) {
   const shouldShowNavBar = !hideNavOnRoutes.includes(pathname);
 
   return (
-    <main className="min-h-screen flex flex-col bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600">
+    <main className="min-h-screen flex flex-col">
       {shouldShowNavBar && <NavBar />}
       {children}
     </main>

@@ -7,11 +7,11 @@ import { CirclePlus } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useDragContext } from "@/contexts/DragContext";
 import { ColorPicker } from "antd";
-import CanvasTask from "./CanvasTask";
-import UserTask from "./UserTask";
-import NewTaskModal from "./NewTaskModal";
+import UserTask from "../task/UserTask";
+import NewTaskModal from "../modal/NewTaskModal";
 import CompleteTaskSection from "./CompleteTaskSection";
 import { motion } from "framer-motion";
+import CanvasTask from "../task/CanvasTask";
 
 export default function TaskList({
   list,
@@ -166,7 +166,7 @@ export default function TaskList({
               >
                 <img
                   style={{ width: 32 }}
-                  className="transition-transform duration-300 ease-in-out hover:scale-101 cursor-pointer"
+                  className="transition-transform duration-300 ease-in-out hover:scale-105 cursor-pointer"
                   alt="Colour Wheel Icon"
                   src="/colour-wheel.svg"
                 />

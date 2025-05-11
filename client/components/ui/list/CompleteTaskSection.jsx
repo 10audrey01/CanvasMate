@@ -1,5 +1,6 @@
-import CanvasTask from "./CanvasTask";
-import UserTask from "./UserTask";
+import CanvasTask from "../task/CanvasTask";
+import UserTask from "../task/UserTask";
+
 
 export default function CompleteTaskSection({ tasks, onToggle, list }) {
   if (!tasks || tasks.length === 0) {

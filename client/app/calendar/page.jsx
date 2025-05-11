@@ -15,11 +15,11 @@ import { ClipLoader } from "react-spinners";
 import { motion } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import PriorityBadge from "@/components/ui/PriorityBadge";
-import Badge from "@/components/ui/Badge";
+import PriorityBadge from "@/components/ui/task/PriorityBadge";
+import Badge from "@/components/ui/task/Badge";
 import CanvasLogo from "@/components/ui/CanvasLogo";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import Sidebar from "@/components/ui/Sidebar";
+import Sidebar from "@/components/ui/sidebar/Sidebar";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a

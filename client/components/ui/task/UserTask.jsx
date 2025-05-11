@@ -1,12 +1,12 @@
 import { CalendarClock, ChevronDown, ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
-import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
+import SubtaskDropdownSection from "@/components/ui/task/SubtaskSection";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
-import Badge from "@/components/ui/Badge";
+import Badge from "@/components/ui/task/Badge";
 import { motion } from "framer-motion";
 import TaskCheckbox from "./TaskCheckbox";
-import TaskOverviewModal from "./TaskOverviewModal";
+import TaskOverviewModal from "../modal/TaskOverviewModal";
 import { useDragContext } from "@/contexts/DragContext";
 
 export default function UserTask({ task, onToggle, list }) {
