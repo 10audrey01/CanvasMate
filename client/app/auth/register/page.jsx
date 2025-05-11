@@ -24,7 +24,6 @@ export default function SignInPage() {
 
   return (
     <main className="auth">
-      <h1 className="mb-2 text-2xl font-semibold">Register</h1>
       <form onSubmit={handleSubmit} className="auth__form">
         <div className="flex flex-col gap-2">
           <div>
@@ -50,7 +49,7 @@ export default function SignInPage() {
             type="submit"
             className="bg-indigo-500 text-white w-full mt-6 rounded-xl p-2 hover:bg-indigo-600 transition-colors duration-300"
           >
-            Register!
+            Register
           </button>
         </div>
 
