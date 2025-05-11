@@ -49,7 +49,7 @@ export default function ConfirmDeleteModal({
             </div>
 
             <h2 className="text-2xl font-semibold mb-2 text-white">Are you sure?</h2>
-            <p className="text-gray-400 mb-6">
+            <p className="text-white mb-6">
               Do you really want to delete{" "}
               <strong>
                 {subtask ? subtask.name : task ? task.taskName : list.listName}?{" "}

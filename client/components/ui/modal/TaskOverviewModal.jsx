@@ -125,7 +125,7 @@ export default function TaskOverviewModal({
               onClick={handleModalClick}
             >
               {/* Header */}
-              <div className="p-6 border-b flex justify-between items-center">
+              <div className="p-6 border-b border-white flex justify-between items-center">
                 <h2 className="text-3xl font-bold text-white">
                   {subtask
                     ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}`
@@ -310,8 +310,8 @@ export default function TaskOverviewModal({
 
               {/* Footer */}
               {isEditing && (
-                <div className="p-6 border-t flex justify-end gap-2">
-                  <ModalCancelButton onClick={handleCancelEditing} />
+                <div className="p-6 border-t border-white flex justify-end gap-2">
+                  <ModalCancelButton onClick={handleCancelEditing} className = "bg-red-600 hover:bg-red-700 text-white" />
                   <ModalSubmitButton
                     name="Confirm"
                     onClick={handleSubmit}
