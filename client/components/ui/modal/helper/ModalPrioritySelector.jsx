@@ -7,7 +7,7 @@ export default function ModalPrioritySelector({ value, onChange }) {
       <select
         value={value}
         onChange={onChange}
-        className="w-full border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
+        className="w-full px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 bg-white text-gray-900"
       >
         <option value="Low">Low</option>
         <option value="Medium">Medium</option>

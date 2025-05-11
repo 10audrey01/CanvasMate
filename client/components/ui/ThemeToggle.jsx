@@ -1,29 +1,8 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
-
-  // Initialize theme on component mount
-  useEffect(() => {
-    // Get the current theme from HTML attribute or localStorage
-    const currentTheme =
-      document.documentElement.getAttribute("data-theme") ||
-      localStorage.getItem("theme") ||
-      "light";
-    setTheme(currentTheme);
-  }, []);
-
-  // Update theme when the state changes
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-
-    // Update HTML attribute and save to localStorage
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
+  const {theme, toggleTheme} = useTheme();
 
   return (
     <button

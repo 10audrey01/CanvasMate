@@ -32,5 +32,3 @@ export default function ModalDatePicker({
     </>
   );
 }
-
-"w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 z-50"
