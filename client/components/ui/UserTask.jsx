@@ -1,21 +1,26 @@
-import { CalendarClock, ChevronDown, ChevronRight, Pencil } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import SubtaskDropdownSection from "@/components/ui/SubtaskSection";
 import formatDate from "@/lib/formatDate";
 import PriorityBadge from "./PriorityBadge";
 import Badge from "@/components/ui/Badge";
+import { motion } from "framer-motion";
+import TaskCheckbox from "./TaskCheckbox";
 import TaskOverviewModal from "./TaskOverviewModal";
+import { useDragContext } from "@/contexts/DragContext";
 
 export default function UserTask({ task, onToggle, list }) {
+  const { isDragging } = useDragContext();
+
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSubtaskDropdownOpen, setSubtaskDropdownOpen] = useState(false);
   const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
-  const toggleSubtaskModal = () => {
+  const toggleSubtaskDropdown = () => {
     setSubtaskDropdownOpen((prev) => !prev);
   };
 
-  const handleToggle = () => {
+  const handleTaskToggle = () => {
     const newCompletedValue = !isCompleted;
     setIsCompleted(newCompletedValue);
     onToggle(task, newCompletedValue);
@@ -23,40 +28,40 @@ export default function UserTask({ task, onToggle, list }) {
 
   return (
     <div>
-      <div className="flex flex-col hover:bg-white/20 px-2 pb-2 mb-4 rounded-sm">
+      <motion.div
+        layout={!isDragging.current}
+        whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.2)" }}
+        className="flex flex-col px-2 pb-2 mb-4 rounded-sm"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center">
-            <input
-              id={task._id}
-              type="checkbox"
-              className="mr-4"
-              checked={isCompleted}
-              onChange={handleToggle}
+            <TaskCheckbox
+              task={task}
+              isCompleted={isCompleted}
+              onToggle={handleTaskToggle}
             />
-            <span
-              className={
-                isCompleted
-                  ? "line-through text-gray-500 text-left"
-                  : "text-left"
-              }
-            >
-              {task.taskName}
-            </span>
           </div>
           <div className="flex items-center gap-3">
-            <button
-              onClick={toggleSubtaskModal}
-              className="text-sm text-blue-400 hover:text-blue-600 flex items-center"
+            <motion.button
+              layout={!isDragging.current}
+              initial={false}
+              onClick={toggleSubtaskDropdown}
+              className="text-sm text-blue-400 flex items-center cursor-pointer hover:text-blue-600"
+              transition={{ duration: 0.3 }}
             >
-              {isSubtaskDropdownOpen ? (
-                <ChevronDown size={18} />
-              ) : (
+              <motion.div
+                initial={false}
+                animate={{ rotate: isSubtaskDropdownOpen ? 90 : 0 }}
+                transition={{
+                  duration: 0.3,
+                }}
+              >
                 <ChevronRight size={18} />
-              )}
-              <span>Subtasks</span>
-            </button>
+              </motion.div>
+              <span className="ml-1">Subtasks</span>
+            </motion.button>
             <button onClick={() => setisOverviewModalOpen(true)}>
-              <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
+              <Info className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600 " />
             </button>
             <TaskOverviewModal
               isOpen={isOverviewModalOpen}
@@ -83,15 +88,26 @@ export default function UserTask({ task, onToggle, list }) {
           </div>
         </div>
 
-        {isSubtaskDropdownOpen && (
+        <motion.div
+          initial={false}
+          animate={{
+            height: isSubtaskDropdownOpen ? "auto" : 0,
+            opacity: isSubtaskDropdownOpen ? 1 : 0,
+          }}
+          transition={{
+            duration: 0.3,
+            ease: "easeInOut",
+          }}
+          style={{ overflow: "hidden" }}
+        >
           <SubtaskDropdownSection
             task={task}
             isOpen={isSubtaskDropdownOpen}
-            closeModal={toggleSubtaskModal}
+            closeModal={toggleSubtaskDropdown}
             list={list}
           />
-        )}
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }

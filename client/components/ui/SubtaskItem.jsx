@@ -1,31 +1,39 @@
-import { CalendarClock, Trash2, Pencil } from "lucide-react";
+import { CalendarClock, Trash2, Info } from "lucide-react";
 import { useState } from "react";
 import DateBadge from "./Badge";
 import PriorityBadge from "./PriorityBadge";
 import formatDate from "@/lib/formatDate";
 import SubtaskOverviewModal from "./TaskOverviewModal";
+import { motion } from "framer-motion";
+import { useDragContext } from "@/contexts/DragContext";
+import TaskCheckbox from "./TaskCheckbox";
 
 export default function SubtaskItem({ subtask, onToggle, list, task }) {
+  const { isDragging } = useDragContext();
+  const [isCompleted, setIsCompleted] = useState(subtask.completed);
   const [isOverviewModalOpen, setisOverviewModalOpen] = useState(false);
 
+  const handleTaskToggle = () => {
+    setIsCompleted(!isCompleted);
+    onToggle(subtask, isCompleted);
+  };
+
   return (
-    <div className="flex flex-col w-full mb-1">
+    <motion.div
+      layout={!isDragging.current}
+      className="flex flex-col w-full mb-1"
+    >
+      {/* <div className="flex flex-col w-full mb-1"> */}
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center">
-          <input
-            type="checkbox"
-            className="mr-2"
-            checked={subtask.completed}
-            onChange={() => onToggle(subtask._id, subtask.completed)}
+          <TaskCheckbox
+            task={subtask}
+            isCompleted={isCompleted}
+            onToggle={handleTaskToggle}
           />
-          <span
-            className={subtask.completed ? "line-through text-gray-400" : ""}
-          >
-            {subtask.name}
-          </span>
         </div>
         <button onClick={() => setisOverviewModalOpen(true)}>
-          <Pencil className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600" />
+          <Info className="text-white-400 w-4 h-4 cursor-pointer hover:text-blue-600" />
         </button>
       </div>
       <div className="flex gap-2 flex-wrap mt-1">
@@ -54,6 +62,6 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
         task={task}
         subtask={subtask}
       />
-    </div>
+    </motion.div>
   );
 }
