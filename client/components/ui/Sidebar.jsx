@@ -22,15 +22,10 @@ export default function Sidebar({
     <div className="w-64 min-w-64 h-full">
       {!isCalendar && (
         <>
-          <ViewModeFilter
-            viewMode={viewMode}
-            setViewMode={setViewMode}
-            isCalendar={isCalendar}
-          />
+          <ViewModeFilter viewMode={viewMode} setViewMode={setViewMode} />
           <AggregatedToggle
             isAggregated={isAggregated}
             setIsAggregated={setIsAggregated}
-            isCalendar={isCalendar}
           />
         </>
       )}
