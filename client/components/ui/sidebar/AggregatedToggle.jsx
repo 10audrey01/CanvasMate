@@ -23,7 +23,7 @@ export default function AggregatedToggle({ isAggregated, setIsAggregated }) {
           </label>
         </div>
       </div>
-      <div className="flex items-center mt-4 pt-2 border-t border-gray-700"></div>
+      <div className="flex items-center mt-4 pt-2 border-t border-white"></div>
     </div>
   );
 }
