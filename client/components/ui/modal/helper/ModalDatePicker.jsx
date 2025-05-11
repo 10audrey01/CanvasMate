@@ -12,7 +12,7 @@ export default function ModalDatePicker({
 }) {
   return (
     <>
-      <div className={name === "Due Date" ? "text-sm font-semibold mb-1" : "text-xs font-semibold mb-1" }>{name}</div>
+      <div className={name === "Due Date" ? "text-sm font-semibold mb-1 text-white" : "text-xs font-semibold mb-1 text-white" }>{name}</div>
       <DatePicker showTime={{ format: 'HH:mm'}}
        value={value}
         format="DD-MM-YYYY HH:mm"

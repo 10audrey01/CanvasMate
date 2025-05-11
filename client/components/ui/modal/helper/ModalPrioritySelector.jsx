@@ -3,7 +3,7 @@ import { getPriorityColor, getPriorityDot } from "@/lib/getPriority";
 export default function ModalPrioritySelector({ value, onChange }) {
   return (
     <>
-      <div className="text-sm font-semibold mb-1">Priority</div>
+      <div className="text-sm font-semibold mb-1 text-white">Priority</div>
       <select
         value={value}
         onChange={onChange}

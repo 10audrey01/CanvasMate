@@ -89,7 +89,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
             >
               {/* Header */}
               <div className="p-6 border-b">
-                <h2 className="text-2xl font-bold">
+                <h2 className="text-2xl font-bold text-white">
                   {task ? "Add New Subtask" : "Add New Task"}
                 </h2>
                 <p className="text-gray-400 mt-1">
@@ -123,7 +123,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                   {/* Due Date */}
                   <div className="space-y-2">
-                    <div className="text-sm font-semibold mb-1 flex-1">
+                    <div className="text-sm font-semibold mb-1 flex-1 text-white">
                       Due Date
                       <span className="ml-1 text-gray-400 italic font-normal">
                         (Optional)
@@ -141,7 +141,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold mb-1 flex-1">
+                  <div className="text-sm font-semibold mb-1 flex-1 text-white">
                     Description
                     <span className="ml-1 text-gray-400 italic font-normal">
                       (Optional)
@@ -157,7 +157,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                 {/* Scheduled Time */}
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold mb-1">
+                  <div className="text-sm font-semibold mb-1 text-white">
                     Scheduled Time To Work On
                     <span className="ml-1 text-gray-400 italic font-normal">
                       (Optional) Fill in both or none

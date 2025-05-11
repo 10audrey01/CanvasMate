@@ -126,7 +126,7 @@ export default function TaskOverviewModal({
             >
               {/* Header */}
               <div className="p-6 border-b flex justify-between items-center">
-                <h2 className="text-3xl font-bold">
+                <h2 className="text-3xl font-bold text-white">
                   {subtask
                     ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}`
                     : `${isEditing ? "Edit" : ""} ${task.taskName}`}
@@ -161,7 +161,7 @@ export default function TaskOverviewModal({
                     />
                   ) : (
                     <div>
-                      <h3 className="text-lg font-semibold underline mb-0">Task Name</h3>
+                      <h3 className="text-lg font-semibold underline mb-0 text-white">Task Name</h3>
                       <p className="text-white text-base">{taskName || "No name"}</p>
                     </div>
                   )}
@@ -177,7 +177,7 @@ export default function TaskOverviewModal({
                       />
                     ) : (
                       <div>
-                        <h3 className="text-lg font-semibold underline">Priority</h3>
+                        <h3 className="text-lg font-semibold underline text-white">Priority</h3>
                         <p className="text-white capitalize text-base">
                           {priority || "None"}
                         </p>
@@ -200,7 +200,7 @@ export default function TaskOverviewModal({
                       </div>
                     ) : (
                       <div>
-                        <div className="text-lg font-semibold underline mb-0">Due Date</div>
+                        <div className="text-lg font-semibold underline mb-0 text-white">Due Date</div>
                         <p className="text-white text-base">
                           {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
                         </p>
@@ -223,7 +223,7 @@ export default function TaskOverviewModal({
                     </div>
                   ) : (
                     <div>
-                      <div className="text-lg font-semibold mb-0 underline">Description</div>
+                      <div className="text-lg font-semibold mb-0 underline text-white">Description</div>
                       <p className="text-white whitespace-pre-wrap text-base">
                         {description || "No description"}
                       </p>
@@ -261,7 +261,7 @@ export default function TaskOverviewModal({
                     </div>
                   ) : (
                     <div>
-                      <h3 className="text-lg font-semibold underline mb-0">
+                      <h3 className="text-lg font-semibold underline mb-0 text-white">
                         Scheduled Time To Work On
                       </h3>
                       <div className="text-white space-y-1">
@@ -286,10 +286,10 @@ export default function TaskOverviewModal({
               {/* Subtask Progress Indicator */}
               {!subtask && total > 0 && (
                 <div className="px-6 pb-6 space-y-2">
-                  <h3 className="text-sm font-semibold text-gray-700">
+                  <h3 className="text-lg font-semibold text-white underline">
                     Subtask Progress
                   </h3>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-white">
                     {completed} of {total} completed ({progressPercent}%)
                   </p>
                   <div className="w-full bg-gray-200 rounded-full h-2">

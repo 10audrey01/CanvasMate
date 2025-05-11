@@ -1,7 +1,7 @@
 export default function ModalNameInput({ placeholder, value, onChange }) {
   return (
     <>
-      <div className="text-sm font-semibold mb-1">Name</div>
+      <div className="text-sm font-semibold mb-1 text-white">Name</div>
       <input
         type="text"
         placeholder={placeholder}
