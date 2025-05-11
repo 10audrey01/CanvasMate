@@ -5,15 +5,19 @@
 // users, and useTodoLists for fetching the user's todo lists.
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
+import { Popover } from "antd";
+import { CalendarClock } from "lucide-react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import "react-toastify/dist/ReactToastify.css";
-
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { Sidebar } from "@/components/ui/Sidebar";
+import PriorityBadge from "@/components/ui/PriorityBadge";
+import Badge from "@/components/ui/Badge";
+import CanvasLogo from "@/components/ui/CanvasLogo";
+import { useTodoListsContext } from "@/contexts/TodoListContext";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
@@ -28,6 +32,7 @@ export default function CalendarPage() {
     editTodoList,
     addTodoList,
   } = useTodoListsContext();
+
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
@@ -89,15 +94,25 @@ export default function CalendarPage() {
     }
 
     try {
-      if (!event.extendedProps.isSubtask) {
-        // Path 1: Task
+      if (!event.extendedProps.isSubtask && !event.extendedProps.isScheduledTime) {
+        // Path 1: Task without scheduled time
         await editTask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
           { dueDate: event.start }
         );
+      } else if (!event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+        // Path 2: Task with scheduled time
+        await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+        );
       } else if (!event.extendedProps.isScheduledTime) {
-        // Path 2: Subtask without scheduled time
+        // Path 3: Subtask without scheduled time
         await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -105,7 +120,7 @@ export default function CalendarPage() {
           { dueDate: event.start }
         );
       } else {
-        // Path 3: Subtask with scheduled time
+        // Path 4: Subtask with scheduled time
         await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -113,7 +128,6 @@ export default function CalendarPage() {
           {
             startTime: event.start,
             endTime: event.end,
-  
           }
         );
       }
@@ -128,29 +142,18 @@ export default function CalendarPage() {
       console.error("Error updating event:", error);
     }
   };
-   
-  // Temporary function to log event details for debugging
-  const handleEventClick = (info) => {
-    const { event } = info;
-    console.log("Event Details:", {
-      title: event.title,
-      start: event.start,
-      end: event.end,
-      isSubtask: event.extendedProps.isSubtask,
-      listId: event.extendedProps.listId,
-      taskId: event.extendedProps.taskId,
-      subtaskId: event.extendedProps.subtaskId,
-    });
-  };
+
 
   // Function to handle event resizing
   const handleEventResize = async (info) => {
     const { event } = info;
 
     // Only handle resizing for subtasks with scheduled time
-    if (event.extendedProps.isSubtask && event.extendedProps.isScheduledTime) {
+    if (event.extendedProps.isScheduledTime) {
       try {
-        await editSubtask(
+        if (event.extendedProps.isSubtask){
+          // If the event is a subtask, update the subtask 
+          await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
           event.extendedProps.subtaskId,
@@ -158,7 +161,18 @@ export default function CalendarPage() {
             startTime: event.start,
             endTime: event.end,
           }
-        );
+          );
+        } else {
+          // If the event is not a subtask, update the task 
+          await editTask(
+          event.extendedProps.listId,
+          event.extendedProps.taskId,
+          {
+            startTime: event.start,
+            endTime: event.end,
+          }
+          );
+        }
 
         // Update the local state
         setEvents((prevEvents) =>
@@ -183,14 +197,90 @@ export default function CalendarPage() {
     }
   };
 
+  // This function defines what information the popover(tooltip) displays. 
+  // It is called when defining the content of a popover in the function.
+  // `eventWithPopover()`. 
+  const popoverContent = (eventInfo) => {
+    console.log(eventInfo.start)
+    return(
+      <div className="flex flex-col">
+        <div className="flex items-center">
+          <div className="flex gap-2 flex-wrap mt-1">
+            {eventInfo.start && (
+              <Badge
+                icon={
+                  <CalendarClock className="inline my-0.5 mr-2" size={16} />
+                }
+                // Option 1: If the event is scheduled for longer than 24 hours, display both days in the range (e.g 19 Mon 05:00 - 21 Wed 07:00)
+                // Option 2: If the event is scheduled but not longer than 24 hours, display the day and the hour range (e.g 19 Mon, 05:00 - 07:00)
+                // Option 3: If the event is not scheduled, display the start time (e.g 19 Mon, 05:00)
+                value={
+                  eventInfo.extendedProps.isScheduledTime
+                    ? isMoreThanOneDay(eventInfo.end, eventInfo.start)
+                      ? `${getDateAsString(eventInfo.start, false)} ${getDateAsString(eventInfo.start, true)} - ${getDateAsString(eventInfo.end, false)} ${getDateAsString(eventInfo.end, true)}` // Option 1
+                      : `${getDateAsString(eventInfo.start, false)}, ${getDateAsString(eventInfo.start, true)} - ${getDateAsString(eventInfo.end, true)}` // Option 2
+                    : `${getDateAsString(eventInfo.start, false)}, ${getDateAsString(eventInfo.start, true)}` // Option 3
+                }
+              />
+            )}
+            <PriorityBadge priority={eventInfo.extendedProps.priority} />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  // This function defines the content of each event
+  // It is called in the `eventContent` property in the FullCalendar component
+  const eventWithPopover = (eventInfo) => {
+    const { event } = eventInfo
+
+    // If the task is a canvas task, we want the title of the Popover to include the Canvas Icon
+    const popOverTitle = (
+      <span className="flex items-center gap-8 justify-between">
+        <span>{event.title}</span>
+        {event.extendedProps.isCanvasTask && <CanvasLogo className="h-5" />}
+      </span>
+    );
+
+    return (
+      <Popover title={popOverTitle} content={popoverContent(event)} trigger="click">
+        <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
+          <div 
+            style={{
+              backgroundColor: event.backgroundColor || event.borderColor || '#3788d8',
+              width: 10,
+              height: 10,
+              borderRadius: '50%',
+              marginRight: 5,
+              flexShrink: 0,
+              flexGrow: 0
+            }}
+          />
+          <div className="fc-event-title">{
+              // Option 1: If the event is scheduled (for under and over 24 hours), display start time, end time and the title (e.g 11:00 - 14:00 Shopping - Scheduled Time) 
+              // Option 2: If the event is not scheduled, display the start time (due date) and the title (e.g 11.59 A1)
+              event.extendedProps.isScheduledTime ? `${getDateAsString(event.start, true)} - ${getDateAsString(event.end, true)} ${event.title}` 
+                : `${getDateAsString(event.start, true)} ${event.title}`
+
+            }
+          </div>
+        </div>
+      </Popover>
+     )
+  }
+
   // The useEffect hook fetches and formats tasks and subtasks into events when
   // the todoLists data is available. It updates the formattedEvents whenever
   // the todoLists, isLoading, or error values change.
   useEffect(() => {
     if (!isLoading && !error) {
       const formattedEvents = todoLists
-        .filter((list) => list.isViewing) // Only include lists where isViewing is true
+        // Only include lists where isViewing is true
+        .filter((list) => list.isViewing) 
+        // Flatten the lists and their tasks/subtasks into a single array of events
         .flatMap((list) =>
+          //
           list.tasks.flatMap((task) => [
             {
               title: task.taskName,
@@ -199,25 +289,57 @@ export default function CalendarPage() {
               color: list.colour,
               extendedProps: {
                 isSubtask: false,
-                isCanvasTask: task.type === "canvas",
+                isScheduledTime: false,
+              isCanvasTask: task.type === "canvas",
                 listId: list._id,
                 taskId: task._id,
-              },
+                priority: task.priority,
             },
-            ...task.subtasks.flatMap((subtask) => [
+            },
+            // If the task has a scheduled time, create an event for it
+            // If the task is scheduled for more than 24 hours, display it as a block
+            // Otherwise, display it as a normal event
+            ...(task.startTime && task.endTime
+            ? [
+              {
+                 title: `${task.taskName} - Scheduled Time`,
+                  start: task.startTime,
+                  end: task.endTime,
+                  color: list.colour,
+                  ...( isMoreThanOneDay(task.endTime, task.startTime)
+                    ? { display: "block" }
+                    : {}),
+                  extendedProps: {
+                    isSubtask: false,
+                    isCanvasTask: task.type === "canvas",
+                    isScheduledTime: true,
+                    listId: list._id,
+                    taskId: task._id,
+                    priority: task.priority,
+                  },
+              },
+            ]
+          : []),
+          // Flatten the subtasks of the task into events
+          ...task.subtasks.flatMap((subtask) => [
               {
                 title: subtask.name,
                 start: subtask.dueDate,
                 end: subtask.dueDate,
                 color: list.colour,
-                extendedProps: {
+                priority: subtask.priority,
+              extendedProps: {
                   isSubtask: true,
                   isScheduledTime: false,
                   listId: list._id,
                   taskId: task._id,
                   subtaskId: subtask._id,
-                },
+                  priority: subtask.priority,
               },
+              },
+              // If the subtask has a scheduled time, create an event for it
+              // If the subtask is scheduled for more than 24 hours, display it as a block
+              // Otherwise, display it as a normal event
               ...(subtask.startTime && subtask.endTime
                 ? [
                     {
@@ -225,13 +347,17 @@ export default function CalendarPage() {
                       start: subtask.startTime,
                       end: subtask.endTime,
                       color: list.colour,
-                      extendedProps: {
+                      ...( isMoreThanOneDay(subtask.endTime, subtask.startTime)
+                      ? { display: "block" }
+                      : {}),
+                    extendedProps: {
                         isSubtask: true,
                         isScheduledTime: true,
                         listId: list._id,
                         taskId: task._id,
                         subtaskId: subtask._id,
-                      },
+                        priority: subtask.priority,
+                    },
                     },
                   ]
                 : []),
@@ -282,16 +408,41 @@ export default function CalendarPage() {
                 eventDisplay="list-item"
                 // Handle drag-and-drop
                 eventDrop={handleEventDrop} 
-                eventClick={handleEventClick} 
-                // Handle resizing
+                    // Handle resizing
                 eventResize={handleEventResize}
                 // Allow resizing from the start of the event
                 eventResizableFromStart={true}
-              />
+                eventContent={eventWithPopover}
+          />
             </div>
           </div>
         </div>
       </div>
     </ProtectedUserRoute>
   );
+}
+
+// Helper function to transform a date into a string
+const getDateAsString = (date, isHourFormat) => {
+  // If isHourFormat is true, we only want to return the hours of the date
+  // Otherwise we only return the day name and day number
+  const options = isHourFormat
+    ? {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: false,
+      }
+    : {
+        weekday: "short", 
+        day: "numeric",   
+      };
+
+  return new Date(date).toLocaleString("en-US", options);
+};
+
+
+// Helper function to check if the difference between two dates are 
+// more than 24 hours
+const isMoreThanOneDay = (endDate, startDate) => {
+  return new Date(endDate) - new Date(startDate) > 86400000
 }
