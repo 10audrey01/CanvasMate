@@ -34,6 +34,7 @@ export default function NavBar() {
     window.location.href = "/auth/login";
   };
 
+  console.log("user in navbar", user);
   return (
     <div className="flex flex-col">
       <div className="p-6 flex flex-col h-[13vh]">
