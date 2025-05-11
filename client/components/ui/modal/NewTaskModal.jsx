@@ -88,7 +88,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
             >
               {/* Header */}
-              <div className="p-6 border-b broder-white">
+              <div className="p-6 border-b border-white">
                 <h2 className="text-2xl font-bold text-white">
                   {task ? "Add New Subtask" : "Add New Task"}
                 </h2>
