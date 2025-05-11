@@ -88,7 +88,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
             >
               {/* Header */}
-              <div className="p-6 border-b">
+              <div className="p-6 border-b broder-white">
                 <h2 className="text-2xl font-bold text-white">
                   {task ? "Add New Subtask" : "Add New Task"}
                 </h2>
@@ -187,7 +187,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               </div>
 
               {/* Footer */}
-              <div className="p-6 border-t flex justify-end gap-2">
+              <div className="p-6 border-t border-white flex justify-end gap-2">
                 <ModalCancelButton onClick={resetAndCloseForm} className = "bg-red-600 hover:bg-red-700 text-white" />
                 <ModalSubmitButton
                   name={"Add Task"}
