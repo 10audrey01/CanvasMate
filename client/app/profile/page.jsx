@@ -4,6 +4,9 @@ import { useAuthContext } from "@/hooks/useAuthContext";
 import { useEffect, useState } from "react";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 import { FaUser } from "react-icons/fa";
+import Avatar from "@/components/ui/Avatar";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
 export default function ProfilePage() {
   const { user } = useAuthContext();
@@ -13,7 +16,7 @@ export default function ProfilePage() {
   useEffect(() => {
     const fetchUserInfo = async () => {
       try {
-        const response = await fetch("http://localhost:8080/api/users/me", {
+        const response = await fetch(`${API_BASE_URL}/api/users/me`, {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },
@@ -36,7 +39,7 @@ export default function ProfilePage() {
 
   return (
     <ProtectedUserRoute>
-      <div className="bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 p-8 min-h-screen flex flex-col justify-center items-center">
+      <div className="p-8 flex flex-col justify-center items-center">
         <div className="text-white w-full max-w-2xl p-6 rounded-2xl shadow-lg bg-white/20">
           <h1 className="text-4xl font-bold mb-6 text-center">
             <FaUser className="inline mr-2 text-3xl" />
@@ -48,12 +51,8 @@ export default function ProfilePage() {
               {/* Profile Picture Section */}
               <div className="flex justify-center mb-6">
                 {/* Avatar with fallback icon */}
-                {userInfo.profilePicture ? (
-                  <img
-                    src={userInfo.profilePicture}
-                    alt="Profile Picture"
-                    className="w-32 h-32 rounded-full object-cover border-4 border-white"
-                  />
+                {userInfo ? (
+                  <Avatar username={user.username} size={100} className={" border-4 border-white"}></Avatar>
                 ) : (
                   <div className="w-32 h-32 rounded-full bg-gray-500 flex justify-center items-center text-white">
                     <FaUser size={40} />

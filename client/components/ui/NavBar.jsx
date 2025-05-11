@@ -18,12 +18,13 @@ import {
 
 import { useLogout } from "@/hooks/useLogout";
 import { useAuthContext } from "@/hooks/useAuthContext";
+import Avatar from "./Avatar";
 
 import ActiveLink from "@/components/ui/ActiveLink";
 
 export default function NavBar() {
   const { logout } = useLogout();
-  const { dispatch } = useAuthContext();
+  const { dispatch, user } = useAuthContext();
 
   const handleLogout = () => {
     logout(dispatch);
@@ -32,6 +33,7 @@ export default function NavBar() {
     window.location.href = "/auth/login";
   };
 
+  console.log("user in navbar", user)
   return (
     <div className="flex flex-col">
       <div className="p-6 flex flex-col h-[13vh]">
@@ -57,7 +59,7 @@ export default function NavBar() {
                   variant="ghost"
                   className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
                 >
-                  <User className="h-5 w-5 text-white" />
+                  <Avatar username={user ? user.username : "default" } ></Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
