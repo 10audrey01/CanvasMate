@@ -84,6 +84,16 @@ export default function UserTask({ task, onToggle, list }) {
                   value={formatDate(task.dueDate)}
                 />
               )}
+              {task.startTime && (
+                <div className="flex items-center text-xs bg-gray-300/30 rounded-full px-2 py-0.5 text-gray-700">
+                  Start: {formatDate(task.startTime)}
+                </div>
+              )}
+              {task.endTime && (
+                <div className="flex items-center text-xs bg-gray-300/30 rounded-full px-2 py-0.5 text-gray-700">
+                  End: {formatDate(task.endTime)}
+                </div>
+              )}
             </div>
           </div>
         </div>
