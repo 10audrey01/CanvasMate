@@ -19,12 +19,13 @@ import {
 
 import { useLogout } from "@/hooks/useLogout";
 import { useAuthContext } from "@/hooks/useAuthContext";
+import Avatar from "./Avatar";
 
 import ActiveLink from "@/components/ui/ActiveLink";
 
 export default function NavBar() {
   const { logout } = useLogout();
-  const { user, dispatch } = useAuthContext();
+  const { dispatch, user } = useAuthContext();
 
   const handleLogout = () => {
     logout(dispatch);
@@ -58,7 +59,7 @@ export default function NavBar() {
                   variant="ghost"
                   className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
                 >
-                  <User className="h-5 w-5 text-white" />
+                  <Avatar username={user ? user.username : "default"}></Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -68,7 +69,11 @@ export default function NavBar() {
                 {/* Top label */}
                 <div className="w-full flex flex-col items-center">
                   <DropdownMenuSeparator className="w-full" />
-                  <CircleUser className="h-15 w-15 mb-2 stroke-[1.2]" />
+                  <Avatar
+                    username={user ? user.username : "default"}
+                    size={50}
+                    className="mb-2"
+                  />
 
                   {user && (
                     <p className="text-lg text-center">

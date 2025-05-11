@@ -14,8 +14,8 @@ export default function SignInPage() {
   const { dispatch } = useAuthContext();
 
   async function handleSubmit(e) {
-    setIsLoading(true);
     e.preventDefault();
+    setIsLoading(true);
 
     const success = await login(
       username.current,
@@ -24,10 +24,10 @@ export default function SignInPage() {
       dispatch
     );
 
-    // if user successfully logged in, redirect to the home page
+    // if user successfully logged in, redirect to the calendar page
     if (success) {
       setIsLoading(false);
-      // Redirect to the home page after successful login
+      // Redirect to the calendar page after successful login
       window.location.href = "/calendar";
     }
   }

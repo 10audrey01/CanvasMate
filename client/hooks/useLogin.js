@@ -35,10 +35,10 @@ export const useLogin = () => {
     } else {
       try {
         await axios.get(`${API_BASE_URL}/api/canvas/check`, {
-        headers: {
-          Authorization: `Bearer ${data.token}`,
-          "Canvas-Token": canvasToken,
-        },
+          headers: {
+            Authorization: `Bearer ${data.token}`,
+            "Canvas-Token": canvasToken,
+          },
         });
       } catch {
         setError("Access token check unsuccessful");
@@ -46,7 +46,7 @@ export const useLogin = () => {
         return false;
       }
 
-      console.log("CHECK SUCCESSFUL")
+      console.log("CHECK SUCCESSFUL");
 
       await axios.get(`${API_BASE_URL}/api/users/canvas/sync`, {
         headers: {
@@ -76,5 +76,5 @@ export const useLogin = () => {
       return true;
     }
   };
-  return { login, isLoading, error };
+  return { login, isLoading, setIsLoading, error };
 };
