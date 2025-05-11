@@ -9,6 +9,7 @@ import ModalPrioritySelector from "./helper/ModalPrioritySelector";
 import ModalCancelButton from "./helper/ModalCancelButton";
 import ModalSubmitButton from "./helper/ModalSubmitButton";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function NewTaskModal({ isOpen, closeModal, list, task }) {
   // If task is passed, it means we are adding a new subtask instead of a new task
@@ -19,6 +20,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
   const [endDateTime, setEndDateTime] = useState(null);
   const [description, setDescription] = useState("");
   const { addTask, addSubtaskToTask } = useTodoListsContext();
+  const { theme, toggleTheme } = useTheme();
 
   // Function to handle adding a task
   const handleSubmit = async () => {
@@ -74,7 +76,11 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
             onClick={resetAndCloseForm} // Overlay click closes modal
           >
             <motion.div
-              className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+              className={
+                theme == "light"
+                  ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+                  : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+              }
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -82,11 +88,11 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
             >
               {/* Header */}
-              <div className="p-6 border-b">
-                <h2 className="text-2xl font-bold">
+              <div className="p-6 border-b border-white">
+                <h2 className="text-2xl font-bold text-white">
                   {task ? "Add New Subtask" : "Add New Task"}
                 </h2>
-                <p className="text-gray-500 mt-1">
+                <p className="text-white mt-1">
                   {task
                     ? "Create a new subtask with name and priority."
                     : "Create a new task with name and priority."}
@@ -117,9 +123,9 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                   {/* Due Date */}
                   <div className="space-y-2">
-                    <div className="text-sm font-semibold mb-1 flex-1">
+                    <div className="text-sm font-semibold mb-1 flex-1 text-white">
                       Due Date
-                      <span className="ml-1 text-gray-400 italic font-normal">
+                      <span className="ml-1 text-white italic font-normal">
                         (Optional)
                       </span>
                     </div>
@@ -135,14 +141,14 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold mb-1 flex-1">
+                  <div className="text-sm font-semibold mb-1 flex-1 text-white">
                     Description
-                    <span className="ml-1 text-gray-400 italic font-normal">
+                    <span className="ml-1 text-white italic font-normal">
                       (Optional)
                     </span>
                   </div>
                   <textarea
-                    className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
+                    className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 bg-white text-gray-900"
                     placeholder="Enter task description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
@@ -151,9 +157,9 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
                 {/* Scheduled Time */}
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold mb-1">
+                  <div className="text-sm font-semibold mb-1 text-white">
                     Scheduled Time To Work On
-                    <span className="ml-1 text-gray-400 italic font-normal">
+                    <span className="ml-1 text-white italic font-normal">
                       (Optional) Fill in both or none
                     </span>
                   </div>
@@ -181,8 +187,8 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               </div>
 
               {/* Footer */}
-              <div className="p-6 border-t flex justify-end gap-2">
-                <ModalCancelButton onClick={resetAndCloseForm} />
+              <div className="p-6 border-t border-white flex justify-end gap-2">
+                <ModalCancelButton onClick={resetAndCloseForm} className = "bg-red-600 hover:bg-red-700 text-white" />
                 <ModalSubmitButton
                   name={"Add Task"}
                   onClick={handleSubmit}

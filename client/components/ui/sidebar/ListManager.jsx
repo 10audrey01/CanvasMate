@@ -111,7 +111,7 @@ export default function ListManager({
                 value={newListName}
                 onChange={(e) => setNewListName(e.target.value)}
                 placeholder="List name"
-                className="w-full p-1 rounded text-sm text-white bg-gray-800"
+                className="w-full p-1 border-white rounded text-sm text-white bg-gray-800 focus:outline-none focus:border"
               />
               <button
                 onClick={confirmAddList}

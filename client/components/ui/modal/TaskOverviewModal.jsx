@@ -12,6 +12,7 @@ import ModalSubmitButton from "./helper/ModalSubmitButton";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import dayjs from "dayjs";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function TaskOverviewModal({
   isOpen,
@@ -30,6 +31,7 @@ export default function TaskOverviewModal({
   const { editTask, editSubtask } = useTodoListsContext();
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
   const [taskNameError, setTaskNameError] = useState("");
+  const { theme } = useTheme()
   const subtasks = task?.subtasks || [];
   const total = subtasks.length;
   const completed = subtasks.filter((st) => st.completed).length;
@@ -119,12 +121,12 @@ export default function TaskOverviewModal({
             onClick={handleOverlayClick}
           >
             <div
-              className="bg-white rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+              className={theme == "light" ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto" : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"}
               onClick={handleModalClick}
             >
               {/* Header */}
-              <div className="p-6 border-b flex justify-between items-center">
-                <h2 className="text-2xl font-bold">
+              <div className="p-6 border-b border-white flex justify-between items-center">
+                <h2 className="text-3xl font-bold text-white">
                   {subtask
                     ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}`
                     : `${isEditing ? "Edit" : ""} ${task.taskName}`}
@@ -159,8 +161,8 @@ export default function TaskOverviewModal({
                     />
                   ) : (
                     <div>
-                      <h3 className="text-sm font-semibold">Task Name</h3>
-                      <p className="text-gray-700">{taskName || "No name"}</p>
+                      <h3 className="text-lg font-semibold underline mb-0 text-white">Task Name</h3>
+                      <p className="text-white text-base">{taskName || "No name"}</p>
                     </div>
                   )}
                 </div>
@@ -175,8 +177,8 @@ export default function TaskOverviewModal({
                       />
                     ) : (
                       <div>
-                        <h3 className="text-sm font-semibold">Priority</h3>
-                        <p className="text-gray-700 capitalize">
+                        <h3 className="text-lg font-semibold underline text-white">Priority</h3>
+                        <p className="text-white capitalize text-base">
                           {priority || "None"}
                         </p>
                       </div>
@@ -185,80 +187,97 @@ export default function TaskOverviewModal({
 
                   {/* Due Date */}
                   <div className="space-y-2 flex-1">
-                    <div className="text-sm font-semibold mb-1">Due Date</div>
                     {isEditing ? (
-                      <ModalDatePicker
-                        name=""
-                        placeholder="Select Due Date"
-                        value={dueDate}
-                        onChange={(value) => setDueDate(value)}
-                        isWithPortal={true}
-                      />
+                      <div>
+                        <div className="text-sm font-semibold mb-0 text-white">Due Date</div>
+                        <ModalDatePicker
+                          name=""
+                          placeholder="Select Due Date"
+                          value={dueDate}
+                          onChange={(value) => setDueDate(value)}
+                          isWithPortal={true}
+                        />
+                      </div>
                     ) : (
-                      <p className="text-gray-700">
-                        {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
-                      </p>
+                      <div>
+                        <div className="text-lg font-semibold underline mb-0 text-white">Due Date</div>
+                        <p className="text-white text-base">
+                          {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
+                        </p>
+                      </div>
                     )}
                   </div>
                 </div>
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <div className="text-sm font-semibold mb-1">Description</div>
                   {isEditing ? (
-                    <textarea
-                      className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
-                      placeholder={"Enter task description"}
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                    />
+                    <div>
+                      <div className="text-sm mb-0 text-white">Description</div>
+                      <textarea
+                        className="w-full max-h-30 bg-white text-gray-900 px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
+                        placeholder={"Enter task description"}
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                      />
+                    </div>
                   ) : (
-                    <p className="text-gray-700 whitespace-pre-wrap">
-                      {description || "No description"}
-                    </p>
+                    <div>
+                      <div className="text-lg font-semibold mb-0 underline text-white">Description</div>
+                      <p className="text-white whitespace-pre-wrap text-base">
+                        {description || "No description"}
+                      </p>
+                    </div>
                   )}
                 </div>
 
                 {/* Scheduling Time */}
                 <div className="space-y-2">
-                  <h3 className="text-sm font-semibold mb-1">
-                    Scheduled Time To Work On
-                  </h3>
                   {isEditing ? (
-                    <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
-                      <div className="flex-1">
-                        <ModalDatePicker
-                          name="Start"
-                          placeholder="Select Start"
-                          value={startDateTime}
-                          onChange={(value) => setStartDateTime(value)}
-                          isWithPortal={true}
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <ModalDatePicker
-                          name="End"
-                          placeholder="Select End"
-                          value={endDateTime}
-                          onChange={(value) => setEndDateTime(value)}
-                          isWithPortal={true}
-                        />
+                    <div>
+                      <h3 className="text-sm font-semibold text-white mb-0">
+                        Scheduled Time To Work On
+                      </h3>
+                      <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
+                        <div className="flex-1">
+                          <ModalDatePicker
+                            name="Start"
+                            placeholder="Select Start"
+                            value={startDateTime}
+                            onChange={(value) => setStartDateTime(value)}
+                            isWithPortal={true}
+                          />
+                        </div>
+                        <div className="flex-1">
+                          <ModalDatePicker
+                            name="End"
+                            placeholder="Select End"
+                            value={endDateTime}
+                            onChange={(value) => setEndDateTime(value)}
+                            isWithPortal={true}
+                          />
+                        </div>
                       </div>
                     </div>
                   ) : (
-                    <div className="text-gray-700 space-y-1">
-                      <p>
-                        <strong>Start:</strong>{" "}
-                        {startDateTime
-                          ? startDateTime.format("MMM D, YYYY h:mm A")
-                          : "Not set"}
-                      </p>
-                      <p>
-                        <strong>End:</strong>{" "}
-                        {endDateTime
-                          ? endDateTime.format("MMM D, YYYY h:mm A")
-                          : "Not set"}
-                      </p>
+                    <div>
+                      <h3 className="text-lg font-semibold underline mb-0 text-white">
+                        Scheduled Time To Work On
+                      </h3>
+                      <div className="text-white space-y-1">
+                        <p>
+                          <strong>Start:</strong>{" "}
+                          {startDateTime
+                            ? startDateTime.format("MMM D, YYYY h:mm A")
+                            : "Not set"}
+                        </p>
+                        <p>
+                          <strong>End:</strong>{" "}
+                          {endDateTime
+                            ? endDateTime.format("MMM D, YYYY h:mm A")
+                            : "Not set"}
+                        </p>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -267,10 +286,10 @@ export default function TaskOverviewModal({
               {/* Subtask Progress Indicator */}
               {!subtask && total > 0 && (
                 <div className="px-6 pb-6 space-y-2">
-                  <h3 className="text-sm font-semibold text-gray-700">
+                  <h3 className="text-lg font-semibold text-white underline">
                     Subtask Progress
                   </h3>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-white">
                     {completed} of {total} completed ({progressPercent}%)
                   </p>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -291,8 +310,8 @@ export default function TaskOverviewModal({
 
               {/* Footer */}
               {isEditing && (
-                <div className="p-6 border-t flex justify-end gap-2">
-                  <ModalCancelButton onClick={handleCancelEditing} />
+                <div className="p-6 border-t border-white flex justify-end gap-2">
+                  <ModalCancelButton onClick={handleCancelEditing} className = "bg-red-600 hover:bg-red-700 text-white" />
                   <ModalSubmitButton
                     name="Confirm"
                     onClick={handleSubmit}
