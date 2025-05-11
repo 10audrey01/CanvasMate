@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import {
   Calendar as CalendarIcon,
   CheckSquare,
-  Settings,
+  CircleUser,
+  LogOut,
   User,
 } from "lucide-react";
 
@@ -33,7 +34,7 @@ export default function NavBar() {
     window.location.href = "/auth/login";
   };
 
-  console.log("user in navbar", user)
+  console.log("user in navbar", user);
   return (
     <div className="flex flex-col">
       <div className="p-6 flex flex-col h-[13vh]">
@@ -59,28 +60,35 @@ export default function NavBar() {
                   variant="ghost"
                   className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
                 >
-                  <Avatar username={user ? user.username : "default" } ></Avatar>
+                  <Avatar username={user ? user.username : "default"}></Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild className="cursor-pointer">
-                  <a href="/profile">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
-                  </a>
-                </DropdownMenuItem>
+              <DropdownMenuContent
+                align="end"
+                className="bg-indigo-600 h-50 w-45 flex flex-col justify-between items-center rounded-lg shadow-lg p-2 text-white"
+              >
+                {/* Top label */}
+                <div className="w-full flex flex-col items-center">
+                  <DropdownMenuSeparator className="w-full" />
+                  <Avatar
+                    username={user ? user.username : "default"}
+                    size={50}
+                    className="mb-2"
+                  />
 
-                <DropdownMenuItem className="cursor-pointer">
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Settings</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                  {user && (
+                    <p className="text-lg text-center">
+                      Hi, {user.username || "No username available"}!
+                    </p>
+                  )}
+                </div>
+
+                {/* Bottom logout button */}
                 <DropdownMenuItem
                   onClick={handleLogout}
-                  className="cursor-pointer"
+                  className="cursor-pointer hover:bg-white/20 w-full flex items-center justify-center rounded-lg p-2 pr-4 text-sm"
                 >
+                  <LogOut className="h-5 w-5" />
                   Log out
                 </DropdownMenuItem>
               </DropdownMenuContent>

@@ -3,10 +3,10 @@
 import TaskList from "@/components/ui/TaskList";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import { useDragContext } from "@/contexts/DragContext";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { ClipLoader } from "react-spinners";
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
-import { Sidebar } from "@/components/ui/Sidebar";
+import Sidebar from "@/components/ui/Sidebar";
 import { useState } from "react";
 import {
   DndContext,
@@ -238,8 +238,8 @@ export default function TasksPage() {
   return (
     <ProtectedUserRoute>
       {isLoading ? (
-        <div className="flex flex-col min-h-[50vh] items-center justify-center text-white">
-          <ClipLoader color="#ffffff" size={50} />
+        <div className="flex flex-col min-h-[65vh] items-center justify-center text-white">
+          <ClipLoader color="#ffffff" size={75} />
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center h-screen text-white">

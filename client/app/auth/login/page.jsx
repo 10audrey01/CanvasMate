@@ -4,18 +4,19 @@ import { useRef } from "react";
 import "../auth.css";
 import { useLogin } from "@/hooks/useLogin";
 import { useAuthContext } from "@/hooks/useAuthContext";
+import { ClipLoader } from "react-spinners";
 
 export default function SignInPage() {
   const username = useRef("");
   const password = useRef("");
   const canvasToken = useRef("");
-  const { login, isLoading, error } = useLogin();
+  const { login, isLoading, setIsLoading, error } = useLogin();
   const { dispatch } = useAuthContext();
 
   async function handleSubmit(e) {
     e.preventDefault();
-    
-  
+    setIsLoading(true);
+
     const success = await login(
       username.current,
       password.current,
@@ -23,23 +24,24 @@ export default function SignInPage() {
       dispatch
     );
 
-    // if user successfully logged in, redirect to the home page
+    // if user successfully logged in, redirect to the calendar page
     if (success) {
-      // Redirect to the home page after successful login
-      window.location.href = "/";
+      setIsLoading(false);
+      // Redirect to the calendar page after successful login
+      window.location.href = "/calendar";
     }
   }
 
   return (
     <main className="auth">
-      <h1>Sign In</h1>
+      <h1 className="mb-2 text-2xl font-semibold">Sign In</h1>
       <form onSubmit={handleSubmit} className="auth__form">
         <div>
           <label htmlFor="username">Username</label>
           <input
             type="text"
             name="username"
-            placeholder="e.g. asdf"
+            placeholder="Your username"
             required
             onChange={(e) => (username.current = e.target.value)}
           />
@@ -49,7 +51,7 @@ export default function SignInPage() {
           <input
             type="password"
             name="password"
-            placeholder="••••••••"
+            placeholder="Your password"
             required
             onChange={(e) => (password.current = e.target.value)}
           />
@@ -64,10 +66,18 @@ export default function SignInPage() {
             onChange={(e) => (canvasToken.current = e.target.value)}
           />
         </div>
-        <button disabled={isLoading} type="submit">Sign In</button>
+        <button
+          disabled={isLoading}
+          type="submit"
+          className="bg-indigo-500 rounded-xl mt-4 p-2 hover:bg-indigo-600 transition-colors duration-300 flex items-center justify-center"
+        >
+          {isLoading ? <ClipLoader size={20} color="white" /> : "Sign In"}
+        </button>
         <span className="auth__register">
-          Don&apos;t have an account? {" "}
-          <Link href="/auth/register">Register here</Link>
+          Don&apos;t have an account?{" "}
+          <Link href="/auth/register" className="hover:text-blue-500 underline">
+            Register here
+          </Link>
         </span>
         {error && <div className="error">{error}</div>}
       </form>
