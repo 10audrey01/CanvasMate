@@ -15,7 +15,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import ProtectedUserRoute from "@/components/ui/ProtectedUserRoute";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import { Sidebar } from "@/components/ui/Sidebar";
+import Sidebar from "@/components/ui/Sidebar";
 
 // The CalendarPage component renders a calendar view that displays tasks and
 // subtasks as events. It uses the FullCalendar library and is wrapped in a
