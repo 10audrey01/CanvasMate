@@ -33,6 +33,7 @@ export default function CalendarPage() {
     editTodoList,
     addTodoList,
   } = useTodoListsContext();
+  
   // The state variable 'events' stores the events that will be
   // displayed on the calendar.
   const [events, setEvents] = useState([]);
@@ -152,6 +153,7 @@ export default function CalendarPage() {
     if (event.extendedProps.isScheduledTime) {
       try {
         if (event.extendedProps.isSubtask){
+          // If the event is a subtask, update the subtask 
           await editSubtask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -162,6 +164,7 @@ export default function CalendarPage() {
           }
           );
         } else {
+          // If the event is not a subtask, update the task 
           await editTask(
           event.extendedProps.listId,
           event.extendedProps.taskId,
@@ -274,8 +277,11 @@ export default function CalendarPage() {
   useEffect(() => {
     if (!isLoading && !error) {
       const formattedEvents = todoLists
-        .filter((list) => list.isViewing) // Only include lists where isViewing is true
+        // Only include lists where isViewing is true
+        .filter((list) => list.isViewing) 
+        // Flatten the lists and their tasks/subtasks into a single array of events
         .flatMap((list) =>
+          //
           list.tasks.flatMap((task) => [
             {
               title: task.taskName,
@@ -291,6 +297,9 @@ export default function CalendarPage() {
                 priority: task.priority,
             },
             },
+            // If the task has a scheduled time, create an event for it
+            // If the task is scheduled for more than 24 hours, display it as a block
+            // Otherwise, display it as a normal event
             ...(task.startTime && task.endTime
             ? [
               {
@@ -312,6 +321,7 @@ export default function CalendarPage() {
               },
             ]
           : []),
+          // Flatten the subtasks of the task into events
           ...task.subtasks.flatMap((subtask) => [
               {
                 title: subtask.name,
@@ -328,6 +338,9 @@ export default function CalendarPage() {
                   priority: subtask.priority,
               },
               },
+              // If the subtask has a scheduled time, create an event for it
+              // If the subtask is scheduled for more than 24 hours, display it as a block
+              // Otherwise, display it as a normal event
               ...(subtask.startTime && subtask.endTime
                 ? [
                     {
