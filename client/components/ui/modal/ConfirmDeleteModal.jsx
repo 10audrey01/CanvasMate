@@ -1,8 +1,8 @@
 "use client";
 import { CircleX } from "lucide-react";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
-import Portal from "./Portal";
-import ModalCancelButton from "./modal/ModalCancelButton";
+import Portal from "./helper/Portal";
+import ModalCancelButton from "./helper/ModalCancelButton";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function ConfirmDeleteModal({

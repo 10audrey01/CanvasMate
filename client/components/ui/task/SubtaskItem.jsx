@@ -3,7 +3,7 @@ import { useState } from "react";
 import DateBadge from "./Badge";
 import PriorityBadge from "./PriorityBadge";
 import formatDate from "@/lib/formatDate";
-import SubtaskOverviewModal from "./TaskOverviewModal";
+import SubtaskOverviewModal from "../modal/TaskOverviewModal";
 import { motion } from "framer-motion";
 import { useDragContext } from "@/contexts/DragContext";
 import TaskCheckbox from "./TaskCheckbox";

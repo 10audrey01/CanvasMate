@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import NavBar from "@/components/ui/NavBar";
+import NavBar from "@/components/ui/header/NavBar";
 
 export default function NavBarWrapper({ children }) {
   const pathname = usePathname();

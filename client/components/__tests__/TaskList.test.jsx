@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import TaskList from "../ui/TaskList";
+import TaskList from "../ui/list/TaskList";
 import { AuthContextProvider } from "@/contexts/AuthContext";
 import { getByText, getByTestId } from "@testing-library/jest-dom";
 
@@ -7,7 +7,7 @@ jest.mock("react-spinners", () => ({
   ClipLoader: jest.fn(() => <div data-testid="clip-loader" />),
 }));
 
-jest.mock("../ui/TaskModal", () =>
+jest.mock("../ui/modal/TaskModal", () =>
   jest.fn(() => <div data-testid="task-modal" />)
 );
 

@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import "react-datepicker/dist/react-datepicker.css";
 import { useState } from "react";
 import SubtaskItem from "./SubtaskItem";
-import NewSubtaskModal from "@/components/ui/NewTaskModal";
+import NewSubtaskModal from "@/components/ui/modal/NewTaskModal";
 
 export default function SubtaskDropdownSection({ task, list }) {
   const { editSubtask } = useTodoListsContext();

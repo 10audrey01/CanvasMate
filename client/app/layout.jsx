@@ -1,6 +1,6 @@
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
-import NavBarWrapper from "@/components/ui/NavBarWrapper";
+import NavBarWrapper from "@/components/ui/header/NavBarWrapper";
 import { AuthContextProvider } from "@/contexts/AuthContext";
 import { TodoListsProvider } from "@/contexts/TodoListContext";
 import { DragProvider } from "@/contexts/DragContext";

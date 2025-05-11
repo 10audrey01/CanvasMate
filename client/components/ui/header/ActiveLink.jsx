@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/external/button";
 
 export default function ActiveLink({ href, children, icon, ...props }) {
   const pathname = usePathname();
