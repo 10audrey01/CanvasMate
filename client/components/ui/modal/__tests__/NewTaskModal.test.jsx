@@ -126,7 +126,7 @@ describe("NewTaskModal", () => {
         expect(mockCloseModal).toHaveBeenCalledTimes(1);
     });
 
-    it('should not submit the form if task name is empty and button should be disabled', async () => {
+    it('should not submit the form if only required field (task name is empty) and button should be disabled', async () => {
         render(
             <NewTaskModal
                 isOpen={true}
@@ -319,6 +319,34 @@ describe("NewTaskModal", () => {
         expect(mockCloseModal).toHaveBeenCalled();
     });
 
+    it("should reset form fields and close modal when cancel button is clicked", () => {
+        // Mock the closeModal function
+        const mockCloseModal = jest.fn();
 
+        // Render the NewTaskModal with isOpen prop set to true
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+            />
+        );
 
+        // Simulate user entering some text in the task name field
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "Test Task" },
+        });
+
+        // Verify that the task name input field has been filled
+        expect(screen.getByPlaceholderText("Enter task name").value).toBe("Test Task");
+
+        // Simulate clicking the cancel button
+        fireEvent.click(screen.getByText("Cancel"));
+
+        // Ensure that the form field is reset (taskName should be empty)
+        expect(screen.getByPlaceholderText("Enter task name").value).toBe("");
+
+        // Assert that closeModal was called to close the modal
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
 });
