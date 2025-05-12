@@ -4,7 +4,7 @@ import { useLogout } from "@/hooks/useLogout";
 import { useAuthContext } from "@/hooks/useAuthContext";
 
 import { Button } from "@/components/ui/external/button";
-import ThemeToggle from "../ThemeToggle";
+import ThemeToggle from "./ThemeToggle";
 import { Calendar as CalendarIcon, CheckSquare, LogOut } from "lucide-react";
 import {
   DropdownMenu,
@@ -54,6 +54,7 @@ export default function NavBar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  data-testid="avatar-dropdown-trigger"
                   variant="ghost"
                   className="relative h-10 w-10 rounded-full bg-white/20 hover:bg-white/30"
                 >
