@@ -17,6 +17,10 @@ jest.mock("@/components/ui/header/Avatar", () => ({ username }) => (
 jest.mock("@/components/ui/header/ThemeToggle", () => () => (
   <div data-testid="theme-toggle" />
 ));
+// Mock `usePathname` from Next.js
+jest.mock("next/navigation", () => ({
+  usePathname: jest.fn(),
+}));
 
 describe("NavBar", () => {
   const mockLogout = jest.fn();
@@ -94,5 +98,27 @@ describe("NavBar", () => {
     useAuthContext.mockReturnValue({ user: null, dispatch: jest.fn() });
     render(<NavBar />);
     expect(screen.getByTestId("avatar")).toHaveTextContent("default");
+  });
+
+  it("would navigate to Tasks page when Tasks button is clicked", async () => {
+    const mockPathname = jest.fn();
+    mockPathname.mockReturnValue("/");
+
+    render(<NavBar />);
+
+    const tasksButton = screen.getByRole("link", { name: /tasks/i });
+    expect(tasksButton).toBeInTheDocument();
+    expect(tasksButton).toHaveAttribute("href", "/task");
+  });
+
+  it("would navigate to Calendar page when Tasks button is clicked", async () => {
+    const mockPathname = jest.fn();
+    mockPathname.mockReturnValue("/");
+
+    render(<NavBar />);
+
+    const calendarButton = screen.getByRole("link", { name: /calendar/i });
+    expect(calendarButton).toBeInTheDocument();
+    expect(calendarButton).toHaveAttribute("href", "/calendar");
   });
 });
