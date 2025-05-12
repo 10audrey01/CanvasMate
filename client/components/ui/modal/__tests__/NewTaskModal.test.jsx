@@ -20,6 +20,11 @@ describe("NewTaskModal", () => {
         });
     });
 
+    afterEach(() => {
+        jest.clearAllMocks();
+    });
+
+
     it("should render and submit a new task", async () => {
         render(
             <NewTaskModal
