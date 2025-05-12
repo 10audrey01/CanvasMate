@@ -224,4 +224,101 @@ describe("NewTaskModal", () => {
         expect(mockCloseModal).toHaveBeenCalled();
     });
 
+    it("should handle errors during task submission and not close the modal", async () => {
+        // Mock the addTask function to throw an error
+        const mockAddTaskWithError = jest.fn().mockRejectedValue(new Error("Network error"));
+
+        useTodoListsContext.mockReturnValue({
+            addTask: mockAddTaskWithError,
+            addSubtaskToTask: jest.fn(),
+        });
+
+        // Mock console.error to capture error logs
+        const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null} // No task means it's for a new task
+            />
+        );
+
+        // Fill out the task name and simulate form submission
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "New Task" },
+        });
+
+        // Simulate clicking the submit button
+        fireEvent.click(screen.getByRole("button", { name: /add task/i }));
+
+        // Wait for the error to be caught
+        await waitFor(() => {
+            // Verify that the console.error was called with the expected error message
+            expect(consoleErrorSpy).toHaveBeenCalledWith("Failed to add task:", expect.any(Error));
+
+            // Ensure that the modal was not closed
+            expect(mockCloseModal).not.toHaveBeenCalled();
+        });
+
+        // Cleanup spy after test
+        consoleErrorSpy.mockRestore();
+    });
+
+    it("should add a subtask when task prop is passed", async () => {
+        // Mock the addSubtaskToTask function
+        const mockAddSubtaskToTask = jest.fn();
+
+        // Pass a task object 
+        const taskProp = {
+            _id: "task-123",
+            originalListId: "list-1",
+        };
+
+        // Mock the TodoListsContext to use addSubtaskToTask
+        useTodoListsContext.mockReturnValue({
+            addTask: jest.fn(),
+            addSubtaskToTask: mockAddSubtaskToTask,
+        });
+
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={taskProp} // Pass the task prop
+            />
+        );
+
+        // Simulate filling out the subtask name
+        fireEvent.change(screen.getByPlaceholderText("Enter subtask name"), {
+            target: { value: "New Subtask" },
+        });
+
+        // Simulate form submission
+        fireEvent.click(screen.getByRole("button", { name: /add task/i }));
+
+        await waitFor(() => {
+            // Verify addSubtaskToTask is called with correct parameters
+            expect(mockAddSubtaskToTask).toHaveBeenCalledWith(
+                "list-1",   // listId passed from task.originalListId
+                "task-123", // taskId passed from task._id
+                expect.objectContaining({
+                    priority: "Medium",
+                    completed: false,
+                    description: "",
+                    startTime: null,
+                    endTime: null,
+                    dueDate: null,
+                })
+            );
+        });
+
+        // Ensure modal is closed after subtask is added
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
+
+
 });
