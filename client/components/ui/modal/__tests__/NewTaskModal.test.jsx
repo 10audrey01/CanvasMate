@@ -153,4 +153,40 @@ describe("NewTaskModal", () => {
             expect(mockAddTask).not.toHaveBeenCalled();
         });
     });
+
+    it('should submit a task without due date or scheduled time', async () => {
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null}
+            />
+        );
+
+        // Simulate entering task name
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "Task Without Date" },
+        });
+
+        // Click the Add Task button
+        fireEvent.click(screen.getByText("Add Task"));
+
+        // Assert the addTask function is called with the correct parameters
+        await waitFor(() =>
+            expect(mockAddTask).toHaveBeenCalledWith("list-1", expect.objectContaining({
+                taskName: "Task Without Date",
+                priority: "Medium",
+                completed: false,
+                description: "",
+                startTime: null,
+                endTime: null,
+                dueDate: null,
+            }))
+        );
+
+        // Ensure the modal is closed
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
 });
