@@ -113,6 +113,7 @@ export default function TaskOverviewModal({
       {isOpen && (
         <Portal>
           <motion.div
+            data-testid="overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -296,11 +297,10 @@ export default function TaskOverviewModal({
                     <div
                       className={`h-2 rounded-full transition-all duration-300 
                     ${progressPercent <= 30 ? "bg-red-500" : ""} 
-                    ${
-                      progressPercent > 30 && progressPercent <= 70
-                        ? "bg-yellow-500"
-                        : ""
-                    } 
+                    ${progressPercent > 30 && progressPercent <= 70
+                          ? "bg-yellow-500"
+                          : ""
+                        } 
                     ${progressPercent > 70 ? "bg-green-500" : ""}`}
                       style={{ width: `${progressPercent}%` }}
                     ></div>
@@ -311,7 +311,7 @@ export default function TaskOverviewModal({
               {/* Footer */}
               {isEditing && (
                 <div className="p-6 border-t border-white flex justify-end gap-2">
-                  <ModalCancelButton onClick={handleCancelEditing} className = "bg-red-600 hover:bg-red-700 text-white" />
+                  <ModalCancelButton onClick={handleCancelEditing} className="bg-red-600 hover:bg-red-700 text-white" />
                   <ModalSubmitButton
                     name="Confirm"
                     onClick={handleSubmit}

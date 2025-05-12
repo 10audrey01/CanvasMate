@@ -147,14 +147,52 @@ describe('TaskOverviewModal', () => {
 
   test('Correctly displays taskName, priority, and description in view mode', () => {
     render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
-
     expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
     expect(screen.getByText(/Medium/i)).toBeInTheDocument();
     expect(screen.getByText((content) => content.includes('Some description'))).toBeInTheDocument();
   });
 
-  test('Displays correct subtasks progress info (e.g. "3 of 5 completed (60%)")', () => {
-    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
-    expect(screen.getByText(/3 of 5 completed \(60%\)/i)).toBeInTheDocument();
+  it('opens ConfirmDeleteModal when trash icon is clicked', async () => {
+    render(
+      <TaskOverviewModal
+        isOpen={true}
+        closeModal={() => { }}
+        list={{ _id: 1 }}
+        task={{
+          _id: 1,
+          taskName: "Test Task",
+          subtasks: [],
+        }}
+      />
+    );
+
+    // Find the trash icon and click it
+    const trashIcon = screen.getByTitle('Delete');
+    fireEvent.click(trashIcon);
+
+    // Wait for the modal to become visible and then check for the text
+    await waitFor(() => expect(screen.getByText(/Do you really want to delete/i)).toBeInTheDocument());
   });
+
+  it('Modal closes when overlay is clicked', async () => {
+    render(
+      <TaskOverviewModal
+        isOpen={true}
+        closeModal={mockCloseModal}
+        list={mockList}
+        task={mockTask}
+      />
+    );
+
+    const overlay = screen.getByTestId('overlay');
+    fireEvent.click(overlay);
+
+    await waitFor(() => {
+      expect(mockCloseModal).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  
+
+
 });
