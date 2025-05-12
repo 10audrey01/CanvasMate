@@ -64,6 +64,18 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  test('Renders nothing when isOpen is false', () => {
+    const { container } = render(
+      <TaskOverviewModal isOpen={false} task={sampleTask} onClose={() => { }} />
+    );
+    expect(container.firstChild).toBeNull();
+  });
+
+  test('Renders the modal when isOpen is true', () => {
+    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
+    expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
+  });
+
 
   it('handles task name change when editing', async () => {
     render(
@@ -86,7 +98,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
-  it('handles description change', async () => {
+  it('handles description change when editing', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
 
     fireEvent.click(screen.getByTitle('Edit'));
@@ -102,7 +114,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
-  it('handles priority change', async () => {
+  it('handles priority change when editing', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
 
     fireEvent.click(screen.getByTitle('Edit'));
@@ -133,17 +145,6 @@ describe('TaskOverviewModal', () => {
     expect(screen.getByDisplayValue(mockTask.taskName)).toBeInTheDocument();
   });
 
-  test('Renders nothing when isOpen is false', () => {
-    const { container } = render(
-      <TaskOverviewModal isOpen={false} task={sampleTask} onClose={() => { }} />
-    );
-    expect(container.firstChild).toBeNull();
-  });
-
-  test(' Renders the modal when isOpen is true', () => {
-    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
-    expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
-  });
 
   test('Correctly displays taskName, priority, and description in view mode', () => {
     render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
@@ -192,7 +193,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
-  
+
 
 
 });
