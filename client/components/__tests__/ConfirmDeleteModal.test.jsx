@@ -1,36 +1,47 @@
 import "@testing-library/jest-dom";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import ConfirmDeleteModal from "@/components/ui/modal/ConfirmDeleteModal";
 
-// Dummy data
-const dummyList = { _id: "list1", listName: "Test List" };
-const dummyTask = { _id: "task1", taskName: "Test Task" };
-const dummySubtask = { _id: "subtask1", name: "Test Subtask" };
-
-const mockCloseModal = jest.fn();
+// Mock function for the context
 const mockDeleteTodoList = jest.fn();
+const mockDeleteTask = jest.fn();
+const mockDeleteSubtask = jest.fn();
 
 jest.mock("@/contexts/TodoListContext", () => {
+    const mockDeleteTodoList = jest.fn();
+    const mockDeleteTask = jest.fn();
+    const mockDeleteSubtask= jest.fn();
     return {
         useTodoListsContext: jest.fn().mockReturnValue({
-            deleteTodoList: jest.fn(),
-            deleteTask: jest.fn(),
+            todoLists: [],
+            isLoading: false,
+            error: null,
+            addSubtaskToTask: jest.fn(),
             deleteSubtask: jest.fn(),
+            editSubtask: jest.fn(),
+            deleteTodoList: mockDeleteTodoList,
+            deletetask: mockDeleteTask,
+            deleteSubtask: mockDeleteSubtask
         }),
         TodoListsProvider: ({ children }) => <>{children}</>,
     };
 });
 
-jest.mock("@/contexts/ThemeContext", () => ({
-    useTheme: () => ({ theme: "light" }),
-}));
+// Dummy data
+const dummyList = { _id: "list1", listName: "Test List" };
 
 describe("ConfirmDeleteModal", () => {
+    const mockCloseModal = jest.fn();
+
     beforeEach(() => {
-        jest.clearAllMocks();
+        // Reset mocks before each test to ensure a clean state
+        mockCloseModal.mockClear();
+        mockDeleteTodoList.mockClear();
+        mockDeleteTask.mockClear();
+        mockDeleteSubtask.mockClear();
     });
 
-    it("renders with list name and calls deleteTodoList", async () => {
+    it("renders with list name and calls deleteTodoList when deleting a list", async () => {
         render(
             <ConfirmDeleteModal
                 isOpen={true}
@@ -39,17 +50,20 @@ describe("ConfirmDeleteModal", () => {
             />
         );
 
-        const listName = await screen.findByText((content, element) =>
-            element?.textContent?.includes("Test List")
-        );
-
-
+        /// Verify if the modal shows up with the correct content
         expect(screen.getByText("Are you sure?")).toBeInTheDocument();
-        expect(listName).toBeInTheDocument();
+        expect(screen.getByText(/Do you really want to delete/)).toBeInTheDocument();
+        //false exact as animations interference
+        expect(screen.getByText("Test List?", { exact: false })).toBeInTheDocument();
 
-        fireEvent.click(screen.getByText("Delete"));
+        // Simulate the delete action
+        await fireEvent.click(screen.getByText("Delete"));
 
+        // Need to wait for any async operations
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+        // Assert that the mock function is called with the correct argument
         expect(mockDeleteTodoList).toHaveBeenCalledWith("list1");
         expect(mockCloseModal).toHaveBeenCalled();
-    })
+    });
 });
