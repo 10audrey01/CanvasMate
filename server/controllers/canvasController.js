@@ -1,4 +1,3 @@
-import express from "express";
 import asyncHandler from "express-async-handler";
 import axios from "axios";
 import User from "../models/userModel.js";
@@ -6,7 +5,9 @@ import User from "../models/userModel.js";
 import dotenv from "dotenv";
 dotenv.config();
 
-//"https://canvas.instructure.com";
+// @desc Checks if the canvas access token is valid for Canvas API calls
+// @route GET /api/canvas/check
+// @access Public
 const BASE_URL = process.env.CANVAS_BASE_URL;
 
 const checkAccessToken = asyncHandler(async (req, res) => {
@@ -28,7 +29,7 @@ const checkAccessToken = asyncHandler(async (req, res) => {
 // @desc Queries Canvas for courses and assignments.
 // If the Course or assignment does not exist in the database or an assignment is different from the one in the database, it adds it to the database
 // The route also returns a response containing the todoLists associated with a user
-// @route GET /api/courses
+// @route GET /api/users/canvas/sync
 // @access Private
 const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
   try {
@@ -142,7 +143,6 @@ const getAndSyncCanvasCoursesAndAssignments = asyncHandler(async (req, res) => {
       }
     });
     await user.save();
-    const updatedUser = await User.findById(req.user.id);  
 
     // Return the updated todo lists
     const updatedTodoLists = user.todoLists.map((list) => ({
