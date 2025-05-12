@@ -111,7 +111,7 @@ describe("NavBar", () => {
     expect(tasksButton).toHaveAttribute("href", "/task");
   });
 
-  it("would navigate to Calendar page when Tasks button is clicked", async () => {
+  it("would navigate to Calendar page when Calendar button is clicked", async () => {
     const mockPathname = jest.fn();
     mockPathname.mockReturnValue("/");
 
