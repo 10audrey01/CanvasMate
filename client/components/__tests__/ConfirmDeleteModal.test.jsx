@@ -1,38 +1,38 @@
 import "@testing-library/jest-dom";
 import { render, screen, fireEvent } from "@testing-library/react";
-import ConfirmDeleteModal from "@/components/ui/modal/ConfirmDeleteModal";
 
-// Mock function for the context
+// Create mock functions outside
 const mockDeleteTodoList = jest.fn();
 const mockDeleteTask = jest.fn();
 const mockDeleteSubtask = jest.fn();
+const mockCloseModal = jest.fn();
 
-jest.mock("@/contexts/TodoListContext", () => {
-    const mockDeleteTodoList = jest.fn();
-    const mockDeleteTask = jest.fn();
-    const mockDeleteSubtask= jest.fn();
-    return {
-        useTodoListsContext: jest.fn().mockReturnValue({
-            todoLists: [],
-            isLoading: false,
-            error: null,
-            addSubtaskToTask: jest.fn(),
-            deleteSubtask: jest.fn(),
-            editSubtask: jest.fn(),
-            deleteTodoList: mockDeleteTodoList,
-            deletetask: mockDeleteTask,
-            deleteSubtask: mockDeleteSubtask
-        }),
-        TodoListsProvider: ({ children }) => <>{children}</>,
-    };
-});
+// Use doMock instead of jest.mock for more control
+jest.doMock("@/contexts/TodoListContext", () => ({
+    useTodoListsContext: () => ({
+        todoLists: [],
+        isLoading: false,
+        error: null,
+        addSubtaskToTask: jest.fn(),
+        deleteSubtask: mockDeleteSubtask,
+        editSubtask: jest.fn(),
+        deleteTodoList: mockDeleteTodoList,
+        deleteTask: mockDeleteTask
+    }),
+    TodoListsProvider: ({ children }) => <>{children}</>,
+}));
+
+jest.doMock("@/contexts/ThemeContext", () => ({
+    useTheme: () => ({ theme: "light" }),
+}));
+
+// Import the component AFTER mocking
+const ConfirmDeleteModal = require("@/components/ui/modal/ConfirmDeleteModal").default;
 
 // Dummy data
 const dummyList = { _id: "list1", listName: "Test List" };
 
 describe("ConfirmDeleteModal", () => {
-    const mockCloseModal = jest.fn();
-
     beforeEach(() => {
         // Reset mocks before each test to ensure a clean state
         mockCloseModal.mockClear();
@@ -50,10 +50,9 @@ describe("ConfirmDeleteModal", () => {
             />
         );
 
-        /// Verify if the modal shows up with the correct content
+        // Verify if the modal shows up with the correct content
         expect(screen.getByText("Are you sure?")).toBeInTheDocument();
         expect(screen.getByText(/Do you really want to delete/)).toBeInTheDocument();
-        //false exact as animations interference
         expect(screen.getByText("Test List?", { exact: false })).toBeInTheDocument();
 
         // Simulate the delete action
@@ -66,4 +65,54 @@ describe("ConfirmDeleteModal", () => {
         expect(mockDeleteTodoList).toHaveBeenCalledWith("list1");
         expect(mockCloseModal).toHaveBeenCalled();
     });
+
+    it("renders with task name and calls deleteTask when deleting a task", async () => {
+        const dummyList = { _id: "list1", listName: "Test List" };
+        const dummyTask = { _id: "task1", taskName: "Test Task" };
+
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={dummyList}    // <-- include list here
+                task={dummyTask}
+            />
+        );
+
+        expect(screen.getByText("Are you sure?")).toBeInTheDocument();
+        expect(screen.getByText(/Test Task\?/)).toBeInTheDocument();
+
+        await fireEvent.click(screen.getByText("Delete"));
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+        expect(mockDeleteTask).toHaveBeenCalledWith("list1", "task1");
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
+    it("renders with subtask name and calls deleteSubtask when deleting a subtask", async () => {
+  const dummyList = { _id: "list1", listName: "Test List" };
+  const dummyTask = { _id: "task1", taskName: "Test Task" };
+  const dummySubtask = { _id: "subtask1", name: "Test Subtask" };
+
+  render(
+    <ConfirmDeleteModal
+      isOpen={true}
+      closeModal={mockCloseModal}
+      list={dummyList}
+      task={dummyTask}
+      subtask={dummySubtask}
+    />
+  );
+
+  expect(screen.getByText("Are you sure?")).toBeInTheDocument();
+  expect(screen.getByText(/Test Subtask\?/)).toBeInTheDocument();
+
+  await fireEvent.click(screen.getByText("Delete"));
+  await new Promise(resolve => setTimeout(resolve, 0));
+
+  expect(mockDeleteSubtask).toHaveBeenCalledWith("list1", "task1", "subtask1");
+  expect(mockCloseModal).toHaveBeenCalled();
+});
+
+
 });
