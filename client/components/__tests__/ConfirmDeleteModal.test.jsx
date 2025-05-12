@@ -53,7 +53,7 @@ describe("ConfirmDeleteModal", () => {
         // Verify if the modal shows up with the correct content
         expect(screen.getByText("Are you sure?")).toBeInTheDocument();
         expect(screen.getByText(/Do you really want to delete/)).toBeInTheDocument();
-        expect(screen.getByText("Test List?", { exact: false })).toBeInTheDocument();
+        expect(screen.getByText("Test List?")).toBeInTheDocument();
 
         // Simulate the delete action
         await fireEvent.click(screen.getByText("Delete"));
