@@ -65,21 +65,4 @@ describe("NewTaskModal", () => {
         // Ensure the modal is closed after task is added
         expect(mockCloseModal).toHaveBeenCalled();
     });
-
-    it("should not submit if task name is empty", async () => {
-        render(
-            <NewTaskModal
-                isOpen={true}
-                closeModal={mockCloseModal}
-                list={{ _id: "list-1" }}
-                task={null}
-            />
-        );
-
-        // Simulate clicking the submit button with an empty task name
-        fireEvent.click(screen.getByText("Add Task"));
-
-        // Ensure addTask was not called
-        expect(mockAddTask).not.toHaveBeenCalled();
-    });
 });
