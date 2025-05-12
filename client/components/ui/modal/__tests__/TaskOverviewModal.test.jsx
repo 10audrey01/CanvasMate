@@ -192,8 +192,4 @@ describe('TaskOverviewModal', () => {
       expect(mockCloseModal).toHaveBeenCalledTimes(1);
     });
   });
-
-
-
-
 });
