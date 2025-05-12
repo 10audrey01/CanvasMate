@@ -28,6 +28,19 @@ const mockTask = {
   subtasks: [],
 };
 
+const sampleTask = {
+  taskName: 'Test Task',
+  priority: 'Medium',
+  description: 'Some description',
+  subtasks: [
+    { name: 'Subtask 1', isCompleted: true },
+    { name: 'Subtask 2', isCompleted: false },
+    { name: 'Subtask 3', isCompleted: true },
+    { name: 'Subtask 4', isCompleted: true },
+    { name: 'Subtask 5', isCompleted: false }
+  ]
+};
+
 describe('TaskOverviewModal', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -107,7 +120,7 @@ describe('TaskOverviewModal', () => {
   });
 
   it('Clicking the pencil icon toggles editing mode', () => {
-    render(<TaskOverviewModal task={mockTask} isOpen={true} onClose={() => {}} />);
+    render(<TaskOverviewModal task={mockTask} isOpen={true} onClose={() => { }} />);
 
     // Initially, editing mode should not show the text input
     expect(screen.queryByPlaceholderText('Enter task description')).not.toBeInTheDocument();
@@ -118,5 +131,30 @@ describe('TaskOverviewModal', () => {
     // Now editing fields should appear
     expect(screen.getByPlaceholderText('Enter task description')).toBeInTheDocument();
     expect(screen.getByDisplayValue(mockTask.taskName)).toBeInTheDocument();
+  });
+
+  test('Renders nothing when isOpen is false', () => {
+    const { container } = render(
+      <TaskOverviewModal isOpen={false} task={sampleTask} onClose={() => { }} />
+    );
+    expect(container.firstChild).toBeNull();
+  });
+
+  test(' Renders the modal when isOpen is true', () => {
+    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
+    expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
+  });
+
+  test('Correctly displays taskName, priority, and description in view mode', () => {
+    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
+
+    expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
+    expect(screen.getByText(/Medium/i)).toBeInTheDocument();
+    expect(screen.getByText((content) => content.includes('Some description'))).toBeInTheDocument();
+  });
+
+  test('Displays correct subtasks progress info (e.g. "3 of 5 completed (60%)")', () => {
+    render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
+    expect(screen.getByText(/3 of 5 completed \(60%\)/i)).toBeInTheDocument();
   });
 });
