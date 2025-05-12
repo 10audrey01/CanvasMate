@@ -139,6 +139,63 @@ describe("ConfirmDeleteModal", () => {
         expect(screen.queryByText("Are you sure?")).not.toBeInTheDocument();
     });
 
+    it("logs error and does not close modal on deleteTodoList failure", async () => {
+        mockDeleteTodoList.mockImplementationOnce(() => {
+            throw new Error("Delete failed");
+        });
+
+        const dummyList = { _id: "list1", listName: "Test List" };
+
+        const consoleSpy = jest.spyOn(console, "error").mockImplementation(() => { });
+
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={dummyList}
+            />
+        );
+
+        await fireEvent.click(screen.getByText("Delete"));
+        await new Promise((r) => setTimeout(r, 0));
+
+        expect(mockDeleteTodoList).toHaveBeenCalled();
+        expect(mockCloseModal).not.toHaveBeenCalled();
+        expect(consoleSpy).toHaveBeenCalledWith("Failed to remove todo list:", expect.any(Error));
+
+        consoleSpy.mockRestore();
+    });
+
+    it("logs error and does not close modal on deleteTask failure", async () => {
+        mockDeleteTask.mockImplementationOnce(() => {
+            throw new Error("Delete failed");
+        });
+
+        const dummyList = { _id: "list1", listName: "Test List" };
+        const dummyTask = { _id: "task1", taskName: "Test Task" };
+
+        const consoleSpy = jest.spyOn(console, "error").mockImplementation(() => { });
+
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={dummyList}
+                task={dummyTask}
+            />
+        );
+
+        await fireEvent.click(screen.getByText("Delete"));
+        await new Promise((r) => setTimeout(r, 0));
+
+        expect(mockDeleteTask).toHaveBeenCalled();
+        expect(mockCloseModal).not.toHaveBeenCalled();
+        expect(consoleSpy).toHaveBeenCalledWith("Failed to remove task:", expect.any(Error));
+
+        consoleSpy.mockRestore();
+    });
+
+
     it("logs error and does not close modal on deleteSubtask failure", async () => {
         mockDeleteSubtask.mockImplementationOnce(() => {
             throw new Error("Delete failed");
