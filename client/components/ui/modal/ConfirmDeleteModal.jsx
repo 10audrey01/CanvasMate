@@ -27,7 +27,7 @@ export default function ConfirmDeleteModal({
       }
       closeModal();
     } catch (error) {
-      console.error("Failed to remove subtask:", error);
+      console.error(`Failed to remove ${subtask ? "subtask" : task ? "task" : "todo list"}:`, error);
     }
   };
 
