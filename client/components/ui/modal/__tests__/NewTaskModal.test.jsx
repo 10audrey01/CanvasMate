@@ -86,22 +86,38 @@ describe("NewTaskModal", () => {
         expect(screen.getByRole('button', { name: /add task/i })).toBeInTheDocument();
     });
 
+    it('should not render the modal when isOpen is false', () => {
+        render(
+            <NewTaskModal
+                isOpen={false}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null} // No task means it's for a new task
+            />
+        );
+
+        // Ensure the modal does not render
+        expect(screen.queryByText('Add New Task')).not.toBeInTheDocument();
+        expect(screen.queryByPlaceholderText('Enter task name')).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /add task/i })).not.toBeInTheDocument();
+    });
+
     it('should close the modal when overlay is clicked', () => {
-    render(
+        render(
 
-          <NewTaskModal
-            isOpen={true}
-            closeModal={mockCloseModal}
-            list={{ _id: "list-1" }}
-            task={null}
-          />
-    );
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null}
+            />
+        );
 
-    // Simulate clicking on the overlay to close modal
-    fireEvent.click(screen.getByTestId('overlay')); // Assuming you add test id for overlay in modal component
+        // Simulate clicking on the overlay to close modal
+        fireEvent.click(screen.getByTestId('overlay')); // Assuming you add test id for overlay in modal component
 
-    // Check if the mockCloseModal function was called
-    expect(mockCloseModal).toHaveBeenCalledTimes(1);
-  });
+        // Check if the mockCloseModal function was called
+        expect(mockCloseModal).toHaveBeenCalledTimes(1);
+    });
 
 });
