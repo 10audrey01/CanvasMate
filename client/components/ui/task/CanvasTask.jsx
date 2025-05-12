@@ -1,11 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { useDragContext } from "@/contexts/DragContext";
 import formatDate from "@/lib/formatDate";
+
 import { CalendarClock, ChevronRight } from "lucide-react";
 import CanvasLogo from "@/components/ui/CanvasLogo";
 import SubtaskDropdownSection from "@/components/ui/task/SubtaskSection";
-import { useState } from "react";
 import Badge from "@/components/ui/task/Badge";
 import { motion } from "framer-motion";
 import TaskCheckbox from "./TaskCheckbox";
@@ -55,7 +56,7 @@ export default function CanvasTask({ task, list }) {
             <span className="ml-1">Subtasks</span>
           </motion.button>
           {/* Canvas logo for differentiation */}
-          <CanvasLogo data-testid="canvas-logo" className="w-4 h-4" />
+          <CanvasLogo className="w-4 h-4" />
         </div>
       </div>
 

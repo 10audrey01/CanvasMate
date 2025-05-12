@@ -10,6 +10,11 @@ jest.mock("@/contexts/DragContext", () => ({
   useDragContext: () => ({ isDragging: { current: false } }),
 }));
 
+// Mock the CanvasLogo with a test id
+jest.mock("@/components/ui/CanvasLogo", () => () => (
+  <div data-testid="canvas-logo" />
+));
+
 // Mock SubtaskDropdownSection to avoid rendering complexity
 jest.mock("@/components/ui/task/SubtaskSection", () => () => (
   <div data-testid="subtask-dropdown-section" />

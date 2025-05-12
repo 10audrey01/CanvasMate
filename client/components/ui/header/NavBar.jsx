@@ -1,32 +1,24 @@
 "use client";
+
+import { useLogout } from "@/hooks/useLogout";
+import { useAuthContext } from "@/hooks/useAuthContext";
+
 import { Button } from "@/components/ui/external/button";
 import ThemeToggle from "../ThemeToggle";
-import {
-  Calendar as CalendarIcon,
-  CheckSquare,
-  CircleUser,
-  LogOut,
-  User,
-} from "lucide-react";
-
+import { Calendar as CalendarIcon, CheckSquare, LogOut } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/external/dropdown-menu";
-
-import { useLogout } from "@/hooks/useLogout";
-import { useAuthContext } from "@/hooks/useAuthContext";
 import Avatar from "./Avatar";
-
 import ActiveLink from "@/components/ui/header/ActiveLink";
 
 export default function NavBar() {
-  const { logout } = useLogout();
   const { dispatch, user } = useAuthContext();
+  const { logout } = useLogout();
 
   const handleLogout = () => {
     logout(dispatch);
@@ -35,7 +27,6 @@ export default function NavBar() {
     window.location.href = "/auth/login";
   };
 
-  console.log("user in navbar", user);
   return (
     <div className="flex flex-col">
       <div className="p-6 flex flex-col h-[13vh]">
@@ -45,17 +36,21 @@ export default function NavBar() {
 
           <div className="flex items-center gap-4">
             <div className="flex items-center text-white">
+              {/* Light and dark theme toggle */}
               <ThemeToggle />
+              {/* Calendar page navigation */}
               <ActiveLink href="/calendar">
                 <CalendarIcon />
                 Calendar
               </ActiveLink>
+              {/* Tasks page navigation */}
               <ActiveLink href="/task">
                 <CheckSquare />
                 Tasks
               </ActiveLink>
             </div>
 
+            {/* Profile dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -69,7 +64,7 @@ export default function NavBar() {
                 align="end"
                 className="bg-indigo-600 h-50 w-45 flex flex-col justify-between items-center rounded-lg shadow-lg p-2 text-white"
               >
-                {/* Top label */}
+                {/* Avatar picture and username display */}
                 <div className="w-full flex flex-col items-center">
                   <DropdownMenuSeparator className="w-full" />
                   <Avatar
