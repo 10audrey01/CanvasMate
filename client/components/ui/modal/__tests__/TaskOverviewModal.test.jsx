@@ -88,4 +88,35 @@ describe('TaskOverviewModal', () => {
       }));
     });
   });
+
+  it('handles priority change', async () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
+
+    fireEvent.click(screen.getByTitle('Edit'));
+    fireEvent.change(screen.getByRole('combobox'), {
+      target: { value: 'High' },
+    });
+
+    fireEvent.click(screen.getByText('Confirm'));
+
+    await waitFor(() => {
+      expect(mockEditTask).toHaveBeenCalledWith('list1', 'task1', expect.objectContaining({
+        priority: 'High'
+      }));
+    });
+  });
+
+  it('Clicking the pencil icon toggles editing mode', () => {
+    render(<TaskOverviewModal task={mockTask} isOpen={true} onClose={() => {}} />);
+
+    // Initially, editing mode should not show the text input
+    expect(screen.queryByPlaceholderText('Enter task description')).not.toBeInTheDocument();
+
+    // Click the edit (pencil) button
+    fireEvent.click(screen.getByTitle('Edit'));
+
+    // Now editing fields should appear
+    expect(screen.getByPlaceholderText('Enter task description')).toBeInTheDocument();
+    expect(screen.getByDisplayValue(mockTask.taskName)).toBeInTheDocument();
+  });
 });
