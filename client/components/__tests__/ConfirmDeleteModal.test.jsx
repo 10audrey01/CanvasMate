@@ -90,29 +90,85 @@ describe("ConfirmDeleteModal", () => {
     });
 
     it("renders with subtask name and calls deleteSubtask when deleting a subtask", async () => {
-  const dummyList = { _id: "list1", listName: "Test List" };
-  const dummyTask = { _id: "task1", taskName: "Test Task" };
-  const dummySubtask = { _id: "subtask1", name: "Test Subtask" };
+        const dummyList = { _id: "list1", listName: "Test List" };
+        const dummyTask = { _id: "task1", taskName: "Test Task" };
+        const dummySubtask = { _id: "subtask1", name: "Test Subtask" };
 
-  render(
-    <ConfirmDeleteModal
-      isOpen={true}
-      closeModal={mockCloseModal}
-      list={dummyList}
-      task={dummyTask}
-      subtask={dummySubtask}
-    />
-  );
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={dummyList}
+                task={dummyTask}
+                subtask={dummySubtask}
+            />
+        );
 
-  expect(screen.getByText("Are you sure?")).toBeInTheDocument();
-  expect(screen.getByText(/Test Subtask\?/)).toBeInTheDocument();
+        expect(screen.getByText("Are you sure?")).toBeInTheDocument();
+        expect(screen.getByText(/Test Subtask\?/)).toBeInTheDocument();
 
-  await fireEvent.click(screen.getByText("Delete"));
-  await new Promise(resolve => setTimeout(resolve, 0));
+        await fireEvent.click(screen.getByText("Delete"));
+        await new Promise(resolve => setTimeout(resolve, 0));
 
-  expect(mockDeleteSubtask).toHaveBeenCalledWith("list1", "task1", "subtask1");
-  expect(mockCloseModal).toHaveBeenCalled();
-});
+        expect(mockDeleteSubtask).toHaveBeenCalledWith("list1", "task1", "subtask1");
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
+    it("calls closeModal when cancel button is clicked", () => {
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list1", listName: "Test List" }}
+            />
+        );
+
+        fireEvent.click(screen.getByRole("button", { name: /cancel/i }));
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
+    it("does not render anything if isOpen is false", () => {
+        render(
+            <ConfirmDeleteModal
+                isOpen={false}
+                closeModal={mockCloseModal}
+                list={{ _id: "list1", listName: "Test List" }}
+            />
+        );
+
+        expect(screen.queryByText("Are you sure?")).not.toBeInTheDocument();
+    });
+
+    it("logs error and does not close modal on deleteSubtask failure", async () => {
+        mockDeleteSubtask.mockImplementationOnce(() => {
+            throw new Error("Delete failed");
+        });
+
+        const dummyList = { _id: "list1", listName: "Test List" };
+        const dummyTask = { _id: "task1", taskName: "Test Task" };
+        const dummySubtask = { _id: "subtask1", name: "Test Subtask" };
+
+        const consoleSpy = jest.spyOn(console, "error").mockImplementation(() => { });
+
+        render(
+            <ConfirmDeleteModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={dummyList}
+                task={dummyTask}
+                subtask={dummySubtask}
+            />
+        );
+
+        await fireEvent.click(screen.getByText("Delete"));
+        await new Promise((r) => setTimeout(r, 0));
+
+        expect(mockDeleteSubtask).toHaveBeenCalled();
+        expect(mockCloseModal).not.toHaveBeenCalled();
+        expect(consoleSpy).toHaveBeenCalledWith("Failed to remove subtask:", expect.any(Error));
+
+        consoleSpy.mockRestore();
+    });
 
 
 });
