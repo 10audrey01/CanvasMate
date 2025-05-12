@@ -7,7 +7,7 @@ const mockDeleteTask = jest.fn();
 const mockDeleteSubtask = jest.fn();
 const mockCloseModal = jest.fn();
 
-// Use doMock instead of jest.mock for more control
+// Using jest.mock for more control over mocks
 jest.doMock("@/contexts/TodoListContext", () => ({
     useTodoListsContext: () => ({
         todoLists: [],
