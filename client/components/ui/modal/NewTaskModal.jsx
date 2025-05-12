@@ -52,6 +52,12 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
     }
   };
 
+  const isSubmitDisabled =
+    !taskName.trim() ||
+    (startDateTime && !endDateTime) ||
+    (!startDateTime && endDateTime) ||
+    (startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime)); // Prevent submitting when startDate is after endDate.
+
   const resetAndCloseForm = () => {
     // Reset form and close modal
     setTaskName("");
@@ -68,6 +74,7 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
       {isOpen && (
         <Portal>
           <motion.div
+            data-testid="overlay"
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -188,15 +195,11 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
               {/* Footer */}
               <div className="p-6 border-t border-white flex justify-end gap-2">
-                <ModalCancelButton onClick={resetAndCloseForm} className = "bg-red-600 hover:bg-red-700 text-white" />
+                <ModalCancelButton onClick={resetAndCloseForm} className="bg-red-600 hover:bg-red-700 text-white" />
                 <ModalSubmitButton
                   name={"Add Task"}
                   onClick={handleSubmit}
-                  disabled={
-                    !taskName.trim() ||
-                    (startDateTime !== null && endDateTime === null) ||
-                    (startDateTime === null && endDateTime !== null)
-                  }
+                  disabled={isSubmitDisabled}
                 />
               </div>
             </motion.div>
