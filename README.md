@@ -106,7 +106,7 @@ Ensure you have the following installed on your system:
 
 3. Set up environment variables:
 
-   Create a `.env` file in the `server` directory (this should be sent to you seperately)
+   Insert two `.env` files, one in the `server` directory and another in the `client` directory (these should be sent to you seperately)
 
 ### Running the Application Locally
 
