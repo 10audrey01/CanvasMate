@@ -120,4 +120,32 @@ describe("NewTaskModal", () => {
         expect(mockCloseModal).toHaveBeenCalledTimes(1);
     });
 
+    it('should not submit the form if task name is empty and button should be disabled', async () => {
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null} // No task means it's for a new task
+            />
+        );
+
+        // Set task name to an empty string
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "" },
+        });
+
+        // Check that the submit button is disabled
+        const submitButton = screen.getByRole("button", { name: /add task/i });
+        expect(submitButton).toBeDisabled();
+
+        // Simulate clicking the submit button
+        fireEvent.click(submitButton);
+
+        // Assert that addTask function was not called
+        await waitFor(() => {
+            expect(mockAddTask).not.toHaveBeenCalled();
+        });
+    });
+
 });
