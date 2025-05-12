@@ -72,4 +72,20 @@ describe('TaskOverviewModal', () => {
       expect(mockEditTask).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('handles description change', async () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
+
+    fireEvent.click(screen.getByTitle('Edit'));
+    fireEvent.change(screen.getByPlaceholderText('Enter task description'), {
+      target: { value: 'New description' },
+    });
+    fireEvent.click(screen.getByText('Confirm'));
+
+    await waitFor(() => {
+      expect(mockEditTask).toHaveBeenCalledWith('list1', 'task1', expect.objectContaining({
+        description: 'New description'
+      }));
+    });
+  });
 });
