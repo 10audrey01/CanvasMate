@@ -52,12 +52,6 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
     }
   };
 
-  const isSubmitDisabled =
-    !taskName.trim() ||
-    (startDateTime && !endDateTime) ||
-    (!startDateTime && endDateTime) ||
-    (startDateTime && endDateTime && new Date(startDateTime) >= new Date(endDateTime)); // Prevent submitting when startDate is after endDate.
-
   const resetAndCloseForm = () => {
     // Reset form and close modal
     setTaskName("");
@@ -199,7 +193,11 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                 <ModalSubmitButton
                   name={"Add Task"}
                   onClick={handleSubmit}
-                  disabled={isSubmitDisabled}
+                  disabled={
+                    !taskName.trim() ||
+                    (startDateTime !== null && endDateTime === null) ||
+                    (startDateTime === null && endDateTime !== null)
+                  }
                 />
               </div>
             </motion.div>

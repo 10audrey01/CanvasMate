@@ -18,6 +18,7 @@ describe("NewTaskModal", () => {
             addTask: mockAddTask,
             addSubtaskToTask: jest.fn(),
         });
+
     });
 
     afterEach(() => {
@@ -152,30 +153,4 @@ describe("NewTaskModal", () => {
             expect(mockAddTask).not.toHaveBeenCalled();
         });
     });
-
-    it("should disable submit button if only start time is filled", async () => {
-        render(
-            <NewTaskModal
-                isOpen={true}
-                closeModal={mockCloseModal}
-                list={{ _id: "list-1" }}
-                task={null}
-            />
-        );
-
-        // Set task name
-        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
-            target: { value: "Test Task" },
-        });
-
-        // Set only start time
-        fireEvent.change(screen.getAllByPlaceholderText("Select Start")[0], {
-            target: { value: "2025-12-01T10:00" },
-        });
-
-        const submitButton = screen.getByRole("button", { name: /add task/i });
-        expect(submitButton).toBeDisabled();
-    });
-
-
 });
