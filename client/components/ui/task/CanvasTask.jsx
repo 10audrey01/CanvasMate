@@ -51,7 +51,7 @@ export default function CanvasTask({ task, list }) {
             </motion.div>
             <span className="ml-1">Subtasks</span>
           </motion.button>
-          <CanvasLogo className="w-4 h-4" />
+          <CanvasLogo data-testid="canvas-logo" className="w-4 h-4" />
         </div>
       </div>
 
