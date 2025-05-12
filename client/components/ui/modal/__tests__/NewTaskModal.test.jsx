@@ -189,4 +189,39 @@ describe("NewTaskModal", () => {
         expect(mockCloseModal).toHaveBeenCalled();
     });
 
+    it('should submit a task with default priority if none is selected', async () => {
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={null}
+            />
+        );
+
+        // Simulate entering task name
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "Task with Default Priority" },
+        });
+
+        // Click the Add Task button
+        fireEvent.click(screen.getByText("Add Task"));
+
+        // Assert the addTask function is called with default priority ("Medium")
+        await waitFor(() =>
+            expect(mockAddTask).toHaveBeenCalledWith("list-1", expect.objectContaining({
+                taskName: "Task with Default Priority",
+                priority: "Medium",  // Default priority
+                completed: false,
+                description: "",
+                startTime: null,
+                endTime: null,
+                dueDate: null,
+            }))
+        );
+
+        // Ensure the modal is closed
+        expect(mockCloseModal).toHaveBeenCalled();
+    });
+
 });
