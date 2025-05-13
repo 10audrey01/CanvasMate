@@ -215,4 +215,19 @@ describe('TaskOverviewModal', () => {
 
     consoleSpy.mockRestore();
   });
+
+  it('Cancel button resets fields and exits edit mode', async () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
+    fireEvent.click(screen.getByTitle('Edit'));
+    const nameInput = screen.getByPlaceholderText('No name');
+    fireEvent.change(nameInput, { target: { value: 'Changed Name' } });
+
+    fireEvent.click(screen.getByText('Cancel'));
+
+    await waitFor(() => {
+      expect(screen.queryByPlaceholderText('No name')).not.toBeInTheDocument(); // exited edit mode
+      fireEvent.click(screen.getByTitle('Edit')); // re-enter edit
+      expect(screen.getByDisplayValue('Test Task')).toBeInTheDocument(); // field reset
+    });
+  });
 });
