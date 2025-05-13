@@ -47,6 +47,7 @@ export default function ListManager({
       <motion.button
         initial={false}
         onClick={toggleCollapse}
+        data-testid="collapse-btn"
         className="text-white cursor-pointer flex items-center justify-between w-full mb-2"
         whileHover={{ color: "#3b82f6" }}
         transition={{ duration: 0.3 }}
@@ -70,6 +71,7 @@ export default function ListManager({
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="overflow-y-auto hide-scrollbar flex-1 space-y-2"
+        data-testid="list-wrapper"
       >
         {lists.map((list) => (
           <div
@@ -96,7 +98,7 @@ export default function ListManager({
                 onClick={() => openDeleteModal(list)}
                 className="text-red-400 hover:text-red-600 cursor-pointer"
               >
-                <Trash2 size={16} />
+                <Trash2 size={16} data-testid="trash-icon" />
               </button>
             )}
           </div>
@@ -117,13 +119,13 @@ export default function ListManager({
                 onClick={confirmAddList}
                 className="text-green-400 hover:text-green-600 cursor-pointer"
               >
-                <Check className="w-4 h-4" />
+                <Check className="w-4 h-4" data-testid="check-icon" />
               </button>
               <button
                 onClick={cancelAddList}
                 className="text-red-400 hover:text-red-600 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" data-testid="cancel-icon"/>
               </button>
             </div>
           ) : (
