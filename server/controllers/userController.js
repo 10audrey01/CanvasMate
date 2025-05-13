@@ -26,7 +26,6 @@ const registerUser = asyncHandler(async (req, res) => {
     password: hashedPassword,
   });
 
-  console.log(newUser);
   if (newUser) {
     console.log("User created successfully");
     return res.status(201).json({
@@ -34,6 +33,7 @@ const registerUser = asyncHandler(async (req, res) => {
       username: newUser.username,
     });
   }
+  // If user creation failed
   return res.status(400).json({ message: "User not created" });
 });
 
@@ -45,7 +45,6 @@ const loginUser = asyncHandler(async (req, res) => {
 
   // Check if the user exists
   const user = await User.findOne({ username });
-
   // Check if the password is correct
   if (user && (await bcrypt.compare(password, user.password))) {
     console.log("User logged in successfully");
@@ -63,7 +62,7 @@ const loginUser = asyncHandler(async (req, res) => {
 // @route GET /api/users/me
 // @access Private
 const getMe = asyncHandler(async (req, res) => {
-  // Since we are using the protect middleware, we already have access to req.user
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const { id, username } = await User.findById(req.user.id);
   res.status(200).json({
     id,
@@ -75,7 +74,7 @@ const getMe = asyncHandler(async (req, res) => {
 // @route GET /api/users/todoLists
 // @access Private
 const getTodoLists = asyncHandler(async (req, res) => {
-  // Since we are using the protect middleware, we already have access to req.user
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id).select("username todoLists");
 
   res.status(200).json({
@@ -91,6 +90,8 @@ const getTodoLists = asyncHandler(async (req, res) => {
 const addTodoList = asyncHandler(async (req, res) => {
   const { listName } = req.body;
   if (!requireFields(res, { listName })) return;
+
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
   const randomHex = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
   user.todoLists.push({
@@ -116,6 +117,7 @@ const editTodoList = asyncHandler(async (req, res) => {
   const { listId, updatedFields } = req.body;
   if (!requireFields(res, { listId, updatedFields })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -141,6 +143,7 @@ const deleteTodoList = asyncHandler(async (req, res) => {
   const { listId } = req.body;
   if (!requireFields(res, { listId })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -164,6 +167,8 @@ const deleteTodoList = asyncHandler(async (req, res) => {
 const addTaskToTodoList = asyncHandler(async (req, res) => {
   const { listId, task } = req.body;
   if (!requireFields(res, { listId, task})) return;
+
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -188,6 +193,7 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
   const { listId, taskId, updatedFields } = req.body;
   if (!requireFields(res, { listId, taskId, updatedFields })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -215,10 +221,12 @@ const editTaskInTodoList = asyncHandler(async (req, res) => {
 // @access Private
 const deleteTaskInTodoList = asyncHandler(async (req, res) => {
   const { listId, taskId } = req.body;
+
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   if (!listId || !taskId) {
-    return res.status(400).json({ message: "List id or task is is required" });
+    return res.status(400).json({ message: "List id or task is required" });
   }
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -243,6 +251,7 @@ const addSubtaskToTask = asyncHandler(async (req, res) => {
   const { listId, taskId, subtask } = req.body;
   if (!requireFields(res, { listId, taskId, subtask })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -272,6 +281,7 @@ const editSubtask = asyncHandler(async (req, res) => {
   const { listId, taskId, subtaskId, updatedFields } = req.body;
   if (!requireFields(res, { listId, taskId, subtaskId, updatedFields })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -307,6 +317,7 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   const { listId, taskId, subtaskId } = req.body;
   if (!requireFields(res, { listId, taskId, subtaskId })) return;
 
+  // Since we are using the protect middleware, the user has already been authenticated. This will not fail. 
   const user = await User.findById(req.user.id);
 
   const todoList = user.todoLists.find((list) => list._id.toString() === listId.toString());
@@ -317,6 +328,11 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   const task = todoList.tasks.id(taskId);
   if (!task) {
     return res.status(404).json({ message: "Task not found" });
+  }
+
+  const subtask = task.subtasks.id(subtaskId);
+  if (!subtask) {
+    return res.status(404).json({ message: "Subtask not found" });
   }
 
   task.subtasks = task.subtasks.filter((sub) => sub._id.toString() !== subtaskId.toString());

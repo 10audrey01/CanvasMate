@@ -3,12 +3,12 @@ import dotenv from "dotenv";
 import { afterEach, jest } from "@jest/globals";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import MockAdapter from "axios-mock-adapter";
-import User from "../../models/userModel";
+import User from "../../../models/userModel.js";
 import express from "express";
 import request from "supertest";
 import mongoose from "mongoose";
-import routes from "../../routes/routes.js";
-import { getAndSyncCanvasCoursesAndAssignments } from "../canvasController.js";
+import routes from "../../../routes/routes.js";
+import { getAndSyncCanvasCoursesAndAssignments } from "../../canvasController.js";
 
 const BASE_URL = process.env.CANVAS_BASE_URL;
 let axiosMock;
