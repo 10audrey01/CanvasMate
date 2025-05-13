@@ -30,6 +30,7 @@ export default function SignInPage() {
             <label htmlFor="username">Username</label>
             <input
               type="text"
+              id="username"
               name="username"
               required
               onChange={(e) => (username.current = e.target.value)}
@@ -39,6 +40,7 @@ export default function SignInPage() {
             <label htmlFor="password">Password</label>
             <input
               type="password"
+              id="password"
               name="password"
               required
               onChange={(e) => (password.current = e.target.value)}
