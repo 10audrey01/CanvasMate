@@ -15,7 +15,7 @@ jest.mock('@/contexts/TodoListContext', () => ({
   }),
 }));
 
-// Test data for task and list
+// Sample data for list and task objects
 const mockList = { _id: 'list1' };
 const mockTask = {
   _id: 'task1',
@@ -28,6 +28,7 @@ const mockTask = {
   subtasks: [],
 };
 
+// Sample task with subtasks for display-related tests
 const sampleTask = {
   taskName: 'Test Task',
   priority: 'Medium',
@@ -46,6 +47,7 @@ describe('TaskOverviewModal', () => {
     jest.clearAllMocks();
   });
 
+  // Ensure modal renders expected content when open
   it('renders correctly when open', async () => {
     render(
       <TaskOverviewModal
@@ -64,6 +66,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Ensure nothing is rendered when modal is not open
   test('Renders nothing when isOpen is false', () => {
     const { container } = render(
       <TaskOverviewModal isOpen={false} task={sampleTask} onClose={() => { }} />
@@ -71,12 +74,13 @@ describe('TaskOverviewModal', () => {
     expect(container.firstChild).toBeNull();
   });
 
+  // Modal should render content if open
   test('Renders the modal when isOpen is true', () => {
     render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
     expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
   });
 
-
+  // Test updating the task name and calling editTask
   it('handles task name change when editing', async () => {
     render(
       <TaskOverviewModal
@@ -98,6 +102,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Ensure changing the task description triggers editTask
   it('handles description change when editing', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
 
@@ -114,6 +119,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Ensure priority change is captured
   it('handles priority change when editing', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
 
@@ -131,6 +137,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Confirm edit mode toggling works correctly
   it('Clicking the pencil icon toggles editing mode', () => {
     render(<TaskOverviewModal task={mockTask} isOpen={true} onClose={() => { }} />);
 
@@ -145,7 +152,7 @@ describe('TaskOverviewModal', () => {
     expect(screen.getByDisplayValue(mockTask.taskName)).toBeInTheDocument();
   });
 
-
+  // Modal shows task fields correctly in view mode
   test('Correctly displays taskName, priority, and description in view mode', () => {
     render(<TaskOverviewModal isOpen={true} task={sampleTask} onClose={() => { }} />);
     expect(screen.getByRole('heading', { level: 2, name: /Test Task/ })).toBeInTheDocument();
@@ -153,6 +160,7 @@ describe('TaskOverviewModal', () => {
     expect(screen.getByText((content) => content.includes('Some description'))).toBeInTheDocument();
   });
 
+  // Ensure delete modal appears when trash icon is clicked
   it('opens ConfirmDeleteModal when trash icon is clicked', async () => {
     render(
       <TaskOverviewModal
@@ -175,6 +183,7 @@ describe('TaskOverviewModal', () => {
     await waitFor(() => expect(screen.getByText(/Do you really want to delete/i)).toBeInTheDocument());
   });
 
+  // Test clicking on the background overlay closes the modal
   it('Modal closes when overlay is clicked', async () => {
     render(
       <TaskOverviewModal
@@ -193,6 +202,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Handle and log an error if editing the task fails
   it('Handles error during editTask and logs error', async () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
     mockEditTask.mockRejectedValueOnce(new Error("Edit failed"));
@@ -216,6 +226,7 @@ describe('TaskOverviewModal', () => {
     consoleSpy.mockRestore();
   });
 
+  // Cancel should reset input fields and exit editing mode
   it('Cancel button resets fields and exits edit mode', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
     fireEvent.click(screen.getByTitle('Edit'));
@@ -231,6 +242,7 @@ describe('TaskOverviewModal', () => {
     });
   });
 
+  // Form validation: task name must not be empty
   it('Shows error message if taskName is empty', async () => {
     render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
     fireEvent.click(screen.getByTitle('Edit'));
