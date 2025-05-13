@@ -253,4 +253,14 @@ describe('TaskOverviewModal', () => {
       expect(mockEditTask).not.toHaveBeenCalled();
     });
   });
+
+  //Check for correct rendering if the list value is set to null i.e. correct handling
+  it("renders correctly when list is null", () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={null} task={mockTask} />);
+
+    expect(screen.getByRole("heading", { level: 2, name: /Test Task/ })).toBeInTheDocument();
+  });
+
+
+
 });
