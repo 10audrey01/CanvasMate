@@ -219,43 +219,46 @@ export default function CalendarPage() {
     return (
       <div className="flex flex-col">
         <div className="flex items-center">
-          <div className="flex gap-2 flex-wrap mt-1">
-            {eventInfo.start && (
-              <Badge
-                icon={
-                  <CalendarClock className="inline my-0.5 mr-2" size={16} />
-                }
-                // Option 1: If the event is scheduled for longer than 24 hours, display both days in the range (e.g 19 Mon 05:00 - 21 Wed 07:00)
-                // Option 2: If the event is scheduled but not longer than 24 hours, display the day and the hour range (e.g 19 Mon, 05:00 - 07:00)
-                // Option 3: If the event is not scheduled, display the start time (e.g 19 Mon, 05:00)
-                value={
-                  eventInfo.extendedProps.isScheduledTime
-                    ? isMoreThanOneDay(eventInfo.end, eventInfo.start)
-                      ? `${getDateAsString(
-                          eventInfo.start,
-                          false
-                        )} ${getDateAsString(
-                          eventInfo.start,
-                          true
-                        )} - ${getDateAsString(
-                          eventInfo.end,
-                          false
-                        )} ${getDateAsString(eventInfo.end, true)}` // Option 1
+          <div className="flex flex-col max-w-sm">
+            <div className="text-wrap text-xs w-full">{eventInfo.extendedProps.description}</div>
+            <div className="flex gap-2 flex-wrap mt-1">
+              {eventInfo.start && (
+                <Badge
+                  icon={
+                    <CalendarClock className="inline my-0.5 mr-2" size={16} />
+                  }
+                  // Option 1: If the event is scheduled for longer than 24 hours, display both days in the range (e.g 19 Mon 05:00 - 21 Wed 07:00)
+                  // Option 2: If the event is scheduled but not longer than 24 hours, display the day and the hour range (e.g 19 Mon, 05:00 - 07:00)
+                  // Option 3: If the event is not scheduled, display the start time (e.g 19 Mon, 05:00)
+                  value={
+                    eventInfo.extendedProps.isScheduledTime
+                      ? isMoreThanOneDay(eventInfo.end, eventInfo.start)
+                        ? `${getDateAsString(
+                            eventInfo.start,
+                            false
+                          )} ${getDateAsString(
+                            eventInfo.start,
+                            true
+                          )} - ${getDateAsString(
+                            eventInfo.end,
+                            false
+                          )} ${getDateAsString(eventInfo.end, true)}` // Option 1
+                        : `${getDateAsString(
+                            eventInfo.start,
+                            false
+                          )}, ${getDateAsString(
+                            eventInfo.start,
+                            true
+                          )} - ${getDateAsString(eventInfo.end, true)}` // Option 2
                       : `${getDateAsString(
                           eventInfo.start,
                           false
-                        )}, ${getDateAsString(
-                          eventInfo.start,
-                          true
-                        )} - ${getDateAsString(eventInfo.end, true)}` // Option 2
-                    : `${getDateAsString(
-                        eventInfo.start,
-                        false
-                      )}, ${getDateAsString(eventInfo.start, true)}` // Option 3
-                }
-              />
-            )}
-            <PriorityBadge priority={eventInfo.extendedProps.priority} />
+                        )}, ${getDateAsString(eventInfo.start, true)}` // Option 3
+                  }
+                />
+              )}
+              <PriorityBadge priority={eventInfo.extendedProps.priority} />
+            </div>
           </div>
         </div>
       </div>
@@ -266,13 +269,15 @@ export default function CalendarPage() {
   // It is called in the `eventContent` property in the FullCalendar component
   const eventWithPopover = (eventInfo) => {
     const { event } = eventInfo;
-
     // If the task is a canvas task, we want the title of the Popover to include the Canvas Icon
     const popOverTitle = (
-      <span className="flex items-center gap-8 justify-between">
-        <span>{event.title}</span>
-        {event.extendedProps.isCanvasTask && <CanvasLogo className="h-5" />}
-      </span>
+      <div className="flex gap-8 justify-between items-center border-b pb-1">
+        <div className="flex gap-1">
+          {event.extendedProps.isCanvasTask && <CanvasLogo className="h-5" />}
+          <h3 className="text-sm font-bold" >{event.title}</h3>
+        </div>
+        <h3 className="text-sm italic font-light">{`From List: ${event.extendedProps.listName}`}</h3>
+      </div>
     );
 
     return (
@@ -335,6 +340,8 @@ export default function CalendarPage() {
                 listId: list._id,
                 taskId: task._id,
                 priority: task.priority,
+                listName: list.listName,
+                description: task.description,
               },
             },
             // If the task has a scheduled time, create an event for it
@@ -357,6 +364,8 @@ export default function CalendarPage() {
                       listId: list._id,
                       taskId: task._id,
                       priority: task.priority,
+                      listName: list.listName,
+                      description: task.description,
                     },
                   },
                 ]
@@ -376,6 +385,8 @@ export default function CalendarPage() {
                   taskId: task._id,
                   subtaskId: subtask._id,
                   priority: subtask.priority,
+                  listName: list.listName,
+                  description: subtask.description,
                 },
               },
               // If the subtask has a scheduled time, create an event for it
@@ -398,6 +409,8 @@ export default function CalendarPage() {
                         taskId: task._id,
                         subtaskId: subtask._id,
                         priority: subtask.priority,
+                        listName: list.listName,
+                        description: subtask.description,
                       },
                     },
                   ]

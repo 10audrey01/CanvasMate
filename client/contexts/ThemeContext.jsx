@@ -2,7 +2,12 @@
 
 import { createContext, useState, useContext, useEffect } from "react";
 
-const ThemeContext = createContext({});
+const ThemeContext = createContext({
+  theme: "light",
+  toggleTheme: () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  },
+});
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState("light");

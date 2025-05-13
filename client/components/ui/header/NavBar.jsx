@@ -44,7 +44,7 @@ export default function NavBar() {
           <h1 className="text-2xl font-bold text-white">CanvasMate</h1>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center">
+            <div className="flex items-center text-white">
               <ThemeToggle />
               <ActiveLink href="/calendar">
                 <CalendarIcon />
