@@ -214,3 +214,5 @@ The frontend is deployed as a **Web Service** on Render using Next.js. The follo
   ```
 
 This environment variable allows the frontend to make API requests to the deployed backend.
+
+**Now you should have a working deployment of Canvas Mate!**
