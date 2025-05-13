@@ -1,8 +1,10 @@
-# CS732 project - Team Nimble Narwhals
+# CS732 Project - Team Nimble Narwhals
 
-Welcome to the CS732 project. We look forward to seeing the amazing things you create this semester! This is your team's repository.
+Welcome to the CS732 project repository for Team Nimble Narwhals! 
 
-Your team members are:
+This project is a task management web application that integrates seamlessly with Canvas. Our app is designed to help students organise and manage their academic tasks efficiently. 
+
+## Team Members
 
 - Chris Kwon _(ckwo873@aucklanduni.ac.nz)_
 - Aarushi Parasrampuria _(apar544@aucklanduni.ac.nz)_
@@ -11,45 +13,140 @@ Your team members are:
 - Ming Huang _(mhua948@aucklanduni.ac.nz)_
 - Audrey You _(ayou332@aucklanduni.ac.nz)_
 
-You have complete control over how you run this repo. All your members will have admin access. The only thing setup by default is branch protections on `main`, requiring a PR with at least one code reviewer to modify `main` rather than direct pushes.
+## Project Overview - Canvas Mate
 
-Please use good version control practices, such as feature branching, both to make it easier for markers to see your group's history and to lower the chances of you tripping over each other during development
+Canvas Mate is a productivity application designed to help university students stay organised by combining task management with calendar based planning. The app features two main sections: a tasks page for managing to-dos and a calendar page for tracking deadlines and scheduled time to complete task. Tasks automatically sync between both views, and our integration with Canvas make it so real assignments are also displayed as tasks.
 
-![](./Nimble%20Narwhals.png)
+### Why We Built It:
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Many students find it hard to stay on top of academic tasks because Canvas lacks flexibility, customisation and an engaging interface. While it offers a basic calendar and to-do list, it doesn't support features like task rearrangement, subtasks, or prioritisation, making it difficult to use effectively. This project fixes these pain points that by creating a user-friendly web app that connects to Canvas, pulls in assignments automatically, and adds features like time scheduling,  and priority levels. 
+
+### Key Features
+
+- **Task Management**: Add, remove, and edit tasks with priority levels and due dates.
+- **Canvas Integration**: Sync assignments, tests and quizzes from Canvas, including details like points, deadlines, and class names.
+- **Calendar**: Display tasks, assignments, and tests in monthly, weekly, and daily views. Users can adjust due dates by moving tasks. Additionally users can change scheduled time by resizing events on the calendar.
+- **User Accounts**: Create accounts to associate Canvas data and tasks with individual users.
+- **Minimalistic Design**: Clean and simple interface for ease of use. Users can chose between a light and dark colour mode.
+- **Multiple Task Lists**: Create multiple task lists that link to specific colours, these align with colout-coded calendar tasks.
+- **Added Task Details**: Display statuses (e.g., submitted/not submitted) for Canvas assignments.
+- **Task Scheduling**: Users can specify when to work on tasks, which appear in the calendar.
+- **Subtasks**: Create subtasks within a task.
+- **List Manipulation**: Drag and rearrange lists to customise their order in the tasks page.
+- **Task Display Options**: Choose between looking at tasks in the user made task lists, or view all tasks in one list. Users can chose which lists they want to view at one time on both the tasks and calendar page.
+- **Task Filtering**: Tasks can be filtered by date.
+
+## Technologies Used
+
+### Core Technologies
+
+- **Frontend**: Next.js, React, Tailwind CSS
+- **Backend**: Node.js, Express
+- **Database**: MongoDB, Mongoose
+- **Testing**: Jest, React Testing Library
+
+### Additional Tools and Libraries Used
+
+- **Canvas API**: Access Canvas user calendars and assignments.
+- **FullCalendar**: For advanced calendar functionality.
+- **Ant Design & React-Toastify & NextUI**: Component libraries for UI design.
+- **JWT (JSON Web Tokens)** : Used for secure user authentication and session management.
+- **Postman**: API endpoint testing.
+- **Vercel**: Deployment platform.
+
+## File Structure
+
+### Client
+
+- **`app/`**: Contains pages and components for the frontend.
+  - **`auth/`**: Login and registration pages.
+  - **`calendar/`**: Calendar page implementation.
+  - **`task/`**: Task management page implementation.
+  - **`components/`**: Reusable UI components (e.g, modals, task lists, sidebar).
+  - **`contexts/`**: Context providers for authentication, theme, and task management.
+  - **`hooks/`**: Custom React hooks for API interactions and state management.
+  - **`lib/`**: Utility functions for formatting and calculations.
+  - **`public/`**: Static assets like images and icons.
+
+### Server
+
+- **`controllers/`**: Logic for handling API requests (e.g, Canvas and user data).
+- **`middleware/`**: Authentication and error handling middleware.
+- **`models/`**: Mongoose schemas for database.
+- **`routes/`**: API route definitions.
 
 ## Getting Started
 
-First, run the development server:
+Follow these steps to set up and run the project locally:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ensure you have the following installed on your system:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Node.js (v16 or later)
+- npm
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Installation
 
-## Learn More
+1. Clone the repository:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   git clone https://github.com/UOA-CS732-S1-2025/group-project-nimble-narwhals.git
+   cd group-project-nimble-narwhals
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Install dependencies for both the client and server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   cd client
+   npm install
+   cd ../server
+   npm install
+   ```
 
-## Deploy on Vercel
+3. Set up environment variables:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Insert two `.env` files, one in the `server` directory and another in the `client` directory (these should be sent to you seperately)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Running the Application Locally
+
+1. Start the backend:
+
+   ```bash
+   cd server
+
+   npm start
+   # or
+   npm run dev
+   ```
+
+2. Start the frontend:
+
+   ```bash
+   cd client
+   npm run dev
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser to use the application.
+
+### Running Tests
+
+To run the tests for the project:
+
+1. Frontend tests:
+
+   ```bash
+   cd client
+   npm test
+   ```
+
+2. Backend tests:
+
+   ```bash
+   cd server
+   npm test
+   ```
+
+## Deployment
+
+The frontend of the application has been deployed using Vercel.
