@@ -22,10 +22,11 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
   const { addTask, addSubtaskToTask } = useTodoListsContext();
   const { theme, toggleTheme } = useTheme();
 
-  // Function to handle adding a task
+  // Function to form submission (adding a new task or subtask)
   const handleSubmit = async () => {
     if (!taskName.trim()) return;
 
+    //Fields for each task
     const newTask = {
       ...(task ? { name: taskName.trim() } : { taskName: taskName.trim() }),
       priority: priority,
@@ -46,14 +47,14 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
         // Otherwise, we are adding a new task
         await addTask(list._id, newTask);
       }
-      resetAndCloseForm();
+      resetAndCloseForm(); //reset form and close modal
     } catch (error) {
       console.error("Failed to add task:", error);
     }
   };
 
+  //Function to reset form (and variables) and close modal after submission
   const resetAndCloseForm = () => {
-    // Reset form and close modal
     setTaskName("");
     setPriority("Medium");
     setDueDate(null);
@@ -67,12 +68,14 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
     <AnimatePresence>
       {isOpen && (
         <Portal>
+          {/* Render modal in a separate portal*/}
           <motion.div
+            data-testid="overlay"
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
+            initial={{ opacity: 0 }} //Initial opacity for animation
+            animate={{ opacity: 1 }} //Final opacity for animation
+            exit={{ opacity: 0 }} //Exit animation opacity
+            transition={{ duration: 0.25, ease: "easeInOut" }} //Transition settings
             onClick={resetAndCloseForm} // Overlay click closes modal
           >
             <motion.div
@@ -81,16 +84,16 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                   ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
                   : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
               }
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }} //Animation on modal opening
+              animate={{ scale: 1, opacity: 1 }} //Final animation state
+              exit={{ scale: 0.95, opacity: 0 }} //Animation when exiting
               transition={{ duration: 0.25, ease: "easeInOut" }}
               onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
             >
               {/* Header */}
               <div className="p-6 border-b border-white">
                 <h2 className="text-2xl font-bold text-white">
-                  {task ? "Add New Subtask" : "Add New Task"}
+                  {task ? "Add New Subtask" : "Add New Task"} {/* Dynamic title based on whether a task or subtask*/}
                 </h2>
                 <p className="text-white mt-1">
                   {task
@@ -106,18 +109,19 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                   <ModalNameInput
                     placeholder={
                       task ? "Enter subtask name" : "Enter task name"
-                    }
+                    } //Placeholder changes based on context (task/subtask)
                     value={taskName}
-                    onChange={(e) => setTaskName(e.target.value)}
+                    onChange={(e) => setTaskName(e.target.value)} //Update task name state
                   />
                 </div>
 
                 <div className="flex gap-x-4">
                   {/* Priority */}
                   <div className="space-y-2 flex-1">
+                    {/* Priority Selector */}
                     <ModalPrioritySelector
-                      value={priority}
-                      onChange={(e) => setPriority(e.target.value)}
+                      value={priority} //set priority value to the state
+                      onChange={(e) => setPriority(e.target.value)} //Update priority state
                     />
                   </div>
 
@@ -132,9 +136,9 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                     <ModalDatePicker
                       name=""
                       placeholder="Select Due Date"
-                      value={dueDate}
-                      onChange={(value) => setDueDate(value)}
-                      isWithPortal={true}
+                      value={dueDate} //Binding selected due date to state
+                      onChange={(value) => setDueDate(value)} //Update due date state
+                      isWithPortal={true} //Use portal for date picker
                     />
                   </div>
                 </div>
@@ -150,8 +154,8 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                   <textarea
                     className="w-full max-h-30 border px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 bg-white text-gray-900"
                     placeholder="Enter task description"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
+                    value={description} //Binding description field to the state
+                    onChange={(e) => setDescription(e.target.value)} //Update description state
                   />
                 </div>
 
@@ -168,18 +172,18 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
                       <ModalDatePicker
                         name="Start"
                         placeholder="Select Start"
-                        value={startDateTime}
-                        onChange={(date) => setStartDateTime(date)}
-                        isWithPortal={true}
+                        value={startDateTime} //Bind the start date to state
+                        onChange={(date) => setStartDateTime(date)} //Update start date state
+                        isWithPortal={true} //Use portal for date picker again
                       />
                     </div>
                     <div className="flex-1">
                       <ModalDatePicker
                         name="End"
                         placeholder="Select End"
-                        value={endDateTime}
-                        onChange={(date) => setEndDateTime(date)}
-                        isWithPortal={true}
+                        value={endDateTime} //Bind the end date to state
+                        onChange={(date) => setEndDateTime(date)} //Update end date state
+                        isWithPortal={true} //Use portal for date picker
                       />
                     </div>
                   </div>
@@ -188,14 +192,16 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
 
               {/* Footer */}
               <div className="p-6 border-t border-white flex justify-end gap-2">
-                <ModalCancelButton onClick={resetAndCloseForm} className = "bg-red-600 hover:bg-red-700 text-white" />
+                {/* Cancel Button */}
+                <ModalCancelButton onClick={resetAndCloseForm} className="bg-red-600 hover:bg-red-700 text-white" />
+                {/* Submit Button */}
                 <ModalSubmitButton
                   name={"Add Task"}
                   onClick={handleSubmit}
                   disabled={
-                    !taskName.trim() ||
-                    (startDateTime !== null && endDateTime === null) ||
-                    (startDateTime === null && endDateTime !== null)
+                    !taskName.trim() || //Disable submit if task name is empty
+                    (startDateTime !== null && endDateTime === null) || //Disable submit if start time is set but no end time set
+                    (startDateTime === null && endDateTime !== null) //Disable submit if end time is set but start time is not
                   }
                 />
               </div>
