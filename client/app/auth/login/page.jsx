@@ -39,6 +39,7 @@ export default function SignInPage() {
           <label htmlFor="username">Username</label>
           <input
             type="text"
+            id="username"
             name="username"
             placeholder="Your username"
             required
@@ -49,6 +50,7 @@ export default function SignInPage() {
           <label htmlFor="password">Password</label>
           <input
             type="password"
+            id="password"
             name="password"
             placeholder="Your password"
             required
@@ -59,6 +61,7 @@ export default function SignInPage() {
           <label htmlFor="canvasToken">Canvas Access Token</label>
           <input
             type="password"
+            id="canvasToken"
             name="canvasToken"
             placeholder="••••••••"
             required
@@ -70,7 +73,7 @@ export default function SignInPage() {
           type="submit"
           className="bg-indigo-500 rounded-xl mt-4 p-2 hover:bg-indigo-600 transition-colors duration-300 flex items-center justify-center"
         >
-          {isLoading ? <ClipLoader size={20} color="white" /> : "Sign In"}
+          {isLoading ? <ClipLoader size={20} color="white" data-testid="clip-loader" /> : "Sign In"}
         </button>
         <span className="auth__register">
           Don&apos;t have an account?{" "}
