@@ -1,8 +1,6 @@
 "use client";
 
-// Import necessary libraries and components, including FullCalendar for rendering
-// interactive calendars, ProtectedUserRoute for restricting access to authenticated
-// users, and useTodoLists for fetching the user's todo lists.
+// Import necessary libraries and components for rendering the calendar and managing state.
 import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { Popover } from "antd";
@@ -21,9 +19,8 @@ import CanvasLogo from "@/components/ui/CanvasLogo";
 import { useTodoListsContext } from "@/contexts/TodoListContext";
 import Sidebar from "@/components/ui/sidebar/Sidebar";
 
-// The CalendarPage component renders a calendar view that displays tasks and
-// subtasks as events. It uses the FullCalendar library and is wrapped in a
-// protected route to ensure only authenticated users can access it.
+// The CalendarPage component renders a calendar view that displays tasks and subtasks as events.
+// It uses the FullCalendar library and is wrapped in a protected route to ensure only authenticated users can access it.
 export default function CalendarPage() {
   const {
     todoLists,
@@ -35,8 +32,7 @@ export default function CalendarPage() {
     addTodoList,
   } = useTodoListsContext();
 
-  // The state variable 'events' stores the events that will be
-  // displayed on the calendar.
+  // State to store the events displayed on the calendar
   const [events, setEvents] = useState([]);
   const [viewMode, setViewMode] = useState("all");
 
@@ -44,7 +40,7 @@ export default function CalendarPage() {
   const handleAddTodoList = async (listName) => {
     try {
       await addTodoList(listName);
-      // Show a success message
+      // Display a success message when a list is added
       toast.success(
         "List added successfully! You can add tasks in the tasks page.",
         {
@@ -68,7 +64,7 @@ export default function CalendarPage() {
     }
   };
 
-  // Function to handle toggling the viewing state of a todo list
+  // Function to toggle the viewing state of a todo list (e.g., show/hide tasks from the list on the calendar)
   const handleToggleViewing = async (list) => {
     try {
       // Toggle the isViewing state of the list
@@ -79,11 +75,11 @@ export default function CalendarPage() {
     }
   };
 
-  // Function to handle event drag-and-drop
+  // Function to handle drag-and-drop of events on the calendar
   const handleEventDrop = async (info) => {
     const { event } = info;
 
-    // Check if the event is a Canvas task
+    // Prevent changes to Canvas tasks as they are managed externally
     if (event.extendedProps.isCanvasTask) {
       toast.warning(
         "This is a Canvas task. The due time cannot be changed unless it is updated on Canvas.",
@@ -140,7 +136,7 @@ export default function CalendarPage() {
         );
       }
 
-      // Update the local state
+      // Update the local state to reflect the changes
       setEvents((prevEvents) =>
         prevEvents.map((e) =>
           e.id === event.id &&
@@ -155,15 +151,15 @@ export default function CalendarPage() {
     }
   };
 
-  // Function to handle event resizing
+  // Function to handle resizing of events on the calendar
   const handleEventResize = async (info) => {
     const { event } = info;
 
-    // Only handle resizing for subtasks with scheduled time
+    // Only allow resizing for events with scheduled times
     if (event.extendedProps.isScheduledTime) {
       try {
         if (event.extendedProps.isSubtask) {
-          // If the event is a subtask, update the subtask
+          // Update a subtask's scheduled time
           await editSubtask(
             event.extendedProps.listId,
             event.extendedProps.taskId,
@@ -174,7 +170,7 @@ export default function CalendarPage() {
             }
           );
         } else {
-          // If the event is not a subtask, update the task
+          // Update a task's scheduled time
           await editTask(
             event.extendedProps.listId,
             event.extendedProps.taskId,
@@ -185,7 +181,7 @@ export default function CalendarPage() {
           );
         }
 
-        // Update the local state
+        // Update the local state to reflect the changes
         setEvents((prevEvents) =>
           prevEvents.map((e) =>
             e.id === event.id ? { ...e, start: event.start, end: event.end } : e
@@ -195,7 +191,7 @@ export default function CalendarPage() {
         console.error("Error resizing event:", error);
       }
     } else {
-      // Revert the event if resizing is not allowed
+      // Prevent resizing for events without scheduled times
       toast.warning(
         "Due date timeslots for tasks are fixed and cannot be changed.",
         {
@@ -207,20 +203,20 @@ export default function CalendarPage() {
           },
         }
       );
+      // Revert the event to its original size
       info.revert();
     }
   };
 
-  // This function defines what information the popover(tooltip) displays.
-  // It is called when defining the content of a popover in the function.
-  // `eventWithPopover()`.
+  // Function to define the content of the popover (tooltip) for each event
   const popoverContent = (eventInfo) => {
-    console.log(eventInfo.start);
     return (
       <div className="flex flex-col">
         <div className="flex items-center">
           <div className="flex flex-col max-w-sm">
-            <div className="text-wrap text-xs w-full">{eventInfo.extendedProps.description}</div>
+            <div className="text-wrap text-xs w-full">
+              {eventInfo.extendedProps.description}
+            </div>
             <div className="flex gap-2 flex-wrap mt-1">
               {eventInfo.start && (
                 <Badge
@@ -265,16 +261,14 @@ export default function CalendarPage() {
     );
   };
 
-  // This function defines the content of each event
-  // It is called in the `eventContent` property in the FullCalendar component
+  // Function to define the custom rendering of events on the calendar
   const eventWithPopover = (eventInfo) => {
     const { event } = eventInfo;
-    // If the task is a canvas task, we want the title of the Popover to include the Canvas Icon
     const popOverTitle = (
       <div className="flex gap-8 justify-between items-center border-b pb-1">
         <div className="flex gap-1">
           {event.extendedProps.isCanvasTask && <CanvasLogo className="h-5" />}
-          <h3 className="text-sm font-bold" >{event.title}</h3>
+          <h3 className="text-sm font-bold">{event.title}</h3>
         </div>
         <h3 className="text-sm italic font-light">{`From List: ${event.extendedProps.listName}`}</h3>
       </div>
@@ -316,9 +310,7 @@ export default function CalendarPage() {
     );
   };
 
-  // The useEffect hook fetches and formats tasks and subtasks into events when
-  // the todoLists data is available. It updates the formattedEvents whenever
-  // the todoLists, isLoading, or error values change.
+  // useEffect to fetch and format tasks and subtasks into events for the calendar
   useEffect(() => {
     if (!isLoading && !error) {
       const formattedEvents = todoLists
@@ -326,7 +318,6 @@ export default function CalendarPage() {
         .filter((list) => list.isViewing)
         // Flatten the lists and their tasks/subtasks into a single array of events
         .flatMap((list) =>
-          //
           list.tasks.flatMap((task) => [
             {
               title: task.taskName,
@@ -370,7 +361,6 @@ export default function CalendarPage() {
                   },
                 ]
               : []),
-            // Flatten the subtasks of the task into events
             ...task.subtasks.flatMap((subtask) => [
               {
                 title: subtask.name,
@@ -422,7 +412,7 @@ export default function CalendarPage() {
     }
   }, [todoLists, isLoading, error]);
 
-  const calendarContainerReference = useRef(null)
+  const calendarContainerReference = useRef(null);
 
   // The render function displays the calendar inside a styled container. The
   // FullCalendar component is configured with plugins for day, week, and month
@@ -451,7 +441,7 @@ export default function CalendarPage() {
             transition={{ duration: 0.2 }}
             className="relative bg-white/20 backdrop-blur-md p-4 mx-4 rounded-2xl shadow-xl text-white min-w-80 w-full h-[80vh] custom-scrollbar"
           >
-            <div className="flex gap-4 p-6 h-full" >
+            <div className="flex gap-4 p-6 h-full">
               <Sidebar
                 lists={todoLists}
                 handleToggleViewing={handleToggleViewing}
@@ -499,7 +489,7 @@ export default function CalendarPage() {
   );
 }
 
-// Helper function to transform a date into a string
+// Helper function to format a date into a string
 const getDateAsString = (date, isHourFormat) => {
   // If isHourFormat is true, we only want to return the hours of the date
   // Otherwise we only return the day name and day number
@@ -517,8 +507,7 @@ const getDateAsString = (date, isHourFormat) => {
   return new Date(date).toLocaleString("en-US", options);
 };
 
-// Helper function to check if the difference between two dates are
-// more than 24 hours
+// Helper function to check if the duration between two dates exceeds 24 hours
 const isMoreThanOneDay = (endDate, startDate) => {
   return new Date(endDate) - new Date(startDate) > 86400000;
 };
