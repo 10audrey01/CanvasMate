@@ -9,11 +9,11 @@ export default function SubtaskDropdownSection({ task, list }) {
   const { editSubtask } = useTodoListsContext();
   const [showModal, setShowModal] = useState(false);
 
-  const handleSubtaskToggle = async (subtaskId, wasCompleted) => {
+  const handleSubtaskToggle = async (subtask, wasCompleted) => {
     try {
       // Use the task's originalListId if it exists (for aggregated view), otherwise use the list's ID
       const listId = task.originalListId || list._id;
-      await editSubtask(listId, task._id, subtaskId, {
+      await editSubtask(listId, task._id, subtask, {
         completed: !wasCompleted,
       });
     } catch (error) {
@@ -24,6 +24,7 @@ export default function SubtaskDropdownSection({ task, list }) {
   return (
     <div>
       <div className="flex flex-col mt-2 ml-6 text-sm border-l border-white/20 pl-4">
+        {/* List of subtasks */}
         {task.subtasks.map((subtask) => (
           <SubtaskItem
             key={subtask._id}
@@ -33,6 +34,7 @@ export default function SubtaskDropdownSection({ task, list }) {
             list={list}
           />
         ))}
+        {/* Add Subtask Button */}
         <div className="flex items-center mt-2 mb-1">
           <button
             onClick={() => setShowModal(true)}

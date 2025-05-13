@@ -48,7 +48,9 @@ export default function TaskList({
     }
   };
 
+  // Send the new list colour to the backend
   const changeListColour = async (colour) => {
+    // Ensure the colour is sent in the correct format
     const colourString =
       typeof colour === "string" ? colour : colour.toHexString();
     try {
@@ -66,10 +68,12 @@ export default function TaskList({
   useEffect(() => {
     if (isCompleteSectionOpen && completeSectionRef.current) {
       setTimeout(() => {
-        completeSectionRef.current.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+        if (completeSectionRef.current) {
+          completeSectionRef.current.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
       }, 300); // Match the duration of the animation
     }
   }, [isCompleteSectionOpen]);
@@ -85,6 +89,7 @@ export default function TaskList({
         style={{ border: `5px solid ${list.colour}` }}
         className="relative bg-white/20 backdrop-blur-md my-2 py-4 rounded-2xl text-center text-white min-w-80 w-[100%] h-[70vh]"
       >
+        {/* Main List Component */}
         <h2 className="text-2xl font-bold mt-2 mb-6">{list.listName}</h2>
         {isLoadingTasks ? (
           <div className="flex h-[75%] items-center justify-center">
@@ -95,6 +100,7 @@ export default function TaskList({
         ) : (
           <div className="overflow-y-auto h-[80%] custom-scrollbar overflow-x-hidden">
             <div className="min-h-0 p-2">
+              {/* Map through the tasks and render them */}
               {taskList.map((task) => {
                 if (!task.completed) {
                   if (task.type === "canvas") {
@@ -114,7 +120,7 @@ export default function TaskList({
                 }
                 return null;
               })}
-
+              {/* Completed Tasks Section */}
               <div className="relative bottom-0 left-0 flex flex-col my-5 ml-2">
                 <motion.button
                   layout={!isDragging.current}
@@ -154,7 +160,7 @@ export default function TaskList({
             </div>
           </div>
         )}
-
+        {/* Colour Picker and Add Task Button */}
         {!isAggregated && (
           <>
             <div className="absolute bottom-0 left-0 flex justify-center m-5">

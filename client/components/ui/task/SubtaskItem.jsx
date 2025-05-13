@@ -1,4 +1,4 @@
-import { CalendarClock, Trash2, Info } from "lucide-react";
+import { CalendarClock, Info } from "lucide-react";
 import { useState } from "react";
 import DateBadge from "./Badge";
 import PriorityBadge from "./PriorityBadge";
@@ -23,7 +23,7 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
       layout={!isDragging.current}
       className="flex flex-col w-full mb-1"
     >
-      {/* <div className="flex flex-col w-full mb-1"> */}
+      {/* Subtask header containing checkbox, name and open modal button */}
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center">
           <TaskCheckbox
@@ -38,6 +38,7 @@ export default function SubtaskItem({ subtask, onToggle, list, task }) {
       </div>
       <div className="flex gap-2 flex-wrap mt-1">
         <PriorityBadge priority={subtask.priority} />
+        {/* Optional Subtask Information */}
         {subtask.dueDate && (
           <DateBadge
             value={formatDate(subtask.dueDate)}
