@@ -75,9 +75,7 @@ export default function NavBar() {
                   />
 
                   {user && (
-                    <p className="text-lg text-center">
-                      Hi, {user.username || "No username available"}!
-                    </p>
+                    <p className="text-lg text-center">Hi, {user.username}!</p>
                   )}
                 </div>
 

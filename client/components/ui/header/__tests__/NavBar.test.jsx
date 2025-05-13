@@ -121,4 +121,12 @@ describe("NavBar", () => {
     expect(calendarButton).toBeInTheDocument();
     expect(calendarButton).toHaveAttribute("href", "/calendar");
   });
+
+  it("does not show the greeting when the user is undefined", () => {
+    useAuthContext.mockReturnValue({ user: undefined, dispatch: jest.fn() });
+
+    render(<NavBar />);
+
+    expect(screen.queryByText(/Hi,/i)).not.toBeInTheDocument();
+  });
 });

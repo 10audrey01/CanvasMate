@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import formatDate from "@/lib/formatDate";
 import CanvasTask from "../CanvasTask";
@@ -70,5 +70,16 @@ describe("CanvasTask Component", () => {
   it("renders the Subtasks button", () => {
     render(<CanvasTask task={mockTask} list={mockList} />);
     expect(screen.getByText("Subtasks")).toBeInTheDocument();
+  });
+
+  it("toggles the subtasks dropdown when the button is clicked", () => {
+    render(<CanvasTask task={mockTask} list={mockList} />);
+
+    const subtasksButton = screen.getByText("Subtasks");
+    fireEvent.click(subtasksButton);
+
+    // Verify that the subtasks dropdown is visible
+    const subtaskDropdown = screen.getByTestId("subtask-dropdown-section");
+    expect(subtaskDropdown).toBeInTheDocument();
   });
 });
