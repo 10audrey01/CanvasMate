@@ -24,7 +24,7 @@ export default function TaskCheckbox({
           opacity: isCompleted ? 0.5 : 1,
           x: isCompleted ? 5 : 0,
           color: isCompleted
-            ? "rgba(113, 113, 113, 0.8)"
+            ? "rgba(244, 244, 244, 0.8)"
             : "rgb(255, 255, 255)",
         }}
         transition={{ duration: 0.1 }}
