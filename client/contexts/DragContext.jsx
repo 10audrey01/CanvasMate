@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext, useRef } from "react";
 
+// React context to share drag-related state
+// This is needed to prevent floating of some components with layout enabled, when dragging task lists
 const DragContext = createContext(null);
 
 export function DragProvider({ children }) {
