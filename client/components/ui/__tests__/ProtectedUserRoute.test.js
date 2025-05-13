@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useAuthContext } from "@/hooks/useAuthContext";
 import '@testing-library/jest-dom';
 
-// Mocks
 jest.mock("next/navigation", () => ({
   useRouter: jest.fn(),
 }));
