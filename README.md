@@ -149,7 +149,11 @@ To run the tests for the project:
 
 ## Deployment
 
-The application is currently deployed using [Render](https://render.com), with separate services for the backend and frontend.
+The application is currently deployed using [Render](https://render.com), with separate services for the backend and frontend. Because we are using the free plan on Render, the site may take up to a few minutes to spin back up.
+
+Link to current deployment of Canvas Mate: https://group-project-nimble-narwhals-fe.onrender.com/
+
+**Note:** Deployment through Vercel for the Next.js frontend and Express backend was first to be considered but it required a payed plan to deploy projects within organisations. We considered forking the repo to then deploy it but concluded that this would not reflect accurately on future iterations of the project, therefore we opted for deploying through Render.
 
 ### Deployment Order
 
