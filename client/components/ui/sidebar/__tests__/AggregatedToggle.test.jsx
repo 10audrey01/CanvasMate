@@ -2,7 +2,8 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
 // Import the component after mocking
-const AggregatedToggle = require("@/components/ui/sidebar/AggregatedToggle").default;
+const AggregatedToggle =
+  require("@/components/ui/sidebar/AggregatedToggle").default;
 
 describe("AggregatedToggle", () => {
   const mockSetIsAggregated = jest.fn();
@@ -14,7 +15,12 @@ describe("AggregatedToggle", () => {
 
   // Test case to check if the component renders correctly
   it("should render the toggle UI correctly", () => {
-    render(<AggregatedToggle isAggregated={false} setIsAggregated={mockSetIsAggregated} />);
+    render(
+      <AggregatedToggle
+        isAggregated={false}
+        setIsAggregated={mockSetIsAggregated}
+      />
+    );
 
     // Check for label and icon text
     expect(screen.getByText("View options")).toBeInTheDocument();
@@ -27,14 +33,24 @@ describe("AggregatedToggle", () => {
   });
 
   it("should reflect checked state when isAggregated is true", () => {
-    render(<AggregatedToggle isAggregated={true} setIsAggregated={mockSetIsAggregated} />);
+    render(
+      <AggregatedToggle
+        isAggregated={true}
+        setIsAggregated={mockSetIsAggregated}
+      />
+    );
 
     const checkbox = screen.getByRole("checkbox");
     expect(checkbox).toBeChecked();
   });
 
   it("should call setIsAggregated with the toggled value", () => {
-    render(<AggregatedToggle isAggregated={false} setIsAggregated={mockSetIsAggregated} />);
+    render(
+      <AggregatedToggle
+        isAggregated={false}
+        setIsAggregated={mockSetIsAggregated}
+      />
+    );
 
     const checkbox = screen.getByRole("checkbox");
     fireEvent.click(checkbox);
@@ -43,7 +59,12 @@ describe("AggregatedToggle", () => {
   });
 
   it("should not call setIsAggregated when checkbox is disabled", () => {
-    render(<AggregatedToggle isAggregated={false} setIsAggregated={mockSetIsAggregated} />);
+    render(
+      <AggregatedToggle
+        isAggregated={false}
+        setIsAggregated={mockSetIsAggregated}
+      />
+    );
 
     const checkbox = screen.getByRole("checkbox");
     fireEvent.click(checkbox);
