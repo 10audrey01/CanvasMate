@@ -37,11 +37,12 @@ export default function TaskOverviewModal({
   const completed = subtasks.filter((st) => st.completed).length;
   const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
+  // Reset form fields when the modal opens, or when the task/subtask changes
   useEffect(() => {
-    // Reset form fields when the modal opens, or when the task/subtask changes
     const item = subtask ?? task;
     if (!item) return;
 
+    // Set default values
     setTaskName(item.name ?? item.taskName ?? "");
     setPriority(item.priority ?? "");
     setDueDate(item.dueDate ? dayjs(item.dueDate) : null);
@@ -51,14 +52,17 @@ export default function TaskOverviewModal({
     setIsEditing(false);
   }, [isOpen, task, subtask]);
 
+  // Click outside modal to close
   const handleOverlayClick = () => {
     closeModal();
   };
 
+  // Prevent closing on modal click
   const handleModalClick = (event) => {
     event.stopPropagation();
   };
 
+  // Cancel edits and reset values
   const handleCancelEditing = () => {
     const item = subtask ?? task;
     if (item) {
@@ -72,13 +76,16 @@ export default function TaskOverviewModal({
     setIsEditing(false);
   };
 
+  // Submit edits
   const handleSubmit = async () => {
     if (!taskName.trim()) {
+      //Check for task name
       setTaskNameError("Task name is required.");
       return;
     }
     setTaskNameError("");
 
+    // Build edited object
     const editedTask = {
       ...(subtask ? { name: taskName.trim() } : { taskName: taskName.trim() }),
       priority,
@@ -108,30 +115,37 @@ export default function TaskOverviewModal({
     }
   };
 
+  // Render modal
   return (
     <AnimatePresence>
+      {/* Modal visible when isOpen is true*/}
       {isOpen && (
         <Portal>
+          {/* Overlay with animation for fade-in/out*/}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            data-testid="overlay"
+            initial={{ opacity: 0 }} //Start hidden
+            animate={{ opacity: 1 }} //Fade in
+            exit={{ opacity: 0 }} //Fade out
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-            onClick={handleOverlayClick}
+            onClick={handleOverlayClick} //click outside to close
           >
             <div
               className={theme == "light" ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto" : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"}
-              onClick={handleModalClick}
+              onClick={handleModalClick} //stop close on modal click
             >
               {/* Header */}
               <div className="p-6 border-b border-white flex justify-between items-center">
                 <h2 className="text-3xl font-bold text-white">
+                  {/* Dynamic title based on editing and whether a subtask or not*/}
                   {subtask
                     ? `${isEditing ? "Edit Mode - " : ""} ${subtask.name}`
                     : `${isEditing ? "Edit" : ""} ${task.taskName}`}
                 </h2>
+                {/* Edit and Delete Buttons*/}
                 <div className="flex gap-3 items-center">
+                  {/* Edit button (toggles editing mode */}
                   <button
                     onClick={() => setIsEditing((prev) => !prev)}
                     className="text-blue-500 hover:text-blue-700 cursor-pointer"
@@ -139,6 +153,7 @@ export default function TaskOverviewModal({
                   >
                     <Pencil size={20} />
                   </button>
+                  {/* Delete button (opens delete confirmation modal */}
                   <button
                     onClick={() => setIsDeleteModelOpen(true)}
                     className="text-red-400 hover:text-red-600 cursor-pointer"
@@ -149,7 +164,7 @@ export default function TaskOverviewModal({
                 </div>
               </div>
 
-              {/* Body */}
+              {/* Body of modal with form fields for editing*/}
               <div className="p-6 space-y-6">
                 {/* Task Name */}
                 <div className="space-y-2">
@@ -171,11 +186,13 @@ export default function TaskOverviewModal({
                   {/* Priority */}
                   <div className="space-y-2 flex-1">
                     {isEditing ? (
+                      // When editing, show dropdown to select task priority
                       <ModalPrioritySelector
                         value={priority}
                         onChange={(e) => setPriority(e.target.value)}
                       />
                     ) : (
+                      // In view mode, display the current priority
                       <div>
                         <h3 className="text-lg font-semibold underline text-white">Priority</h3>
                         <p className="text-white capitalize text-base">
@@ -199,6 +216,7 @@ export default function TaskOverviewModal({
                         />
                       </div>
                     ) : (
+                      // When not in editing mode, show the due date if available
                       <div>
                         <div className="text-lg font-semibold underline mb-0 text-white">Due Date</div>
                         <p className="text-white text-base">
@@ -214,6 +232,7 @@ export default function TaskOverviewModal({
                   {isEditing ? (
                     <div>
                       <div className="text-sm mb-0 text-white">Description</div>
+                      {/* In editing mode, show textarea to edit task description */}
                       <textarea
                         className="w-full max-h-30 bg-white text-gray-900 px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400"
                         placeholder={"Enter task description"}
@@ -222,6 +241,7 @@ export default function TaskOverviewModal({
                       />
                     </div>
                   ) : (
+                    // In view mode, show task description
                     <div>
                       <div className="text-lg font-semibold mb-0 underline text-white">Description</div>
                       <p className="text-white whitespace-pre-wrap text-base">
@@ -240,6 +260,7 @@ export default function TaskOverviewModal({
                       </h3>
                       <div className="flex flex-col sm:flex-row sm:space-x-4 space-y-2 sm:space-y-0">
                         <div className="flex-1">
+                          {/* Start and End Time pickers for editing */}
                           <ModalDatePicker
                             name="Start"
                             placeholder="Select Start"
@@ -264,6 +285,7 @@ export default function TaskOverviewModal({
                       <h3 className="text-lg font-semibold underline mb-0 text-white">
                         Scheduled Time To Work On
                       </h3>
+                      {/* In view mode, display the scheduled start and end time */}
                       <div className="text-white space-y-1">
                         <p>
                           <strong>Start:</strong>{" "}
@@ -289,18 +311,19 @@ export default function TaskOverviewModal({
                   <h3 className="text-lg font-semibold text-white underline">
                     Subtask Progress
                   </h3>
+                  {/* Shows the number of subtasks completed out of the total */}
                   <p className="text-sm text-white">
                     {completed} of {total} completed ({progressPercent}%)
                   </p>
                   <div className="w-full bg-gray-200 rounded-full h-2">
+                    {/* Progress bar */}
                     <div
                       className={`h-2 rounded-full transition-all duration-300 
                     ${progressPercent <= 30 ? "bg-red-500" : ""} 
-                    ${
-                      progressPercent > 30 && progressPercent <= 70
-                        ? "bg-yellow-500"
-                        : ""
-                    } 
+                    ${progressPercent > 30 && progressPercent <= 70
+                          ? "bg-yellow-500"
+                          : ""
+                        } 
                     ${progressPercent > 70 ? "bg-green-500" : ""}`}
                       style={{ width: `${progressPercent}%` }}
                     ></div>
@@ -311,14 +334,14 @@ export default function TaskOverviewModal({
               {/* Footer */}
               {isEditing && (
                 <div className="p-6 border-t border-white flex justify-end gap-2">
-                  <ModalCancelButton onClick={handleCancelEditing} className = "bg-red-600 hover:bg-red-700 text-white" />
+                  <ModalCancelButton onClick={handleCancelEditing} className="bg-red-600 hover:bg-red-700 text-white" />
                   <ModalSubmitButton
                     name="Confirm"
-                    onClick={handleSubmit}
+                    onClick={handleSubmit} //Handles form submission
                     disabled={
-                      !taskName?.trim() ||
-                      (startDateTime !== null && endDateTime === null) ||
-                      (startDateTime === null && endDateTime !== null)
+                      !taskName?.trim() || //Task name must be non-empty
+                      (startDateTime !== null && endDateTime === null) || //End time must exist when start time selected
+                      (startDateTime === null && endDateTime !== null) //Start time must exist if end time is set
                     }
                   />
                 </div>
