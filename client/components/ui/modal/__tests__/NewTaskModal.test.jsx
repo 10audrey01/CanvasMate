@@ -400,4 +400,28 @@ describe("NewTaskModal", () => {
         const submitButton = screen.getByRole("button", { name: /add task/i });
         expect(submitButton).toBeDisabled();
     });
+    it("should log an error if addSubtaskToTask fails", async () => {
+        const mockAddSubtaskToTask = jest.fn().mockRejectedValue(new Error("Failed to add subtask"));
+
+        useTodoListsContext.mockReturnValue({
+            addTask: jest.fn(),
+            addSubtaskToTask: mockAddSubtaskToTask,
+        });
+
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+                task={{ _id: "task-1" }}
+            />
+        );
+
+        fireEvent.change(screen.getByPlaceholderText("Enter subtask name"), { target: { value: "New Subtask" } });
+        fireEvent.click(screen.getByText("Add Task"));
+
+        await waitFor(() => {
+            expect(console.error).toHaveBeenCalledWith("Failed to add task:", expect.any(Error));
+        });
+    });
 });
