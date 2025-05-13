@@ -349,4 +349,55 @@ describe("NewTaskModal", () => {
         // Assert that closeModal was called to close the modal
         expect(mockCloseModal).toHaveBeenCalled();
     });
+
+    it("should allow selecting a different priority", async () => {
+        render(
+            <NewTaskModal
+                isOpen={true}
+                closeModal={mockCloseModal}
+                list={{ _id: "list-1" }}
+            />
+        );
+
+        // Simulate filling out the task name
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), {
+            target: { value: "High Priority Task" },
+        });
+
+        // Simulate selecting a different priority (e.g., "High")
+        fireEvent.change(screen.getByTestId("Priority"), {
+            target: { value: "High" },
+        });
+
+        fireEvent.click(screen.getByText("Add Task"));
+
+        await waitFor(() => {
+            expect(mockAddTask).toHaveBeenCalledWith("list-1", expect.objectContaining({
+                taskName: "High Priority Task",
+                priority: "High",
+            }));
+        });
+    });
+
+    it("logs an error if handleSubmit fails", async () => {
+        console.error = jest.fn(); // Mock console.error
+
+        mockAddTask.mockRejectedValueOnce(new Error("Failed to add task"));
+
+        render(<NewTaskModal isOpen={true} closeModal={mockCloseModal} list={{ _id: "list-1" }} />);
+
+        fireEvent.change(screen.getByPlaceholderText("Enter task name"), { target: { value: "Test Task" } });
+        fireEvent.click(screen.getByText("Add Task"));
+
+        await waitFor(() => {
+            expect(console.error).toHaveBeenCalledWith("Failed to add task:", expect.any(Error));
+        });
+    });
+
+    it("disables the submit button when the task name is empty", () => {
+        render(<NewTaskModal isOpen={true} closeModal={mockCloseModal} list={{ _id: "list-1" }} />);
+
+        const submitButton = screen.getByRole("button", { name: /add task/i });
+        expect(submitButton).toBeDisabled();
+    });
 });

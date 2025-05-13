@@ -5,6 +5,7 @@ export default function ModalPrioritySelector({ value, onChange }) {
     <>
       <div className="text-sm font-semibold mb-1 text-white">Priority</div>
       <select
+        data-testid="Priority"
         value={value}
         onChange={onChange}
         className="w-full px-3 pb-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-400 bg-white text-gray-900"
