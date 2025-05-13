@@ -253,4 +253,41 @@ describe('TaskOverviewModal', () => {
       expect(mockEditTask).not.toHaveBeenCalled();
     });
   });
+
+  //Check for correct rendering if the list value is set to null i.e. correct
+  it("renders correctly when list is null", () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={null} task={mockTask} />);
+
+    expect(screen.getByRole("heading", { level: 2, name: /Test Task/ })).toBeInTheDocument();
+  });
+
+  // Test subtask functionality
+  it('handles subtask editing correctly', async () => {
+    const mockSubtask = { _id: 'subtask1', name: 'Test Subtask', completed: false };
+
+    render(
+      <TaskOverviewModal
+        isOpen={true}
+        closeModal={mockCloseModal}
+        list={mockList}
+        task={mockTask}
+        subtask={mockSubtask}
+      />
+    );
+
+    fireEvent.click(screen.getByTitle('Edit'));
+    fireEvent.change(screen.getByPlaceholderText('No name'), {
+      target: { value: 'Updated Subtask Name' },
+    });
+    fireEvent.click(screen.getByText('Confirm'));
+
+    await waitFor(() => {
+      expect(mockEditSubtask).toHaveBeenCalledWith(
+        'list1', 'task1', 'subtask1',
+        expect.objectContaining({
+          name: 'Updated Subtask Name'
+        })
+      );
+    });
+  });
 });
