@@ -162,7 +162,7 @@ const getMockContextValue = (overrides = {}) => ({
   ...overrides,
 });
 
-// Move task definitions outside of the tests for reusability
+// Mock tasks and lists
 const mockTask1 = {
   _id: "task1",
   taskName: "First Task",
@@ -239,7 +239,6 @@ const mockTask2WithSubtask = {
   isCompleted: false,
 };
 
-// Mock a list with one task
 const mockList1 = {
   _id: "list1",
   listName: "Test List 1",
@@ -248,7 +247,6 @@ const mockList1 = {
   tasks: [mockTask1],
 };
 
-// Mock a list with multiple tasks, one of which has a subtask
 const mockList2 = {
   _id: "list2",
   listName: "Test List 2",
