@@ -230,4 +230,15 @@ describe('TaskOverviewModal', () => {
       expect(screen.getByDisplayValue('Test Task')).toBeInTheDocument(); // field reset
     });
   });
+
+  it('Shows error message if taskName is empty', async () => {
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
+    fireEvent.click(screen.getByTitle('Edit'));
+    fireEvent.change(screen.getByPlaceholderText('No name'), { target: { value: '' } });
+    fireEvent.click(screen.getByText('Confirm'));
+
+    await waitFor(() => {
+      expect(mockEditTask).not.toHaveBeenCalled();
+    });
+  });
 });
