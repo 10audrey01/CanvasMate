@@ -192,4 +192,27 @@ describe('TaskOverviewModal', () => {
       expect(mockCloseModal).toHaveBeenCalledTimes(1);
     });
   });
+
+  it('Handles error during editTask and logs error', async () => {
+    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+    mockEditTask.mockRejectedValueOnce(new Error("Edit failed"));
+
+    render(<TaskOverviewModal isOpen={true} closeModal={mockCloseModal} list={mockList} task={mockTask} />);
+    fireEvent.click(screen.getByTitle('Edit'));
+    fireEvent.change(screen.getByPlaceholderText('No name'), {
+      target: { value: 'Updated Task Name' },
+    });
+    fireEvent.click(screen.getByText('Confirm'));
+
+    await waitFor(() => {
+      expect(mockEditTask).toHaveBeenCalled();
+      expect(consoleSpy).toHaveBeenCalledWith(
+        'Failed to edit task or subtask:',
+        expect.any(Error)
+      );
+
+    });
+
+    consoleSpy.mockRestore();
+  });
 });
