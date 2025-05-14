@@ -140,7 +140,7 @@ If you have a Canvas account, you can generate your own access token by followin
 **Shared Demo Canvas Account (For Project Review)**
 
 For convenience and ease of testing during the project demonstration, a shared Canvas account with pre-populated data has been created. This allows you to explore the app’s features without needing to use your personal Canvas account.
-- Credentials and an access token for this account have been provided `test-login` folder in the Private info / API key / etc submission.
+- Credentials and an access token for this account have been provided in the `test-login` folder in the Private info / API key / etc submission.
 
 ### Running Tests
 
