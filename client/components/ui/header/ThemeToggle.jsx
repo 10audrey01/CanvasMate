@@ -2,12 +2,12 @@
 import { useTheme } from "@/contexts/ThemeContext";
 
 export default function ThemeToggle() {
-  const {theme, toggleTheme} = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <button
       onClick={toggleTheme}
-      className="flex items-center justify-center w-10 h-10 rounded-full transition-colors hover:bg-white/10 mr-4 text-white"
+      className="flex items-center justify-center w-10 h-10 rounded-full transition-colors hover:bg-white/10 mr-4 text-white cursor-pointer"
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
     >
       {theme === "light" ? (
