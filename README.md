@@ -47,12 +47,12 @@ Many students find it hard to stay on top of academic tasks because Canvas lacks
 
 ### Additional Tools and Libraries Used
 
-- **Canvas API**: Access Canvas user calendars and assignments.
-- **FullCalendar**: For advanced calendar functionality.
-- **Ant Design & React-Toastify & NextUI**: Component libraries for UI design.
+- [**Canvas API**](https://canvas.instructure.com/doc/api/): Access Canvas user calendars and assignments.
+- [**FullCalendar**](https://fullcalendar.io/): For advanced calendar functionality.
+- [**Ant Design**](https://ant.design/) **&** [**NextUI**](https://www.heroui.com/) **&** [**React-Toastify**](https://www.npmjs.com/package/react-toastify): Component libraries for UI design.
+- [**Postman**](https://www.postman.com/): API endpoint testing.
+- [**Render**](https://render.com/): Deployment platform.
 - **JWT (JSON Web Tokens)** : Used for secure user authentication and session management.
-- **Postman**: API endpoint testing.
-- **Vercel**: Deployment platform.
 
 ## File Structure
 
@@ -128,6 +128,19 @@ Ensure you have the following installed on your system:
    ```
 
 3. Open [http://localhost:3000](http://localhost:3000) in your browser to use the application.
+
+### Logging In 
+To enable Canvas integration, you **must** provide an access token linked to your Canvas account when logging into CanvasMate. This token allows our app to fetch assignment and calendar data securely via the Canvas API.
+
+**Generating Your Own Access Token**
+
+If you have a Canvas account, you can generate your own access token by following the official instructions provided in the Canvas API documentation:
+[Manual Token Generation – Canvas API Docs](https://canvas.instructure.com/doc/api/file.oauth.html#manual-token-generation)
+
+**Shared Demo Canvas Account (For Project Review)**
+
+For convenience and ease of testing during the project demonstration, a shared Canvas account with pre-populated data has been created. This allows you to explore the app’s features without needing to use your personal Canvas account.
+- Credentials and an access token for this account have been provided `test-login` folder in the Private info / API key / etc submission.
 
 ### Running Tests
 
@@ -220,3 +233,6 @@ The frontend is deployed as a **Web Service** on Render using Next.js. The follo
 This environment variable allows the frontend to make API requests to the deployed backend.
 
 **Now you should have a working deployment of Canvas Mate!**
+
+## Additional Attribution
+  - The Canvas logo is a registered trademark of Instructure, Inc. and is used in our project under the brand guidelines provided by [Instructure's Brand Guide](https://www.instructure.com/about/brand-guide/digital-swag). All rights reserved to Instructure, Inc.
