@@ -38,7 +38,7 @@ export default function SubtaskDropdownSection({ task, list }) {
         <div className="flex items-center mt-2 mb-1">
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center px-4 py-2 bg-slate-900/30 text-white rounded-md shadow-sm transition-all hover:scale-105 font-semibold"
+            className="flex items-center px-4 py-2 bg-slate-900/30 text-white rounded-md shadow-sm transition-all hover:scale-105 font-semibold cursor-pointer"
           >
             <Plus size={20} strokeWidth={3} className="mr-1" />
             Add Subtask
