@@ -160,7 +160,7 @@ describe("SubtaskItem Component", () => {
     fireEvent.click(overlay);
     // wait for animation to finish and modal to be removed
     await waitFor(() =>
-        expect(screen.queryByTestId("overlay")).not.toBeInTheDocument()
+      expect(screen.queryByTestId("overlay")).not.toBeInTheDocument()
     );
   });
 });

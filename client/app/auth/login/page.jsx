@@ -35,7 +35,9 @@ export default function SignInPage() {
   }
 
   return (
-    <main className="auth"> {/* Main container for authentication form */}
+    <main className="auth">
+      {" "}
+      {/* Main container for authentication form */}
       <form onSubmit={handleSubmit} className="auth__form">
         {/* Username Input Field */}
         <div>
@@ -43,7 +45,7 @@ export default function SignInPage() {
           <input
             type="text"
             id="username" //Associates label with input field
-            name="username" 
+            name="username"
             placeholder="Your username"
             required
             onChange={(e) => (username.current = e.target.value)} //Update username ref when user types
@@ -80,7 +82,11 @@ export default function SignInPage() {
           className="bg-indigo-500 rounded-xl mt-4 p-2 hover:bg-indigo-600 transition-colors duration-300 flex items-center justify-center"
         >
           {/* Conditionally render the cliploader while loading or sign in text */}
-          {isLoading ? <ClipLoader size={20} color="white" data-testid="clip-loader" /> : "Sign In"}
+          {isLoading ? (
+            <ClipLoader size={20} color="white" data-testid="clip-loader" />
+          ) : (
+            "Sign In"
+          )}
         </button>
         {/* Link to registration page for users with no account*/}
         <span className="auth__register">

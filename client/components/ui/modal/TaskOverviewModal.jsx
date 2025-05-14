@@ -31,7 +31,7 @@ export default function TaskOverviewModal({
   const { editTask, editSubtask } = useTodoListsContext();
   const [isDeleteModalOpen, setIsDeleteModelOpen] = useState(false);
   const [taskNameError, setTaskNameError] = useState("");
-  const { theme } = useTheme()
+  const { theme } = useTheme();
   const subtasks = task?.subtasks || [];
   const total = subtasks.length;
   const completed = subtasks.filter((st) => st.completed).length;
@@ -132,7 +132,11 @@ export default function TaskOverviewModal({
             onClick={handleOverlayClick} //click outside to close
           >
             <div
-              className={theme == "light" ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto" : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"}
+              className={
+                theme == "light"
+                  ? "bg-[#5f43b2] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+                  : "bg-[#3d2b79] rounded-lg shadow-xl w-[500px] max-w-[95vw] max-h-[90vh] overflow-auto"
+              }
               onClick={handleModalClick} //stop close on modal click
             >
               {/* Header */}
@@ -176,8 +180,12 @@ export default function TaskOverviewModal({
                     />
                   ) : (
                     <div>
-                      <h3 className="text-lg font-semibold underline mb-0 text-white">Task Name</h3>
-                      <p className="text-white text-base">{taskName || "No name"}</p>
+                      <h3 className="text-lg font-semibold underline mb-0 text-white">
+                        Task Name
+                      </h3>
+                      <p className="text-white text-base">
+                        {taskName || "No name"}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -194,7 +202,9 @@ export default function TaskOverviewModal({
                     ) : (
                       // In view mode, display the current priority
                       <div>
-                        <h3 className="text-lg font-semibold underline text-white">Priority</h3>
+                        <h3 className="text-lg font-semibold underline text-white">
+                          Priority
+                        </h3>
                         <p className="text-white capitalize text-base">
                           {priority || "None"}
                         </p>
@@ -206,7 +216,9 @@ export default function TaskOverviewModal({
                   <div className="space-y-2 flex-1">
                     {isEditing ? (
                       <div>
-                        <div className="text-sm font-semibold mb-0 text-white">Due Date</div>
+                        <div className="text-sm font-semibold mb-0 text-white">
+                          Due Date
+                        </div>
                         <ModalDatePicker
                           name=""
                           placeholder="Select Due Date"
@@ -218,7 +230,9 @@ export default function TaskOverviewModal({
                     ) : (
                       // When not in editing mode, show the due date if available
                       <div>
-                        <div className="text-lg font-semibold underline mb-0 text-white">Due Date</div>
+                        <div className="text-lg font-semibold underline mb-0 text-white">
+                          Due Date
+                        </div>
                         <p className="text-white text-base">
                           {dueDate ? dueDate.format("MMM D, YYYY") : "None"}
                         </p>
@@ -243,7 +257,9 @@ export default function TaskOverviewModal({
                   ) : (
                     // In view mode, show task description
                     <div>
-                      <div className="text-lg font-semibold mb-0 underline text-white">Description</div>
+                      <div className="text-lg font-semibold mb-0 underline text-white">
+                        Description
+                      </div>
                       <p className="text-white whitespace-pre-wrap text-base">
                         {description || "No description"}
                       </p>
@@ -320,10 +336,11 @@ export default function TaskOverviewModal({
                     <div
                       className={`h-2 rounded-full transition-all duration-300 
                     ${progressPercent <= 30 ? "bg-red-500" : ""} 
-                    ${progressPercent > 30 && progressPercent <= 70
-                          ? "bg-yellow-500"
-                          : ""
-                        } 
+                    ${
+                      progressPercent > 30 && progressPercent <= 70
+                        ? "bg-yellow-500"
+                        : ""
+                    } 
                     ${progressPercent > 70 ? "bg-green-500" : ""}`}
                       style={{ width: `${progressPercent}%` }}
                     ></div>
@@ -334,7 +351,10 @@ export default function TaskOverviewModal({
               {/* Footer */}
               {isEditing && (
                 <div className="p-6 border-t border-white flex justify-end gap-2">
-                  <ModalCancelButton onClick={handleCancelEditing} className="bg-red-600 hover:bg-red-700 text-white" />
+                  <ModalCancelButton
+                    onClick={handleCancelEditing}
+                    className="bg-red-600 hover:bg-red-700 text-white"
+                  />
                   <ModalSubmitButton
                     name="Confirm"
                     onClick={handleSubmit} //Handles form submission

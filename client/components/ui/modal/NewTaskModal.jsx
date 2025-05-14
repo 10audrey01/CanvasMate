@@ -93,7 +93,8 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               {/* Header */}
               <div className="p-6 border-b border-white">
                 <h2 className="text-2xl font-bold text-white">
-                  {task ? "Add New Subtask" : "Add New Task"} {/* Dynamic title based on whether a task or subtask*/}
+                  {task ? "Add New Subtask" : "Add New Task"}{" "}
+                  {/* Dynamic title based on whether a task or subtask*/}
                 </h2>
                 <p className="text-white mt-1">
                   {task
@@ -193,7 +194,10 @@ export default function NewTaskModal({ isOpen, closeModal, list, task }) {
               {/* Footer */}
               <div className="p-6 border-t border-white flex justify-end gap-2">
                 {/* Cancel Button */}
-                <ModalCancelButton onClick={resetAndCloseForm} className="bg-red-600 hover:bg-red-700 text-white" />
+                <ModalCancelButton
+                  onClick={resetAndCloseForm}
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                />
                 {/* Submit Button */}
                 <ModalSubmitButton
                   name={"Add Task"}

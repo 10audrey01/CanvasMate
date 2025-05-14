@@ -26,10 +26,10 @@ describe("RegisterPage", () => {
     // Check if all form elements are rendered
     expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /register/i })).toBeInTheDocument();
     expect(
-      screen.getByText(/already have an account\?/i)
+      screen.getByRole("button", { name: /register/i })
     ).toBeInTheDocument();
+    expect(screen.getByText(/already have an account\?/i)).toBeInTheDocument();
   });
 
   it("calls register function with correct inputs on form submission", async () => {
