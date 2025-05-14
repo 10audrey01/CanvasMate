@@ -1,8 +1,8 @@
 # CS732 Project - Team Nimble Narwhals
 
-Welcome to the CS732 project repository for Team Nimble Narwhals! 
+Welcome to the CS732 project repository for Team Nimble Narwhals!
 
-This project is a task management web application that integrates seamlessly with Canvas. Our app is designed to help students organise and manage their academic tasks efficiently. 
+This project is a task management web application that integrates seamlessly with Canvas. Our app is designed to help students organise and manage their academic tasks efficiently.
 
 ## Team Members
 
@@ -19,7 +19,7 @@ Canvas Mate is a productivity application designed to help university students s
 
 ### Why We Built It:
 
-Many students find it hard to stay on top of academic tasks because Canvas lacks flexibility, customisation and an engaging interface. While it offers a basic calendar and to-do list, it doesn't support features like task rearrangement, subtasks, or prioritisation, making it difficult to use effectively. This project fixes these pain points that by creating a user-friendly web app that connects to Canvas, pulls in assignments automatically, and adds features like time scheduling,  and priority levels. 
+Many students find it hard to stay on top of academic tasks because Canvas lacks flexibility, customisation and an engaging interface. While it offers a basic calendar and to-do list, it doesn't support features like task rearrangement, subtasks, or prioritisation, making it difficult to use effectively. This project fixes these pain points that by creating a user-friendly web app that connects to Canvas, pulls in assignments automatically, and adds features like time scheduling, and priority levels.
 
 ### Key Features
 
@@ -149,4 +149,74 @@ To run the tests for the project:
 
 ## Deployment
 
-The frontend of the application has been deployed using Vercel.
+The application is currently deployed using [Render](https://render.com), with separate services for the backend and frontend. Because we are using the free plan on Render, the site may take up to a few minutes to spin back up.
+
+Link to current deployment of Canvas Mate: https://group-project-nimble-narwhals-fe.onrender.com/
+
+**Note:** Deployment through Vercel for the Next.js frontend and Express backend was first to be considered but it required a payed plan to deploy projects within organisations. We considered forking the repo to then deploy it but concluded that this would not reflect accurately on future iterations of the project, therefore we opted for deploying through Render.
+
+### Deployment Order
+
+> ⚠️ **Important:** The backend must be deployed **before** the frontend so that the `NEXT_PUBLIC_BASE_URL` env variable for the frontend can be correctly configured to the backend url.
+
+---
+
+### 1. Backend Deployment
+
+The backend is deployed as a **Web Service** on Render, running a Node.js Express server. The following should be applied for deployment.
+
+- **Install command**:
+
+  ```bash
+  npm install
+  ```
+
+- **Start command**:
+
+  ```bash
+  npm run start
+  ```
+
+- **Environment Variables**:
+  Set up all necessary variables in Render for connecting to your database.
+  ```bash
+  CANVAS_ACCESS_TOKEN=<canvas-token>
+  CANVAS_BASE_URL=https://canvas.instructure.com
+  PORT=8080
+  MONGO_DB_URI=<mongo-db-uri>
+  JWT_SECRET=<jwt-secret>
+  ```
+
+Once deployed, note down the backend service URL (e.g., https://group-project-nimble-narwhals.onrender.com/).
+
+### 2. Frontend Deployment
+
+The frontend is deployed as a **Web Service** on Render using Next.js. The following should be applied for deployment.
+
+- **Install command**:
+
+  ```bash
+  npm install
+  ```
+
+- **Build command**:
+
+  ```bash
+  npm run build
+  ```
+
+- **Start command**:
+
+  ```bash
+  npm run start
+  ```
+
+- **Environment Variables**:
+  Assign the backend connection url to the deployed server.
+  ```bash
+  NEXT_PUBLIC_BASE_URL=https://group-project-nimble-narwhals.onrender.com/
+  ```
+
+This environment variable allows the frontend to make API requests to the deployed backend.
+
+**Now you should have a working deployment of Canvas Mate!**
