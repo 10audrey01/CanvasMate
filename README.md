@@ -1,7 +1,4 @@
-# CS732 Project - Team Nimble Narwhals
-
-Welcome to the CS732 project repository for Team Nimble Narwhals!
-
+# CanvasMate
 This project is a task management web application that integrates seamlessly with Canvas. Our app is designed to help students organise and manage their academic tasks efficiently.
 
 ## Team Members
@@ -13,7 +10,7 @@ This project is a task management web application that integrates seamlessly wit
 - Ming Huang _(mhua948@aucklanduni.ac.nz)_
 - Audrey You _(ayou332@aucklanduni.ac.nz)_
 
-## Project Overview - Canvas Mate
+## Project Overview
 
 Canvas Mate is a productivity application designed to help university students stay organised by combining task management with calendar based planning. The app features two main sections: a tasks page for managing to-dos and a calendar page for tracking deadlines and scheduled time to complete task. Tasks automatically sync between both views, and our integration with Canvas make it so real assignments are also displayed as tasks.
 
